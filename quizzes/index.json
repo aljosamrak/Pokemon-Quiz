@@ -1,0 +1,23 @@
+{
+  "quizzes": [
+    {
+      "id": "mate-soles-01",
+      "title": "Compras en el Mercado",
+      "subject": "Matemática",
+      "gymName": "Gimnasio Roca",
+      "badgeName": "Medalla Roca",
+      "badgeColor": "#F59E0B",
+      "file": "quizzes/matematica-soles.json"
+    },
+    {
+      "id": "comu-lectura-01",
+      "title": "Lecturas del Día",
+      "subject": "Comunicación",
+      "gymName": "Gimnasio Planta",
+      "badgeName": "Medalla Hoja",
+      "badgeColor": "#22C55E",
+      "file": "quizzes/comunicacion-lectura.json"
+    }
+  ]
+}
+
