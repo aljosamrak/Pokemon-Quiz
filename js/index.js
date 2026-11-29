@@ -84,8 +84,14 @@ async function openStarterSelection(quizId) {
         const card = document.createElement('div');
         card.className = `starter-card ${idx === 0 ? 'selected' : ''}`;
         card.onclick = () => selectStarter(starter, card);
+
+        const visualData = SVG_POKEMON[starter.stages[0]];
+        const visualHtml = visualData.startsWith('http')
+            ? `<img src="${visualData}" alt="${starter.name}" style="width: 64px; height: 64px; object-fit: contain;" />`
+            : visualData;
+
         card.innerHTML = `
-            <div class="starter-svg-wrap">${SVG_POKEMON[starter.stages[0]]}</div>
+            <div class="starter-svg-wrap">${visualHtml}</div>
             <h3>${starter.name}</h3>
             <span>Evoluciona en equipo</span>
         `;
@@ -171,11 +177,20 @@ function loadCurrentQuestion() {
     renderBottomTray();
 }
 
+// 1. Helper function to render either a PokeAPI URL or a fallback inline SVG
+function renderPokemonVisual(pokemonName) {
+    const visualData = SVG_POKEMON[pokemonName] || SVG_POKEMON['Pikachu'];
+    return visualData.startsWith('http')
+        ? `<img src="${visualData}" alt="${pokemonName}" style="width: 100%; height: 100%; object-fit: contain;" />`
+        : visualData;
+}
+
+// 2. Updated HUD function
 function updateHudPartner() {
     const stageIndex = gameState.correctCount <= 2 ? 0 : (gameState.correctCount <= 5 ? 1 : 2);
     const currentForm = gameState.selectedStarter.stages[stageIndex];
     
-    document.getElementById('hud-partner-svg').innerHTML = SVG_POKEMON[currentForm] || SVG_POKEMON['Pikachu'];
+    document.getElementById('hud-partner-svg').innerHTML = renderPokemonVisual(currentForm);
     document.getElementById('hud-partner-name').innerText = currentForm;
     document.getElementById('hud-partner-stage').innerText = `Etapa ${stageIndex + 1}`;
 
@@ -183,6 +198,7 @@ function updateHudPartner() {
     document.getElementById('evolution-pct').innerText = `${pct}%`;
     document.getElementById('evolution-fill').style.width = `${pct}%`;
 }
+
 
 /* --- ANSWER HANDLING & GAME LOGIC --- */
 function handleAnswerClick(selectedIndex, btnElement) {

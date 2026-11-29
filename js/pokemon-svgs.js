@@ -1,25 +1,24 @@
 const SVG_POKEMON = {
-    Charmander: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="55" r="30" fill="#f97316"/><circle cx="50" cy="45" r="24" fill="#fb923c"/><circle cx="42" cy="40" r="4" fill="#0f172a"/><circle cx="58" cy="40" r="4" fill="#0f172a"/><path d="M 45 52 Q 50 56 55 52" stroke="#0f172a" stroke-width="3" fill="none"/><path d="M 65 70 Q 80 60 75 45 Q 85 60 65 75 Z" fill="#ef4444"/><circle cx="75" cy="45" r="6" fill="#facc15"/></svg>`,
-    Charmeleon: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="55" r="32" fill="#ea580c"/><polygon points="30,30 50,50 35,60" fill="#ea580c"/><circle cx="40" cy="38" r="4" fill="#facc15"/><circle cx="60" cy="38" r="4" fill="#facc15"/><path d="M 65 75 Q 85 55 80 35 Q 95 60 65 85 Z" fill="#ef4444"/><circle cx="80" cy="35" r="8" fill="#facc15"/></svg>`,
-    Charizard: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M 20 40 Q 10 20 30 30 Q 50 10 70 30 Q 90 20 80 40 Q 95 60 75 75 Q 50 90 25 75 Q 5 60 20 40 Z" fill="#f97316"/><path d="M 30 30 L 15 10 L 35 25 Z" fill="#3b82f6"/><path d="M 70 30 L 85 10 L 65 25 Z" fill="#3b82f6"/><circle cx="40" cy="45" r="5" fill="#facc15"/><circle cx="60" cy="45" r="5" fill="#facc15"/><circle cx="80" cy="70" r="10" fill="#facc15"/></svg>`,
-    Squirtle: `<svg viewBox="0 0 100 100" width="100%" height="100%"><ellipse cx="50" cy="55" rx="30" ry="26" fill="#3b82f6"/><circle cx="50" cy="45" r="22" fill="#60a5fa"/><circle cx="40" cy="40" r="4" fill="#0f172a"/><circle cx="60" cy="40" r="4" fill="#0f172a"/><ellipse cx="50" cy="65" rx="22" ry="16" fill="#facc15"/></svg>`,
-    Wartortle: `<svg viewBox="0 0 100 100" width="100%" height="100%"><ellipse cx="50" cy="55" rx="32" ry="28" fill="#2563eb"/><circle cx="50" cy="42" r="24" fill="#3b82f6"/><path d="M 25 50 Q 10 35 30 45" stroke="#fff" stroke-width="6" fill="none"/><path d="M 75 50 Q 90 35 70 45" stroke="#fff" stroke-width="6" fill="none"/><circle cx="40" cy="38" r="4" fill="#0f172a"/><circle cx="60" cy="38" r="4" fill="#0f172a"/></svg>`,
-    Blastoise: `<svg viewBox="0 0 100 100" width="100%" height="100%"><ellipse cx="50" cy="55" rx="36" ry="30" fill="#1d4ed8"/><circle cx="50" cy="45" r="26" fill="#2563eb"/><rect x="35" y="25" width="8" height="15" rx="3" fill="#94a3b8"/><rect x="57" y="25" width="8" height="15" rx="3" fill="#94a3b8"/><circle cx="40" cy="42" r="5" fill="#0f172a"/><circle cx="60" cy="42" r="5" fill="#0f172a"/></svg>`,
-    Bulbasaur: `<svg viewBox="0 0 100 100" width="100%" height="100%"><ellipse cx="50" cy="55" rx="30" ry="26" fill="#10b981"/><circle cx="50" cy="45" r="22" fill="#34d399"/><circle cx="40" cy="40" r="4" fill="#0f172a"/><circle cx="60" cy="40" r="4" fill="#0f172a"/><circle cx="50" cy="25" r="12" fill="#ef4444"/><circle cx="45" cy="22" r="4" fill="#10b981"/></svg>`,
-    Ivysaur: `<svg viewBox="0 0 100 100" width="100%" height="100%"><ellipse cx="50" cy="55" rx="32" ry="28" fill="#059669"/><circle cx="50" cy="42" r="24" fill="#10b981"/><circle cx="50" cy="22" r="15" fill="#ec4899"/><path d="M 40 15 Q 50 5 60 15" fill="#10b981"/><circle cx="40" cy="38" r="4" fill="#0f172a"/><circle cx="60" cy="38" r="4" fill="#0f172a"/></svg>`,
-    Venusaur: `<svg viewBox="0 0 100 100" width="100%" height="100%"><ellipse cx="50" cy="55" rx="38" ry="32" fill="#047857"/><circle cx="50" cy="45" r="28" fill="#059669"/><circle cx="50" cy="20" r="18" fill="#db2777"/><circle cx="35" cy="38" r="8" fill="#facc15"/><circle cx="65" cy="38" r="8" fill="#facc15"/><circle cx="42" cy="42" r="5" fill="#0f172a"/><circle cx="58" cy="42" r="5" fill="#0f172a"/></svg>`,
-    Pichu: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="55" r="26" fill="#facc15"/><polygon points="30,35 15,10 35,25" fill="#facc15"/><polygon points="70,35 85,10 65,25" fill="#facc15"/><circle cx="42" cy="50" r="4" fill="#0f172a"/><circle cx="58" cy="50" r="4" fill="#0f172a"/><circle cx="38" cy="58" r="5" fill="#ef4444"/><circle cx="62" cy="58" r="5" fill="#ef4444"/></svg>`,
-    Pikachu: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="55" r="28" fill="#eab308"/><polygon points="30,35 10,5 35,25" fill="#eab308"/><polygon points="70,35 90,5 65,25" fill="#eab308"/><polygon points="15,5 25,18 10,12" fill="#0f172a"/><polygon points="85,5 75,18 90,12" fill="#0f172a"/><circle cx="40" cy="48" r="5" fill="#0f172a"/><circle cx="60" cy="48" r="5" fill="#0f172a"/><circle cx="35" cy="56" r="6" fill="#ef4444"/><circle cx="65" cy="56" r="6" fill="#ef4444"/></svg>`,
-    Raichu: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="55" r="32" fill="#d97706"/><ellipse cx="30" cy="30" rx="8" ry="12" fill="#d97706" transform="rotate(-30 30 30)"/><ellipse cx="70" cy="30" rx="8" ry="12" fill="#d97706" transform="rotate(30 70 30)"/><circle cx="40" cy="48" r="5" fill="#facc15"/><circle cx="60" cy="48" r="5" fill="#facc15"/><circle cx="35" cy="58" r="7" fill="#f8fafc"/><circle cx="65" cy="58" r="7" fill="#f8fafc"/><path d="M 70 70 Q 95 90 90 60" stroke="#d97706" stroke-width="6" fill="none"/></svg>`,
-    Pidgey: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="55" r="26" fill="#b45309"/><circle cx="50" cy="45" r="20" fill="#d97706"/><circle cx="40" cy="42" r="4" fill="#0f172a"/><polygon points="50,45 65,48 50,52" fill="#f59e0b"/></svg>`,
-    Caterpie: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="35" cy="60" r="14" fill="#10b981"/><circle cx="48" cy="52" r="16" fill="#34d399"/><circle cx="65" cy="45" r="18" fill="#10b981"/><circle cx="60" cy="40" r="4" fill="#0f172a"/><circle cx="72" cy="40" r="4" fill="#0f172a"/></svg>`,
-    Rattata: `<svg viewBox="0 0 100 100" width="100%" height="100%"><ellipse cx="50" cy="55" rx="28" ry="24" fill="#7c3aed"/><circle cx="40" cy="45" r="4" fill="#facc15"/><circle cx="60" cy="45" r="4" fill="#facc15"/><path d="M 47 62 L 47 68 M 53 62 L 53 68" stroke="#fff" stroke-width="4"/></svg>`,
-    Zubat: `<svg viewBox="0 0 100 100" width="100%" height="100%"><ellipse cx="50" cy="55" rx="25" ry="20" fill="#4f46e5"/><path d="M 25 55 Q 5 20 35 45 Z" fill="#818cf8"/><path d="M 75 55 Q 95 20 65 45 Z" fill="#818cf8"/><polygon points="45,65 50,72 55,65" fill="#fff"/></svg>`
+    Charmander: `https://play.pokemonshowdown.com/sprites/ani/charmander.gif`,
+    Charlemeleon: `https://play.pokemonshowdown.com/sprites/ani/charmeleon.gif`,
+    Charizard: `https://play.pokemonshowdown.com/sprites/ani/charizard.gif`,
+    Squirtle: `https://play.pokemonshowdown.com/sprites/ani/squirtle.gif`,
+    Wartortle: `https://play.pokemonshowdown.com/sprites/ani/wartortle.gif`,
+    Blastoise: `https://play.pokemonshowdown.com/sprites/ani/blastoise.gif`,
+    Bulbasaur: `https://play.pokemonshowdown.com/sprites/ani/bulbasaur.gif`,
+    Ivysaur: `https://play.pokemonshowdown.com/sprites/ani/ivysaur.gif`,
+    Venusaur: `https://play.pokemonshowdown.com/sprites/ani/venusaur.gif`,
+    Pikachu: `https://play.pokemonshowdown.com/sprites/ani/pikachu.gif`,
+    Raichu: `https://play.pokemonshowdown.com/sprites/ani/raichu.gif`,
+    Pidgey: `https://play.pokemonshowdown.com/sprites/ani/pidgey.gif`,
+    Caterpie: `https://play.pokemonshowdown.com/sprites/ani/caterpie.gif`,
+    Rattata: `https://play.pokemonshowdown.com/sprites/ani/rattata.gif`,
+    Zubat: `https://play.pokemonshowdown.com/sprites/ani/zubat.gif`
 };
 
 const STARTER_PRESETS = [
     { name: "Charmander", stages: ["Charmander", "Charmeleon", "Charizard"] },
     { name: "Squirtle", stages: ["Squirtle", "Wartortle", "Blastoise"] },
     { name: "Bulbasaur", stages: ["Bulbasaur", "Ivysaur", "Venusaur"] },
-    { name: "Pikachu", stages: ["Pichu", "Pikachu", "Raichu"] }
+    { name: "Pikachu", stages: ["Pikachu", "Raichu"] }
 ];
