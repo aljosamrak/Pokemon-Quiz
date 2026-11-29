@@ -2,8 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liga Pokémon Escolar - 2do de Primaria Perú</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
@@ -11,7 +12,7 @@
     <!-- Header -->
     <header>
         <div class="header-title">
-            <svg width="40" height="40" viewBox="0 0 100 100">
+            <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true">
                 <circle cx="50" cy="50" r="45" fill="#ef4444" stroke="#1e293b" stroke-width="5"/>
                 <path d="M 5 50 L 95 50" stroke="#1e293b" stroke-width="8"/>
                 <circle cx="50" cy="50" r="15" fill="#fff" stroke="#1e293b" stroke-width="6"/>
@@ -19,15 +20,15 @@
             <h1>Liga Pokémon Escolar (2do Primaria)</h1>
         </div>
         <div class="header-controls">
-            <button class="btn-icon" id="btn-toggle-music" onclick="toggleMusic()">🎵 Música: <span id="music-status">OFF</span></button>
-            <button class="btn-icon" id="btn-toggle-sfx" onclick="toggleSfx()">🔊 Efectos: <span id="sfx-status">ON</span></button>
+            <button type="button" class="btn-icon" id="btn-toggle-music" onclick="toggleMusic()">🎵 Música: <span id="music-status">OFF</span></button>
+            <button type="button" class="btn-icon" id="btn-toggle-sfx" onclick="toggleSfx()">🔊 Efectos: <span id="sfx-status">ON</span></button>
         </div>
     </header>
 
     <div id="fx-overlay"></div>
 
     <!-- SCREEN 1: GYM MAP HOME -->
-    <div id="screen-home" class="screen active">
+    <section id="screen-home" class="screen active">
         <div class="home-header">
             <h2>¡Elige un Gimnasio y Comienza la Aventura!</h2>
             <p>Supera las preguntas del colegio, evoluciona a tu compañero y gana todas las Medallas del Perú.</p>
@@ -36,25 +37,25 @@
             <!-- Dynamically populated -->
         </div>
         <div class="file-loader-bar">
-            <span>¿Usando archivo local (file://)? Puedes cargar un JSON adicional:</span>
-            <input type="file" id="file-input-json" accept=".json" onchange="handleManualJsonLoad(event)" style="color: var(--text-main);">
+            <label for="file-input-json">¿Usando archivo local (file://)? Puedes cargar un JSON adicional:</label>
+            <input type="file" id="file-input-json" accept=".json" onchange="handleManualJsonLoad(event)">
         </div>
-    </div>
+    </section>
 
     <!-- SCREEN 2: STARTER SELECTION -->
-    <div id="screen-starter" class="screen">
+    <section id="screen-starter" class="screen">
         <div class="starter-container">
             <h2 id="starter-gym-title">Gimnasio</h2>
             <p>Elige tu compañero Pokémon inicial para esta batalla de aprendizaje:</p>
             <div class="starters-grid" id="starters-grid">
                 <!-- 4 Starters -->
             </div>
-            <button class="btn-play" onclick="startGymQuiz()" style="font-size: 22px; padding: 16px 40px;">¡Comenzar Gimnasio! 🚀</button>
+            <button type="button" class="btn-play" onclick="startGymQuiz()">¡Comenzar Gimnasio! 🚀</button>
         </div>
-    </div>
+    </section>
 
     <!-- SCREEN 3: QUIZ / BATTLE -->
-    <div id="screen-quiz" class="screen">
+    <section id="screen-quiz" class="screen">
         <div class="battle-hud">
             <div class="partner-status">
                 <div class="partner-avatar-small" id="hud-partner-svg"></div>
@@ -73,7 +74,7 @@
                 </div>
             </div>
             <div class="header-controls">
-                <button class="btn-icon" onclick="returnToHome()">🏠 Salir</button>
+                <button type="button" class="btn-icon" onclick="returnToHome()">🏠 Salir</button>
             </div>
         </div>
 
@@ -95,17 +96,17 @@
                     <h3 id="feedback-title">¡Correcto!</h3>
                     <p id="feedback-desc">Atrapaste al Pokémon.</p>
                 </div>
-                <button class="btn-next" onclick="nextQuestion()">Siguiente ➜</button>
+                <button type="button" class="btn-next" onclick="nextQuestion()">Siguiente ➜</button>
             </div>
         </div>
 
         <div class="bottom-team-tray" id="bottom-team-tray">
             <!-- Captured pokemon tray indicators -->
         </div>
-    </div>
+    </section>
 
     <!-- SCREEN 4: VICTORY -->
-    <div id="screen-victory" class="screen">
+    <section id="screen-victory" class="screen">
         <div class="victory-container">
             <div class="victory-badge-large" id="victory-badge-icon">🏅</div>
             <h2 id="victory-title">¡Gimnasio Superado!</h2>
@@ -116,12 +117,14 @@
             </div>
 
             <div class="victory-actions">
-                <button class="btn-action" onclick="returnToHome()">Mapa de Gimnasios</button>
-                <button class="btn-action primary" id="btn-rematch" onclick="startRematch()" style="display: none;">¡Revancha (Falladas)! ⚔️</button>
+                <button type="button" class="btn-action" onclick="returnToHome()">Mapa de Gimnasios</button>
+                <button type="button" class="btn-action primary" id="btn-rematch" onclick="startRematch()" style="display: none;">¡Revancha (Falladas)! ⚔️</button>
             </div>
         </div>
-    </div>
+    </section>
 </div>
-  <script src="index.js"></script>
+
+    <script src="index.js"></script>
+    <script src="pokemon-svgs.js"></script>
 </body>
 </html>

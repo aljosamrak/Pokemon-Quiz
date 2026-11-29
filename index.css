@@ -730,6 +730,15 @@ header {
     animation: throwBall 0.8s ease-in-out forwards;
 }
 
+.btn-play {
+    font-size: 22px;
+    padding: 16px 40px;
+}
+
+#file-input-json {
+    color: var(--text-main);
+}
+
 @keyframes throwBall {
     0% { transform: translate(100px, 500px) scale(0.5) rotate(0deg); opacity: 0; }
     50% { transform: translate(calc(50vw - 30px), 200px) scale(1.2) rotate(360deg); opacity: 1; }
