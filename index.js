@@ -1,74 +1,11 @@
-/* --- SVG POKÉMON & BADGE ASSETS (Inline Crisp Vectors) --- */
-
-
-
-/* --- BUILT-IN DEFAULT QUIZZES (Ensures 100% offline instant functionality) --- */
-const DEFAULT_MANIFEST = [
-    {
-        id: "matematica-soles",
-        title: "Compras en el Mercado",
-        subject: "Matemática",
-        gymName: "Gimnasio Ciudad Lima",
-        badgeName: "Medalla Sol",
-        badgeColor: "#F59E0B"
-    },
-    {
-        id: "comunicacion-lectura",
-        title: "Aventuras en la Lonchera",
-        subject: "Comunicación",
-        gymName: "Gimnasio Valle Verde",
-        badgeName: "Medalla Hoja",
-        badgeColor: "#10B981"
-    }
-];
-
-const DEFAULT_QUIZZES = {
-    "matematica-soles": {
-        id: "matematica-soles",
-        title: "Compras en el Mercado",
-        subject: "Matemática",
-        gymName: "Gimnasio Ciudad Lima",
-        badgeName: "Medalla Sol",
-        badgeColor: "#F59E0B",
-        questions: [
-            { id: "q1", wildPokemon: "Pikachu", readingPassage: null, question: "Mateo tiene S/ 14 y compra una chompa de S/ 9. ¿Cuántos soles le quedan?", options: ["S/ 4", "S/ 5", "S/ 6"], answerIndex: 1, hint: "Cuenta cuánto le falta al 9 para llegar al 14.", explanation: "¡Excelente! 14 menos 9 es 5. ¡Atrapaste a Pikachu!" },
-            { id: "q2", wildPokemon: "Charmander", readingPassage: null, question: "En la bodega de doña Rosa hay 28 papas y venden 12. ¿Cuántas papas quedan?", options: ["16 papas", "18 papas", "14 papas"], answerIndex: 0, hint: "Resta las unidades: 8 - 2 y las decenas: 2 - 1.", explanation: "¡Muy bien! 28 - 12 = 16. ¡Atrapaste a Charmander!" },
-            { id: "q3", wildPokemon: "Squirtle", readingPassage: null, question: "Lucía ahorró S/ 35 en su alcancía y su abuelita le regaló S/ 10 más. ¿Cuánto tiene ahora?", options: ["S/ 40", "S/ 45", "S/ 50"], answerIndex: 1, hint: "Suma las decenas: 30 + 10 y añade 5.", explanation: "¡Perfecto! 35 + 10 = 45 soles. ¡Atrapaste a Squirtle!" },
-            { id: "q4", wildPokemon: "Bulbasaur", readingPassage: null, question: "¿Cuánto es el resultado de sumar 4 decenas y 7 unidades?", options: ["47", "74", "407"], answerIndex: 0, hint: "4 decenas son 40 unidades.", explanation: "¡Así es! 40 + 7 = 47. ¡Atrapaste a Bulbasaur!" },
-            { id: "q5", wildPokemon: "Pidgey", readingPassage: null, question: "Carlos reparte 18 caramelos entre sus 2 bolsillos en partes iguales. ¿Cuántos van en cada bolsillo?", options: ["8 caramelos", "9 caramelos", "10 caramelos"], answerIndex: 1, hint: "Busca qué número sumado consigo mismo da 18.", explanation: "¡Genial! 9 + 9 = 18. ¡Atrapaste a Pidgey!" },
-            { id: "q6", wildPokemon: "Caterpie", readingPassage: null, question: "Un microbús (combi) trae 23 pasajeros y bajan 5 en el paradero. ¿Cuántos quedan a bordo?", options: ["17 pasajeros", "18 pasajeros", "19 pasajeros"], answerIndex: 1, hint: "Resta 5 a 23.", explanation: "¡Correcto! 23 - 5 = 18 pasajeros. ¡Atrapaste a Caterpie!" },
-            { id: "q7", wildPokemon: "Rattata", readingPassage: null, question: "¿Qué número continúa en la secuencia: 10, 15, 20, 25, ...?", options: ["28", "30", "35"], answerIndex: 1, hint: "Los números van sumando de 5 en 5.", explanation: "¡Excelente! Después del 25 sigue el 30. ¡Atrapaste a Rattata!" },
-            { id: "q8", wildPokemon: "Zubat", readingPassage: null, question: "Mamá compra 3 paquetes de galletas a S/ 4 cada uno. ¿Cuánto paga en total?", options: ["S/ 10", "S/ 12", "S/ 14"], answerIndex: 1, hint: "Suma 4 tres veces: 4 + 4 + 4.", explanation: "¡Muy bien! 3 x 4 = 12 soles. ¡Atrapaste a Zubat!" }
-        ]
-    },
-    "comunicacion-lectura": {
-        id: "comunicacion-lectura",
-        title: "Aventuras en la Lonchera",
-        subject: "Comunicación",
-        gymName: "Gimnasio Valle Verde",
-        badgeName: "Medalla Hoja",
-        badgeColor: "#10B981",
-        questions: [
-            { id: "qc1", wildPokemon: "Bulbasaur", readingPassage: "El zorrito RUN RUN sale temprano al mercado de la sierra con su mochila de cuero. Compra papas nativas y choclo tierno para preparar un rico almuerzo.", question: "¿Qué lleva el zorrito Run Run en su viaje?", options: ["Una mochila de cuero", "Una bicicleta rápida", "Un sombrero de lana"], answerIndex: 0, hint: "Busca en la primera línea del texto lo que lleva.", explanation: "¡Correcto! El texto dice que lleva una mochila de cuero. ¡Atrapaste a Bulbasaur!" },
-            { id: "qc2", wildPokemon: "Squirtle", readingPassage: "Anita preparó su lonchera escolar con un jugoso durazno, un pan con palta y una botella de agua fresca para tomar en el recreo con sus amigas.", question: "¿Qué fruta llevó Anita en su lonchera?", options: ["Una manzana", "Un durazno", "Una pera"], answerIndex: 1, hint: "Lee atentamente qué fruta menciona el texto.", explanation: "¡Excelente! Llevó un jugoso durazno. ¡Atrapaste a Squirtle!" },
-            { id: "qc3", wildPokemon: "Pikachu", readingPassage: "El cóndor Kuntur vuela alto sobre los nevados del Cusco. Desde el cielo cuida los bosques de polylepis y avisa cuando llega la lluvia.", question: "¿Quién cuida los bosques desde el cielo?", options: ["El zorro", "El cóndor Kuntur", "El gallito de las rocas"], answerIndex: 1, hint: "Busca el nombre del ave grande que vuela en el Cusco.", explanation: "¡Así es! El cóndor Kuntur cuida los bosques. ¡Atrapaste a Pikachu!" },
-            { id: "qc4", wildPokemon: "Charmander", readingPassage: "Los niños de segundo grado plantaron arbolitos de molle en el jardín del colegio. Cada tarde se turnan para regar con mucho cariño la tierra.", question: "¿Qué planta sembraron los niños?", options: ["Molles", "Rosas", "Pinos"], answerIndex: 0, hint: "Busca la palabra que empieza con 'm' en el texto.", explanation: "¡Muy bien! Sembraron arbolitos de molle. ¡Atrapaste a Charmander!" },
-            { id: "qc5", wildPokemon: "Pidgey", readingPassage: "En la caleta de pescadores, el pelícano Pipo estira sus alas al sol. Espera que los botes regresen con pescado fresco del mar peruano.", question: "¿Dónde espera el pelícano Pipo?", options: ["En la montaña", "En la caleta de pescadores", "En la plaza de armas"], answerIndex: 1, hint: "El texto menciona de dónde son los botes y el mar.", explanation: "¡Perfecto! Espera en la caleta de pescadores. ¡Atrapaste a Pidgey!" },
-            { id: "qc6", wildPokemon: "Caterpie", readingPassage: "Doña Juana teje chompas abrigadoras con lana de alpaca de colores rojo, amarillo y azul para protegerse del frío viento de Puno.", question: "¿De qué material están hechas las chompas?", options: ["Lana de alpaca", "Algodón suave", "Seda fina"], answerIndex: 0, hint: "Busca con qué animal se teje en Puno según el texto.", explanation: "¡Genial! Están hechas con lana de alpaca. ¡Atrapaste a Caterpie!" },
-            { id: "qc7", wildPokemon: "Rattata", readingPassage: "El gallito de las rocas es el ave nacional del Perú. Tiene un hermoso plumaje de color rojo anaranjado muy brillante y vive en la selva alta.", question: "¿De qué color es el plumaje del gallito de las rocas?", options: ["Verde brillante", "Rojo anaranjado", "Azul marino"], answerIndex: 1, hint: "Busca los dos colores juntos en la lectura.", explanation: "¡Correcto! Su plumaje es rojo anaranjado. ¡Atrapaste a Rattata!" },
-            { id: "qc8", wildPokemon: "Zubat", readingPassage: "Por las tardes, la pequeña vicuña vicuñita corre libre por los pajonales dorados de Ayacucho comiendo ichu tierno y fresco.", question: "¿Qué come la vicuña en los pajonales?", options: ["Ichu tierno", "Zanahorias", "Hojas de eucalipto"], answerIndex: 0, hint: "Busca al final de la oración lo que come.", explanation: "¡Excelente! Come ichu tierno y fresco. ¡Atrapaste a Zubat!" }
-        ]
-    }
-};
-
 /* --- GAME STATE --- */
 let gameState = {
-    quizzesManifest: [...DEFAULT_MANIFEST],
-    loadedQuizzes: {...DEFAULT_QUIZZES},
+    quizzesManifest: [],
+    loadedQuizzes: {},
     currentQuizId: null,
     currentQuizData: null,
     currentQuestionIndex: 0,
-    selectedStarter: STARTER_PRESETS[0],
+    selectedStarter: typeof STARTER_PRESETS !== 'undefined' ? STARTER_PRESETS[0] : null,
     score: 0,
     correctCount: 0,
     capturedPokemon: [],
@@ -79,6 +16,40 @@ let gameState = {
     sfxEnabled: true,
     badgesEarned: JSON.parse(localStorage.getItem('pk_badges_earned') || '{}')
 };
+
+window.addEventListener('DOMContentLoaded', () => {
+    loadExternalManifest();
+});
+
+async function loadExternalManifest() {
+    try {
+        const res = await fetch('quizzes/index.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const manifest = await res.json();
+        if (Array.isArray(manifest)) {
+            gameState.quizzesManifest = manifest;
+            renderGymMap(); // Draws the gyms immediately from quizzes/index.json
+
+            // Pre-load each gym's individual question file in the background
+            await Promise.all(manifest.map(async (q) => {
+                const filePath = q.file || `quizzes/${q.id}.json`;
+                const qRes = await fetch(filePath);
+                if (qRes.ok) {
+                    const qData = await qRes.json();
+                    gameState.loadedQuizzes[qData.id] = qData;
+                }
+            }));
+        }
+    } catch (e) {
+        console.error('Error cargando quizzes/index.json:', e);
+        document.getElementById('gym-grid').innerHTML = `
+            <p style="text-align:center; padding: 20px;">
+                ⚠️ No se pudo cargar <strong>quizzes/index.json</strong>.<br>
+                Si abriste el archivo directamente (<code>file://</code>), usa un servidor local (como Live Server) o carga los JSON abajo.
+            </p>`;
+    }
+}
 
 /* --- WEB AUDIO SYNTHESIZER (100% Native Chiptune & SFX) --- */
 let audioCtx = null;

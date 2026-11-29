@@ -1,0 +1,122 @@
+{
+  "id": "comunicacion-lectura",
+  "title": "Aventuras en la Lonchera",
+  "subject": "Comunicación",
+  "gymName": "Gimnasio Valle Verde",
+  "badgeName": "Medalla Hoja",
+  "badgeColor": "#10B981",
+  "questions": [
+    {
+      "id": "qc1",
+      "wildPokemon": "Bulbasaur",
+      "readingPassage": "El zorrito RUN RUN sale temprano al mercado de la sierra con su mochila de cuero. Compra papas nativas y choclo tierno para preparar un rico almuerzo.",
+      "question": "¿Qué lleva el zorrito Run Run en su viaje?",
+      "options": [
+        "Una mochila de cuero",
+        "Una bicicleta rápida",
+        "Un sombrero de lana"
+      ],
+      "answerIndex": 0,
+      "hint": "Busca en la primera línea del texto lo que lleva.",
+      "explanation": "¡Correcto! El texto dice que lleva una mochila de cuero. ¡Atrapaste a Bulbasaur!"
+    },
+    {
+      "id": "qc2",
+      "wildPokemon": "Squirtle",
+      "readingPassage": "Anita preparó su lonchera escolar con un jugoso durazno, un pan con palta y una botella de agua fresca para tomar en el recreo con sus amigas.",
+      "question": "¿Qué fruta llevó Anita en su lonchera?",
+      "options": [
+        "Una manzana",
+        "Un durazno",
+        "Una pera"
+      ],
+      "answerIndex": 1,
+      "hint": "Lee atentamente qué fruta menciona el texto.",
+      "explanation": "¡Excelente! Llevó un jugoso durazno. ¡Atrapaste a Squirtle!"
+    },
+    {
+      "id": "qc3",
+      "wildPokemon": "Pikachu",
+      "readingPassage": "El cóndor Kuntur vuela alto sobre los nevados del Cusco. Desde el cielo cuida los bosques de polylepis y avisa cuando llega la lluvia.",
+      "question": "¿Quién cuida los bosques desde el cielo?",
+      "options": [
+        "El zorro",
+        "El cóndor Kuntur",
+        "El gallito de las rocas"
+      ],
+      "answerIndex": 1,
+      "hint": "Busca el nombre del ave grande que vuela en el Cusco.",
+      "explanation": "¡Así es! El cóndor Kuntur cuida los bosques. ¡Atrapaste a Pikachu!"
+    },
+    {
+      "id": "qc4",
+      "wildPokemon": "Charmander",
+      "readingPassage": "Los niños de segundo grado plantaron arbolitos de molle en el jardín del colegio. Cada tarde se turnan para regar con mucho cariño la tierra.",
+      "question": "¿Qué planta sembraron los niños?",
+      "options": [
+        "Molles",
+        "Rosas",
+        "Pinos"
+      ],
+      "answerIndex": 0,
+      "hint": "Busca la palabra que empieza con 'm' en el texto.",
+      "explanation": "¡Muy bien! Sembraron arbolitos de molle. ¡Atrapaste a Charmander!"
+    },
+    {
+      "id": "qc5",
+      "wildPokemon": "Pidgey",
+      "readingPassage": "En la caleta de pescadores, el pelícano Pipo estira sus alas al sol. Espera que los botes regresen con pescado fresco del mar peruano.",
+      "question": "¿Dónde espera el pelícano Pipo?",
+      "options": [
+        "En la montaña",
+        "En la caleta de pescadores",
+        "En la plaza de armas"
+      ],
+      "answerIndex": 1,
+      "hint": "El texto menciona de dónde son los botes y el mar.",
+      "explanation": "¡Perfecto! Espera en la caleta de pescadores. ¡Atrapaste a Pidgey!"
+    },
+    {
+      "id": "qc6",
+      "wildPokemon": "Caterpie",
+      "readingPassage": "Doña Juana teje chompas abrigadoras con lana de alpaca de colores rojo, amarillo y azul para protegerse del frío viento de Puno.",
+      "question": "¿De qué material están hechas las chompas?",
+      "options": [
+        "Lana de alpaca",
+        "Algodón suave",
+        "Seda fina"
+      ],
+      "answerIndex": 0,
+      "hint": "Busca con qué animal se teje en Puno según el texto.",
+      "explanation": "¡Genial! Están hechas con lana de alpaca. ¡Atrapaste a Caterpie!"
+    },
+    {
+      "id": "qc7",
+      "wildPokemon": "Rattata",
+      "readingPassage": "El gallito de las rocas es el ave nacional del Perú. Tiene un hermoso plumaje de color rojo anaranjado muy brillante y vive en la selva alta.",
+      "question": "¿De qué color es el plumaje del gallito de las rocas?",
+      "options": [
+        "Verde brillante",
+        "Rojo anaranjado",
+        "Azul marino"
+      ],
+      "answerIndex": 1,
+      "hint": "Busca los dos colores juntos en la lectura.",
+      "explanation": "¡Correcto! Su plumaje es rojo anaranjado. ¡Atrapaste a Rattata!"
+    },
+    {
+      "id": "qc8",
+      "wildPokemon": "Zubat",
+      "readingPassage": "Por las tardes, la pequeña vicuña vicuñita corre libre por los pajonales dorados de Ayacucho comiendo ichu tierno y fresco.",
+      "question": "¿Qué come la vicuña en los pajonales?",
+      "options": [
+        "Ichu tierno",
+        "Zanahorias",
+        "Hojas de eucalipto"
+      ],
+      "answerIndex": 0,
+      "hint": "Busca al final de la oración lo que come.",
+      "explanation": "¡Excelente! Come ichu tierno y fresco. ¡Atrapaste a Zubat!"
+    }
+  ]
+}
