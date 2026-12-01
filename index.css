@@ -323,13 +323,20 @@ header {
     box-shadow: 0 15px 30px var(--accent-yellow-glow);
 }
 
-.starter-svg-wrap {
-    width: 110px;
-    height: 110px;
-    margin-bottom: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.starter-svg-wrap img,
+#hud-partner-svg img,
+.caught-slot img,
+.tray-ball img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    image-rendering: pixelated; /* Keeps pixel-art GIFs sharp without blurring */
+}
+
+/* Slightly smaller padding for the compact bottom team tray */
+.tray-ball img {
+    width: 75%;
+    height: 75%;
 }
 
 .starter-card h3 {
@@ -756,4 +763,236 @@ header {
 @keyframes fall {
     0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
     100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+@media (max-width: 900px), (max-height: 750px) {
+    html, body, #app-container {
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    /* Compact Header */
+    header {
+        padding: 8px 16px;
+        min-height: auto;
+    }
+
+    .header-title svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .header-title h1 {
+        font-size: 16px;
+    }
+
+    .btn-icon {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    /* Lock screens to fit inside remaining height with NO scroll */
+    .screen.active {
+        overflow: hidden !important;
+        justify-content: space-between;
+        padding: 10px 16px;
+    }
+
+    /* Screen 1: Gym Map Home */
+    .home-header {
+        padding: 0;
+        margin-bottom: 8px;
+    }
+
+    .home-header h2 {
+        font-size: 20px;
+        margin-bottom: 4px;
+    }
+
+    .home-header p {
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .gym-grid {
+        gap: 14px;
+        padding: 0;
+        margin: auto 0;
+    }
+
+    .gym-card {
+        padding: 14px 16px;
+    }
+
+    .gym-badge-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+        margin-bottom: 8px;
+    }
+
+    .gym-info h3 {
+        font-size: 18px;
+        margin: 4px 0;
+    }
+
+    .gym-info p {
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .gym-footer {
+        margin-top: 12px;
+        padding-top: 10px;
+    }
+
+    .gym-footer .btn-play {
+        padding: 8px 16px;
+        font-size: 15px;
+    }
+
+    /* Compact local file loader bar at the bottom */
+    .file-loader-bar {
+        padding: 6px 12px;
+        margin-top: 8px;
+        font-size: 12px;
+    }
+
+    /* Screen 2: Starter Selection */
+    .starter-container {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    .starter-container h2 {
+        font-size: 20px;
+        margin-bottom: 2px;
+    }
+
+    .starter-container p {
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .starters-grid {
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .starter-card {
+        padding: 10px;
+    }
+
+    .starter-svg-wrap {
+        width: 60px;
+        height: 60px;
+    }
+
+    /* Screen 3: Quiz Arena */
+    .battle-hud {
+        padding: 6px 14px;
+    }
+
+    .partner-avatar-small {
+        width: 40px;
+        height: 40px;
+    }
+
+    .quiz-arena {
+        gap: 10px;
+        padding: 4px 0;
+    }
+
+    .question-box {
+        padding: 16px 20px;
+    }
+
+    .reading-passage {
+        font-size: 15px;
+        padding: 8px 12px;
+        margin-bottom: 8px;
+    }
+
+    .question-text {
+        font-size: 20px;
+    }
+
+    .options-grid {
+        gap: 10px;
+    }
+
+    .option-btn {
+        padding: 12px 14px;
+        min-height: 54px;
+        font-size: 18px;
+    }
+
+    .feedback-box {
+        padding: 10px 18px;
+    }
+
+    .feedback-content h3 {
+        font-size: 18px;
+    }
+
+    .feedback-content p {
+        font-size: 14px;
+    }
+
+    .btn-next {
+        padding: 10px 24px;
+        font-size: 16px;
+    }
+
+    .bottom-team-tray {
+        height: 52px;
+    }
+
+    .tray-ball {
+        width: 34px;
+        height: 34px;
+    }
+
+    /* Screen 4: Victory */
+    .victory-badge-large {
+        width: 85px;
+        height: 85px;
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    .victory-container h2 {
+        font-size: 24px;
+    }
+
+    .victory-container p {
+        font-size: 15px;
+        margin-bottom: 14px;
+    }
+
+    .caught-team-tray {
+        padding: 12px;
+        margin-bottom: 14px;
+    }
+
+    .caught-slot {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+/* Only stack columns on narrow phones (< 600px) */
+@media (max-width: 600px) {
+    .gym-grid,
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .starters-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
