@@ -1,130 +1,130 @@
 {
-    "id": "comunicacion-leer-escribir-2do",
-    "title": "¡Leamos y escribamos con alegría!",
-    "subject": "Comunicación",
-    "gymName": "Gimnasio Plaza de Armas",
-    "badgeName": "Medalla Cóndor",
-    "badgeColor": "#f59e0b",
-    "questions": [
-      {
-        "id": "q1",
-        "wildPokemon": "Caterpie",
-        "readingPassage": "La oruga come hojas verdes.",
-        "question": "En la oración 'La oruga come hojas verdes', ¿quién realiza la acción? Ese es el sujeto.",
-        "options": ["come", "hojas verdes", "la oruga"],
-        "answerIndex": 2,
-        "hint": "El sujeto es quien hace la acción, no lo que se come ni el verbo.",
-        "explanation": "¡Muy bien! La oruga es la que realiza la acción de comer. ¡Atrapaste a Caterpie!"
-      },
-      {
-        "id": "q2",
-        "wildPokemon": "Pidgey",
-        "readingPassage": "El cóndor vuela alto en los Andes.",
-        "question": "¿Qué hace el cóndor? Esa acción es el predicado.",
-        "options": ["vuela", "el cóndor", "los Andes"],
-        "answerIndex": 0,
-        "hint": "Busca la palabra que dice qué está pasando.",
-        "explanation": "¡Exacto! 'Vuela' es la acción, y por eso es el predicado. ¡Atrapaste a Pidgey!"
-      },
-      {
-        "id": "q3",
-        "wildPokemon": "Pikachu",
-        "readingPassage": "¡Qué alegría! ¿Vendrás a mi casa?",
-        "question": "¿Para qué usamos los signos de interrogación y exclamación?",
-        "options": ["Para escribir números grandes", "Para preguntar y mostrar emoción", "Para separar cada palabra"],
-        "answerIndex": 1,
-        "hint": "Un signo pregunta y el otro grita de alegría.",
-        "explanation": "¡Genial! Los signos nos ayudan a preguntar y a mostrar emoción al leer. ¡Atrapaste a Pikachu!"
-      },
-      {
-        "id": "q4",
-        "wildPokemon": "Rattata",
-        "readingPassage": "—¿Dónde vives, amigo? —Vivo en la selva de Perú.",
-        "question": "En una obra de teatro, los guiones (—) nos indican...",
-        "options": ["cuántas letras tiene la palabra", "dónde queda la escuela", "quién está hablando"],
-        "answerIndex": 2,
-        "hint": "Cada guioncito le pertenece a un personajito distinto.",
-        "explanation": "¡Muy bien! En el guión teatral, cada guion nos dice quién habla. ¡Atrapaste a Rattata!"
-      },
-      {
-        "id": "q5",
-        "wildPokemon": "Squirtle",
-        "readingPassage": "Para hacer chicha morada: lava las frutas, mézclalas con el jugo y sirve en un vaso.",
-        "question": "Un texto instructivo nos ayuda a...",
-        "options": ["conocer la historia de mi abuelo", "aprender a hacer algo paso a paso", "ganar un partido de fútbol"],
-        "answerIndex": 1,
-        "hint": "Piensa en una receta o en las reglas de un juego.",
-        "explanation": "¡Excelente! Los textos instructivos nos dan pasos para hacer cosas. ¡Atrapaste a Squirtle!"
-      },
-      {
-        "id": "q6",
-        "wildPokemon": "Charmander",
-        "readingPassage": "En la historieta, Pikachu dice: ¡Zas! Y dibujan rayos con su cola.",
-        "question": "¿Qué es una historieta?",
-        "options": ["una lista de compras del mercado", "una canción que no se canta", "un cuento con dibujos y bocas de diálogo"],
-        "answerIndex": 2,
-        "hint": "Busca dibujitos, bocas de diálogo y palotras como ¡Zas!",
-        "explanation": "¡Muy bien! La historieta cuenta cuentos con dibujos y bocas de diálogo. ¡Atrapaste a Charmander!"
-      },
-      {
-        "id": "q7",
-        "wildPokemon": "Bulbasaur",
-        "readingPassage": "En la selva hay peces, aves, monos y mariposas. Todos viven juntos en el mismo lugar.",
-        "question": "¿Cuál es la idea principal del texto?",
-        "options": ["los monos juegan al fútbol en la selva", "la selva es un lugar con muchos animales", "las mariposas cantan todas las mañanas"],
-        "answerIndex": 1,
-        "hint": "La idea principal resume de qué trata todo el texto.",
-        "explanation": "¡Genial! La idea principal nos dice que la selva tiene muchos animales. ¡Atrapaste a Bulbasaur!"
-      },
-      {
-        "id": "q8",
-        "wildPokemon": "Zubat",
-        "readingPassage": "¿Dónde está mi pelota? ¡La encontré en el patio!",
-        "question": "En la primera oración usamos signos de interrogación porque...",
-        "options": ["hacemos una pregunta", "estamos contentos", "escribimos un nombre"],
-        "answerIndex": 0,
-        "hint": "Lee la primera oración y fíjate si termina con un signo de interrogación.",
-        "explanation": "¡Exacto! Usamos signos de interrogación cuando hacemos una pregunta. ¡Atrapaste a Zubat!"
-      },
-      {
-        "id": "q9",
-        "wildPokemon": "Rattata",
-        "readingPassage": "La maestra lee cuentos en el aula. A mí me encanta escucharlos.",
-        "question": "En la oración 'La maestra lee cuentos en el aula', ¿quién realiza la acción?",
-        "options": ["lee", "el aula", "la maestra"],
-        "answerIndex": 2,
-        "hint": "El sujeto es quien hace la acción, no lo que se come ni el verbo.",
-        "explanation": "¡Muy bien! La maestra es la que realiza la acción de leer. ¡Atrapaste a Rattata!"
-      },
-      {
-        "id": "q10",
-        "wildPokemon": "Pikachu",
-        "readingPassage": "¡Qué lindo es el Perú! Todos lo queremos mucho.",
-        "question": "¿Qué signo usamos al inicio y al final para mostrar emoción?",
-        "options": ["los signos de exclamación", "los signos de interrogación", "las comillas"],
-        "answerIndex": 0,
-        "hint": "Ese signo también se usa cuando gritamos de alegría.",
-        "explanation": "¡Genial! Los signos de exclamación van al inicio y al final para mostrar emoción. ¡Atrapaste a Pikachu!"
-      },
-      {
-        "id": "q11",
-        "wildPokemon": "Charmander",
-        "readingPassage": "Dobla la hoja por la mitad. Luego dobla las puntas hacia el centro. ¡Listo para volar!",
-        "question": "En un texto instructivo, ¿qué palabras nos dan los pasos?",
-        "options": ["palabras mágicas que hacen volar", "números o palabras como 'primero' y 'luego'", "solo nombres de amigos"],
-        "answerIndex": 1,
-        "hint": "Busca las palabritas que cuentan los pasos uno por uno.",
-        "explanation": "¡Muy bien! Las palabras como 'primero' y 'luego' nos dan los pasos del texto instructivo. ¡Atrapaste a Charmander!"
-      },
-      {
-        "id": "q12",
-        "wildPokemon": "Zubat",
-        "readingPassage": "Mi abuelo me enseñó a tejer con lana de colores. Ahora yo le enseño a mi hermanito.",
-        "question": "¿Cuál es la idea principal del texto?",
-        "options": ["mi abuelo tiene lanas de colores", "mi hermanito no quiere jugar", "aprender y enseñar cosas nuevas"],
-        "answerIndex": 2,
-        "hint": "Piensa qué pasa en las dos oraciones juntas.",
-        "explanation": "¡Excelente! La idea principal es que aprendemos y enseñamos cosas nuevas. ¡Atrapaste a Zubat!"
-      }
-    ]
-  }
+  "id": "comunicacion-leer-escribir-2do",
+  "title": "¡Leamos y escribamos con alegría!",
+  "subject": "Comunicación",
+  "gymName": "Gimnasio Plaza de Armas",
+  "badgeName": "Medalla Cóndor",
+  "badgeColor": "#f59e0b",
+  "questions": [
+    {
+      "id": "q1",
+      "wildPokemon": "Caterpie",
+      "readingPassage": "La oruga come hojas verdes.",
+      "question": "En la oración «La oruga come hojas verdes», ¿quién realiza la acción? Ese es el sujeto.",
+      "options": ["Come", "Hojas verdes", "La oruga"],
+      "answerIndex": 2,
+      "hint": "El sujeto es quien realiza la acción, no el verbo ni lo que se come.",
+      "explanation": "¡Muy bien! «La oruga» es quien realiza la acción de comer, por eso es el sujeto. ¡Atrapaste a Caterpie!"
+    },
+    {
+      "id": "q2",
+      "wildPokemon": "Pidgey",
+      "readingPassage": "El cóndor vuela alto en los Andes.",
+      "question": "En la oración «El cóndor vuela alto en los Andes», ¿qué se dice que hace el cóndor? Esa parte es el predicado.",
+      "options": ["Vuela alto en los Andes", "El cóndor", "Los Andes"],
+      "answerIndex": 0,
+      "hint": "Busca la parte de la oración que expresa la acción que realiza el cóndor.",
+      "explanation": "¡Exacto! «Vuela alto en los Andes» es el predicado porque indica lo que hace el sujeto. ¡Atrapaste a Pidgey!"
+    },
+    {
+      "id": "q3",
+      "wildPokemon": "Pikachu",
+      "readingPassage": "¡Qué alegría! ¿Vendrás a mi casa?",
+      "question": "¿Para qué usamos los signos de interrogación (¿?) y de exclamación (¡!)?",
+      "options": ["Para escribir números grandes", "Para hacer preguntas y expresar emoción", "Para separar cada palabra"],
+      "answerIndex": 1,
+      "hint": "Un signo sirve para preguntar y el otro para mostrar sorpresa o alegría.",
+      "explanation": "¡Genial! Estos signos nos ayudan a preguntar y a expresar emociones al leer. ¡Atrapaste a Pikachu!"
+    },
+    {
+      "id": "q4",
+      "wildPokemon": "Rattata",
+      "readingPassage": "—¿Dónde vives, amigo? —Vivo en la selva del Perú.",
+      "question": "En un diálogo teatral, ¿qué nos indican las rayas o guiones largos (—)?",
+      "options": ["Cuántas letras tiene la palabra", "Dónde queda la escuela", "Cuándo interviene cada personaje"],
+      "answerIndex": 2,
+      "hint": "Cada raya marca el turno en que habla un personaje distinto.",
+      "explanation": "¡Muy bien! En los diálogos de teatro, cada raya nos indica qué personaje está hablando. ¡Atrapaste a Rattata!"
+    },
+    {
+      "id": "q5",
+      "wildPokemon": "Squirtle",
+      "readingPassage": "Para preparar chicha morada: hierve el maíz morado con piña, cuela el líquido, endulza al gusto y sirve en un vaso.",
+      "question": "¿Para qué sirve un texto instructivo como una receta?",
+      "options": ["Para conocer la historia de mi abuelo", "Para aprender a hacer algo paso a paso", "Para ganar un partido de fútbol"],
+      "answerIndex": 1,
+      "hint": "Piensa en una receta de cocina o en las instrucciones para armar un juguete.",
+      "explanation": "¡Excelente! Los textos instructivos nos explican paso a paso cómo preparar o hacer algo. ¡Atrapaste a Squirtle!"
+    },
+    {
+      "id": "q6",
+      "wildPokemon": "Charmander",
+      "readingPassage": "En la historieta, Pikachu dice: «¡Zas!» mientras salen rayos de sus mejillas.",
+      "question": "¿Qué es una historieta?",
+      "options": ["Una lista de compras del mercado", "Una canción que no se canta", "Una historia contada con dibujos y globos de diálogo"],
+      "answerIndex": 2,
+      "hint": "Fíjate en cómo se combinan las viñetas dibujadas con los globos donde hablan los personajes.",
+      "explanation": "¡Muy bien! La historieta narra historias usando dibujos, globos de diálogo y sonidos como «¡Zas!». ¡Atrapaste a Charmander!"
+    },
+    {
+      "id": "q7",
+      "wildPokemon": "Bulbasaur",
+      "readingPassage": "En la selva hay peces, aves, monos y mariposas. Todos viven juntos en el mismo lugar.",
+      "question": "¿Cuál es la idea principal del texto?",
+      "options": ["Los monos juegan al fútbol en la selva", "La selva es el hogar de muchos animales", "Las mariposas cantan todas las mañanas"],
+      "answerIndex": 1,
+      "hint": "La idea principal resume lo más importante de todo el texto.",
+      "explanation": "¡Genial! La idea principal nos dice que la selva es un lugar donde viven muchos animales. ¡Atrapaste a Bulbasaur!"
+    },
+    {
+      "id": "q8",
+      "wildPokemon": "Zubat",
+      "readingPassage": "¿Dónde está mi pelota? ¡La encontré en el patio!",
+      "question": "¿Por qué usamos signos de interrogación (¿?) en la primera oración?",
+      "options": ["Porque estamos haciendo una pregunta", "Porque estamos gritando de emoción", "Porque escribimos un nombre propio"],
+      "answerIndex": 0,
+      "hint": "Lee la primera oración con atención: ¿busca una respuesta?",
+      "explanation": "¡Exacto! Usamos los signos de interrogación al inicio y al final cuando hacemos una pregunta. ¡Atrapaste a Zubat!"
+    },
+    {
+      "id": "q9",
+      "wildPokemon": "Rattata",
+      "readingPassage": "La maestra lee cuentos en el aula. A mí me encanta escucharlos.",
+      "question": "En la oración «La maestra lee cuentos en el aula», ¿quién realiza la acción?",
+      "options": ["Lee", "El aula", "La maestra"],
+      "answerIndex": 2,
+      "hint": "El sujeto es la persona que realiza la acción de leer.",
+      "explanation": "¡Muy bien! «La maestra» es quien realiza la acción de leer, por eso es el sujeto. ¡Atrapaste a Rattata!"
+    },
+    {
+      "id": "q10",
+      "wildPokemon": "Pikachu",
+      "readingPassage": "¡Qué lindo es el Perú! Todos lo queremos mucho.",
+      "question": "¿Qué signos usamos al inicio y al final de «¡Qué lindo es el Perú!» para expresar emoción?",
+      "options": ["Los signos de exclamación", "Los signos de interrogación", "Las comillas"],
+      "answerIndex": 0,
+      "hint": "Son los signos que se usan cuando expresamos alegría, sorpresa o admiración.",
+      "explanation": "¡Genial! Los signos de exclamación (¡!) van al inicio y al final para expresar emoción. ¡Atrapaste a Pikachu!"
+    },
+    {
+      "id": "q11",
+      "wildPokemon": "Charmander",
+      "readingPassage": "Primero, dobla la hoja por la mitad. Luego, dobla las puntas hacia el centro. ¡Listo para volar!",
+      "question": "En un texto instructivo, ¿qué palabras nos ayudan a ordenar los pasos?",
+      "options": ["Palabras mágicas que hacen volar", "Palabras de orden como «primero» y «luego»", "Solo nombres de amigos"],
+      "answerIndex": 1,
+      "hint": "Busca en la lectura las palabras que indican qué se hace antes y qué se hace después.",
+      "explanation": "¡Muy bien! Palabras como «primero» y «luego» ordenan los pasos en un texto instructivo. ¡Atrapaste a Charmander!"
+    },
+    {
+      "id": "q12",
+      "wildPokemon": "Zubat",
+      "readingPassage": "Mi abuelo me enseñó a tejer con lana de colores. Ahora yo le enseño a mi hermanito.",
+      "question": "¿Cuál es la idea principal del texto?",
+      "options": ["Mi abuelo tiene lanas de colores", "Mi hermanito no quiere jugar", "Aprender y compartir lo que sabemos con los demás"],
+      "answerIndex": 2,
+      "hint": "Piensa en lo que tienen en común las dos oraciones del texto.",
+      "explanation": "¡Excelente! La idea principal es cómo aprendemos de los mayores y luego enseñamos a otros. ¡Atrapaste a Zubat!"
+    }
+  ]
+}

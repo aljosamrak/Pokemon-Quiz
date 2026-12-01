@@ -1,130 +1,130 @@
 {
-    "id": "personal-social-comunidad-e-historia",
-    "title": "Mi comunidad, mi Perú y su historia",
-    "subject": "Personal Social",
-    "gymName": "Gimnasio Cusco Sagrado",
-    "badgeName": "Medalla Paracas",
-    "badgeColor": "#6366f1",
-    "questions": [
-      {
-        "id": "q1",
-        "wildPokemon": "Bulbasaur",
-        "readingPassage": null,
-        "question": "¿De qué está hecha nuestra Tierra para que los seres vivos podamos vivir?",
-        "options": ["de jugo y galletas", "de aire, agua y suelo", "solo de papel"],
-        "answerIndex": 1,
-        "hint": "Piensa en lo que respiras, lo que bebes y donde crecen las plantas.",
-        "explanation": "¡Muy bien! La Tierra tiene aire, agua y suelo para cuidar a los seres vivos. ¡Atrapaste a Bulbasaur!"
-      },
-      {
-        "id": "q2",
-        "wildPokemon": "Squirtle",
-        "readingPassage": null,
-        "question": "En la sierra del Perú, ¿cuándo llueve más y crecen las plantas?",
-        "options": ["cuando no hay nubes en el cielo", "en la época seca sin lluvia", "en la época de lluvias"],
-        "answerIndex": 2,
-        "hint": "Piensa en la estación que trae nubes y gotitas.",
-        "explanation": "¡Exacto! En la época de lluvias llueve más y las plantas crecen felices. ¡Atrapaste a Squirtle!"
-      },
-      {
-        "id": "q3",
-        "wildPokemon": "Pikachu",
-        "readingPassage": null,
-        "question": "El agua que sale por la llave y la luz eléctrica son ejemplos de...",
-        "options": ["juguetes para jugar en el patio", "servicios públicos que llegan a tu casa", "canciones que cantamos en clase"],
-        "answerIndex": 1,
-        "hint": "Pregúntate quién pone el agua y la luz en tu casa.",
-        "explanation": "¡Genial! El agua y la luz eléctrica son servicios públicos que cuidan a nuestra comunidad. ¡Atrapaste a Pikachu!"
-      },
-      {
-        "id": "q4",
-        "wildPokemon": "Pidgey",
-        "readingPassage": null,
-        "question": "En mi localidad, ¿dónde podemos pedir ayuda para resolver problemas del barrio?",
-        "options": ["en el cine de la ciudad", "en la panadería de la esquina", "en la municipalidad"],
-        "answerIndex": 2,
-        "hint": "Es un edificio donde trabajan personas que ayudan a todos.",
-        "explanation": "¡Muy bien! La municipalidad es una institución que ayuda a resolver problemas del barrio. ¡Atrapaste a Pidgey!"
-      },
-      {
-        "id": "q5",
-        "wildPokemon": "Rattata",
-        "readingPassage": null,
-        "question": "En mi comunidad, ¿quién barre las calles por la mañana para que estén limpias?",
-        "options": ["el barrendero del barrio", "la maestra de dibujo", "el panadero del mercado"],
-        "answerIndex": 0,
-        "hint": "Esa persona nos ayuda con una escoba y un recogedor.",
-        "explanation": "¡Excelente! El barrendero es uno de los servidores que cuidan a nuestra comunidad. ¡Atrapaste a Rattata!"
-      },
-      {
-        "id": "q6",
-        "wildPokemon": "Charmander",
-        "readingPassage": null,
-        "question": "En el período lítico, los primeros peruanos cazaban y usaban herramientas de piedra. Después, en el período arcaico, aprendieron a...",
-        "options": ["volar entre las nubes", "escribir con muchos colores", "sembrar y cuidar sus propias plantas"],
-        "answerIndex": 2,
-        "hint": "Piensa qué hacen los agricultores del campo.",
-        "explanation": "¡Genial! En el período arcaico aprendieron a sembrar, ¡y así nació la agricultura! ¡Atrapaste a Charmander!"
-      },
-      {
-        "id": "q7",
-        "wildPokemon": "Zubat",
-        "readingPassage": null,
-        "question": "La cultura Chavín, en los Andes, construyó templos muy especiales. ¿Qué tenían de diferente?",
-        "options": ["piscinas grandes para nadar", "pasadizos y galerías bajo la tierra donde sonaba el agua", "tienditas de dulces en la entrada"],
-        "answerIndex": 1,
-        "hint": "Recuerda que 'subterráneo' significa debajo de la tierra.",
-        "explanation": "¡Muy bien! Los templos de Chavín tenían pasadizos y galerías bajo la tierra. ¡Atrapaste a Zubat!"
-      },
-      {
-        "id": "q8",
-        "wildPokemon": "Caterpie",
-        "readingPassage": null,
-        "question": "La cultura Paracas, en la costa del Perú, es famosa por sus textiles con muchos colores. ¿Qué hacían muy bien?",
-        "options": ["tejer mantos y ropas llenas de colores", "hacer aviones de papel", "construir rascacielos muy altos"],
-        "answerIndex": 0,
-        "hint": "Piensa en un bichito que hace hilos brillantes.",
-        "explanation": "¡Excelente! Paracas tejía mantos y ropas con colores hermosos, como el hilo de seda. ¡Atrapaste a Caterpie!"
-      },
-      {
-        "id": "q9",
-        "wildPokemon": "Pikachu",
-        "readingPassage": null,
-        "question": "¿Qué servicio público nos ayuda a hablar por teléfono o enviar mensajes?",
-        "options": ["el servicio de comunicaciones", "el servicio de juguetes", "el servicio de dulces"],
-        "answerIndex": 0,
-        "hint": "Con ese servicio hablas con tu abuelita.",
-        "explanation": "¡Muy bien! El servicio de comunicaciones nos ayuda a hablar y enviar mensajes. ¡Atrapaste a Pikachu!"
-      },
-      {
-        "id": "q10",
-        "wildPokemon": "Squirtle",
-        "readingPassage": null,
-        "question": "En mi comunidad, ¿dónde podemos ir cuando estamos enfermos?",
-        "options": ["a la peluquería del barrio", "al puesto de salud", "al cine de la ciudad"],
-        "answerIndex": 1,
-        "hint": "Allá te ayudan doctores y enfermeras.",
-        "explanation": "¡Exacto! En el puesto de salud nos cuidan cuando estamos enfermos. ¡Atrapaste a Squirtle!"
-      },
-      {
-        "id": "q11",
-        "wildPokemon": "Charmander",
-        "readingPassage": null,
-        "question": "En mi comunidad, ¿quién nos enseña a leer y escribir en la escuela?",
-        "options": ["la maestra de la escuela", "el panadero del mercado", "el barrendero del barrio"],
-        "answerIndex": 0,
-        "hint": "Esa persona nos ayuda a aprender cada día.",
-        "explanation": "¡Genial! La maestra es una servidora que cuida de nuestra educación. ¡Atrapaste a Charmander!"
-      },
-      {
-        "id": "q12",
-        "wildPokemon": "Caterpie",
-        "readingPassage": null,
-        "question": "Los mantos de Paracas tenían dibujitos de animales del mar. ¿Por qué crees que los dibujaban?",
-        "options": ["porque querían aprender a volar", "porque les gustaban los juguetes", "porque vivían cerca del mar y lo cuidaban"],
-        "answerIndex": 2,
-        "hint": "Piensa qué veían todos los días desde su casa.",
-        "explanation": "¡Excelente! Paracas vivía junto al mar, por eso sus textiles tenían animales marinos. ¡Atrapaste a Caterpie!"
-      }
-    ]
-  }
+  "id": "personal-social-comunidad-e-historia",
+  "title": "Mi comunidad, mi Perú y su historia",
+  "subject": "Personal Social",
+  "gymName": "Gimnasio Cusco Sagrado",
+  "badgeName": "Medalla Paracas",
+  "badgeColor": "#6366f1",
+  "questions": [
+    {
+      "id": "q1",
+      "wildPokemon": "Bulbasaur",
+      "readingPassage": null,
+      "question": "¿Qué elementos naturales tiene nuestro planeta Tierra para que los seres vivos podamos vivir?",
+      "options": ["Solo rocas y arena", "Aire, agua y suelo", "Plástico y metal"],
+      "answerIndex": 1,
+      "hint": "Piensa en lo que respiras, lo que bebes y donde crecen las plantas.",
+      "explanation": "¡Muy bien! La Tierra nos brinda aire, agua y suelo para que todos los seres vivos podamos vivir. ¡Atrapaste a Bulbasaur!"
+    },
+    {
+      "id": "q2",
+      "wildPokemon": "Squirtle",
+      "readingPassage": null,
+      "question": "En la sierra del Perú, ¿en qué época del año llueve más y reverdecen los campos?",
+      "options": ["En la época de heladas", "En la época seca", "En la época de lluvias"],
+      "answerIndex": 2,
+      "hint": "Es la temporada del año en la que el cielo se llena de nubes cargadas de agua.",
+      "explanation": "¡Exacto! En la época de lluvias cae más agua y las plantas crecen fuertes y verdes. ¡Atrapaste a Squirtle!"
+    },
+    {
+      "id": "q3",
+      "wildPokemon": "Pikachu",
+      "readingPassage": null,
+      "question": "¿Qué son el agua potable que sale del caño y la luz eléctrica que ilumina nuestras casas?",
+      "options": ["Recursos que nacen solos en el jardín", "Servicios públicos que llegan a nuestra comunidad", "Adornos de las calles"],
+      "answerIndex": 1,
+      "hint": "Son servicios básicos que las instituciones hacen llegar a nuestros hogares.",
+      "explanation": "¡Genial! El agua potable y la luz eléctrica son servicios públicos esenciales para nuestra comunidad. ¡Atrapaste a Pikachu!"
+    },
+    {
+      "id": "q4",
+      "wildPokemon": "Pidgey",
+      "readingPassage": null,
+      "question": "En nuestra localidad, ¿a qué institución acudimos para pedir ayuda y mejorar los parques o calles del barrio?",
+      "options": ["Al cine de la ciudad", "A la panadería de la esquina", "A la municipalidad"],
+      "answerIndex": 2,
+      "hint": "Es la institución donde trabajan el alcalde o alcaldesa y los regidores.",
+      "explanation": "¡Muy bien! La municipalidad es la institución encargada de cuidar y mejorar nuestro barrio. ¡Atrapaste a Pidgey!"
+    },
+    {
+      "id": "q5",
+      "wildPokemon": "Rattata",
+      "readingPassage": null,
+      "question": "En nuestra comunidad, ¿qué trabajador se encarga de barrer las calles para mantenerlas limpias?",
+      "options": ["El trabajador de limpieza pública", "La profesora de arte", "El panadero del mercado"],
+      "answerIndex": 0,
+      "hint": "Esta persona recorre las calles desde muy temprano con su escoba y recogedor.",
+      "explanation": "¡Excelente! El trabajador de limpieza pública es un servidor muy importante que mantiene limpia nuestra comunidad. ¡Atrapaste a Rattata!"
+    },
+    {
+      "id": "q6",
+      "wildPokemon": "Charmander",
+      "readingPassage": null,
+      "question": "En el período lítico, los primeros pobladores del Perú cazaban y usaban herramientas de piedra. Luego, en el período arcaico, ¿qué aprendieron a hacer?",
+      "options": ["A construir aviones", "A escribir libros en papel", "A sembrar y cultivar sus propias plantas"],
+      "answerIndex": 2,
+      "hint": "Piensa en la actividad que realizan los agricultores en la chacra.",
+      "explanation": "¡Genial! En el período arcaico aprendieron a cultivar plantas y domesticar animales: ¡así nació la agricultura! ¡Atrapaste a Charmander!"
+    },
+    {
+      "id": "q7",
+      "wildPokemon": "Zubat",
+      "readingPassage": null,
+      "question": "La cultura Chavín, en los Andes del Perú, construyó templos muy especiales. ¿Qué tenían en su interior?",
+      "options": ["Piscinas grandes para nadar", "Pasadizos y galerías subterráneas donde corría el agua", "Tiendas de dulces en la entrada"],
+      "answerIndex": 1,
+      "hint": "Recuerda que «subterráneo» significa que está construido debajo de la tierra.",
+      "explanation": "¡Muy bien! Los templos de Chavín tenían pasadizos y galerías subterráneas por donde corría el agua haciendo un sonido impresionante. ¡Atrapaste a Zubat!"
+    },
+    {
+      "id": "q8",
+      "wildPokemon": "Caterpie",
+      "readingPassage": null,
+      "question": "La cultura Paracas, en la costa del Perú, es famosa en todo el mundo por sus textiles. ¿Qué elaboraban con gran maestría?",
+      "options": ["Mantos y prendas tejidas con muchos colores", "Barcos de metal", "Edificios muy altos"],
+      "answerIndex": 0,
+      "hint": "Usaban algodón y lana de camélidos teñidos con colores brillantes para vestir.",
+      "explanation": "¡Excelente! Los Paracas tejían hermosos mantos y prendas de colores usando algodón y lana de alpaca o vicuña. ¡Atrapaste a Caterpie!"
+    },
+    {
+      "id": "q9",
+      "wildPokemon": "Pikachu",
+      "readingPassage": null,
+      "question": "¿Qué servicio nos permite hablar por teléfono o enviar mensajes a familiares que están lejos?",
+      "options": ["El servicio de telecomunicaciones", "El servicio de agua potable", "El servicio de limpieza"],
+      "answerIndex": 0,
+      "hint": "Es el servicio que hace funcionar los teléfonos e internet.",
+      "explanation": "¡Muy bien! El servicio de telecomunicaciones nos ayuda a comunicarnos y enviar mensajes a distancia. ¡Atrapaste a Pikachu!"
+    },
+    {
+      "id": "q10",
+      "wildPokemon": "Squirtle",
+      "readingPassage": null,
+      "question": "En nuestra comunidad, ¿a qué institución debemos acudir cuando estamos enfermos o nos sentimos mal?",
+      "options": ["A la peluquería del barrio", "Al puesto de salud o posta médica", "Al cine de la ciudad"],
+      "answerIndex": 1,
+      "hint": "Allí trabajan médicos y enfermeras que cuidan nuestra salud.",
+      "explanation": "¡Exacto! En el puesto de salud o posta médica nos atienden y cuidan cuando estamos enfermos. ¡Atrapaste a Squirtle!"
+    },
+    {
+      "id": "q11",
+      "wildPokemon": "Charmander",
+      "readingPassage": null,
+      "question": "En nuestra comunidad, ¿qué servidora pública nos enseña a leer, escribir y convivir en la escuela?",
+      "options": ["La maestra", "La panadera del mercado", "La conductora del bus"],
+      "answerIndex": 0,
+      "hint": "Esta persona nos acompaña cada día en el aula para ayudarnos a aprender.",
+      "explanation": "¡Genial! La maestra es una servidora muy valiosa que guía nuestra educación en la escuela. ¡Atrapaste a Charmander!"
+    },
+    {
+      "id": "q12",
+      "wildPokemon": "Caterpie",
+      "readingPassage": null,
+      "question": "Los mantos de la cultura Paracas tenían bordados de peces, aves y otros animales marinos. ¿Por qué los representaban?",
+      "options": ["Porque vivían en lo alto de los nevados", "Porque veían esos animales en la televisión", "Porque vivían junto al mar y era muy importante para su vida"],
+      "answerIndex": 2,
+      "hint": "Piensa en el paisaje natural que rodeaba a los antiguos pobladores de Paracas, en Ica.",
+      "explanation": "¡Excelente! Los Paracas vivían en la costa junto al mar, por eso valoraban y representaban a los animales marinos en sus tejidos. ¡Atrapaste a Caterpie!"
+    }
+  ]
+}
