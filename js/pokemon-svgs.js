@@ -1,6 +1,6 @@
 const SVG_POKEMON = {
     Charmander: `https://play.pokemonshowdown.com/sprites/ani/charmander.gif`,
-    Charlemeleon: `https://play.pokemonshowdown.com/sprites/ani/charmeleon.gif`,
+    Charmeleon: `https://play.pokemonshowdown.com/sprites/ani/charmeleon.gif`,
     Charizard: `https://play.pokemonshowdown.com/sprites/ani/charizard.gif`,
     Squirtle: `https://play.pokemonshowdown.com/sprites/ani/squirtle.gif`,
     Wartortle: `https://play.pokemonshowdown.com/sprites/ani/wartortle.gif`,
