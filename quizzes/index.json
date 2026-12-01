@@ -52,5 +52,14 @@
         "badgeName": "Medalla Paracas",
         "badgeColor": "#6366f1",
         "file": "quizzes/personal-social-comunidad-e-historia.json"
+    },
+    {
+        "id": "ingles-playtime-clothes-phonics",
+        "title": "Playtime & Cool Clothes!",
+        "subject": "Inglés",
+        "gymName": "Gimnasio Ciudad Azulona",
+        "badgeName": "Medalla Arcoíris",
+        "badgeColor": "#ec4899",
+        "file": "quizzes/ingles-playtime-clothes-phonics.json"
     }
 ]
