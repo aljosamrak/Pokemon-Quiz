@@ -1,4 +1,4 @@
-  {
+{
     "id": "personal-social-comunidad-e-historia",
     "title": "Mi comunidad, mi Perú y su historia",
     "subject": "Personal Social",
@@ -70,8 +70,8 @@
         "id": "q7",
         "wildPokemon": "Zubat",
         "readingPassage": null,
-        "question": "La cultura Chavín, en los Andes, hizo templos con galerías subterráneas donde sonaba el agua. ¿Qué era especial de sus templos?",
-        "options": ["piscinas grandes para nadar", "pasadizos y galerías bajo la tierra", "tienditas de dulces en la entrada"],
+        "question": "La cultura Chavín, en los Andes, construyó templos muy especiales. ¿Qué tenían de diferente?",
+        "options": ["piscinas grandes para nadar", "pasadizos y galerías bajo la tierra donde sonaba el agua", "tienditas de dulces en la entrada"],
         "answerIndex": 1,
         "hint": "Recuerda que 'subterráneo' significa debajo de la tierra.",
         "explanation": "¡Muy bien! Los templos de Chavín tenían pasadizos y galerías bajo la tierra. ¡Atrapaste a Zubat!"
@@ -85,6 +85,46 @@
         "answerIndex": 0,
         "hint": "Piensa en un bichito que hace hilos brillantes.",
         "explanation": "¡Excelente! Paracas tejía mantos y ropas con colores hermosos, como el hilo de seda. ¡Atrapaste a Caterpie!"
+      },
+      {
+        "id": "q9",
+        "wildPokemon": "Pikachu",
+        "readingPassage": null,
+        "question": "¿Qué servicio público nos ayuda a hablar por teléfono o enviar mensajes?",
+        "options": ["el servicio de comunicaciones", "el servicio de juguetes", "el servicio de dulces"],
+        "answerIndex": 0,
+        "hint": "Con ese servicio hablas con tu abuelita.",
+        "explanation": "¡Muy bien! El servicio de comunicaciones nos ayuda a hablar y enviar mensajes. ¡Atrapaste a Pikachu!"
+      },
+      {
+        "id": "q10",
+        "wildPokemon": "Squirtle",
+        "readingPassage": null,
+        "question": "En mi comunidad, ¿dónde podemos ir cuando estamos enfermos?",
+        "options": ["a la peluquería del barrio", "al puesto de salud", "al cine de la ciudad"],
+        "answerIndex": 1,
+        "hint": "Allá te ayudan doctores y enfermeras.",
+        "explanation": "¡Exacto! En el puesto de salud nos cuidan cuando estamos enfermos. ¡Atrapaste a Squirtle!"
+      },
+      {
+        "id": "q11",
+        "wildPokemon": "Charmander",
+        "readingPassage": null,
+        "question": "En mi comunidad, ¿quién nos enseña a leer y escribir en la escuela?",
+        "options": ["la maestra de la escuela", "el panadero del mercado", "el barrendero del barrio"],
+        "answerIndex": 0,
+        "hint": "Esa persona nos ayuda a aprender cada día.",
+        "explanation": "¡Genial! La maestra es una servidora que cuida de nuestra educación. ¡Atrapaste a Charmander!"
+      },
+      {
+        "id": "q12",
+        "wildPokemon": "Caterpie",
+        "readingPassage": null,
+        "question": "Los mantos de Paracas tenían dibujitos de animales del mar. ¿Por qué crees que los dibujaban?",
+        "options": ["porque querían aprender a volar", "porque les gustaban los juguetes", "porque vivían cerca del mar y lo cuidaban"],
+        "answerIndex": 2,
+        "hint": "Piensa qué veían todos los días desde su casa.",
+        "explanation": "¡Excelente! Paracas vivía junto al mar, por eso sus textiles tenían animales marinos. ¡Atrapaste a Caterpie!"
       }
     ]
   }

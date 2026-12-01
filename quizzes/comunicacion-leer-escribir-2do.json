@@ -1,4 +1,4 @@
-  {
+{
     "id": "comunicacion-leer-escribir-2do",
     "title": "¡Leamos y escribamos con alegría!",
     "subject": "Comunicación",
@@ -85,6 +85,46 @@
         "answerIndex": 0,
         "hint": "Lee la primera oración y fíjate si termina con un signo de interrogación.",
         "explanation": "¡Exacto! Usamos signos de interrogación cuando hacemos una pregunta. ¡Atrapaste a Zubat!"
+      },
+      {
+        "id": "q9",
+        "wildPokemon": "Rattata",
+        "readingPassage": "La maestra lee cuentos en el aula. A mí me encanta escucharlos.",
+        "question": "En la oración 'La maestra lee cuentos en el aula', ¿quién realiza la acción?",
+        "options": ["lee", "el aula", "la maestra"],
+        "answerIndex": 2,
+        "hint": "El sujeto es quien hace la acción, no lo que se come ni el verbo.",
+        "explanation": "¡Muy bien! La maestra es la que realiza la acción de leer. ¡Atrapaste a Rattata!"
+      },
+      {
+        "id": "q10",
+        "wildPokemon": "Pikachu",
+        "readingPassage": "¡Qué lindo es el Perú! Todos lo queremos mucho.",
+        "question": "¿Qué signo usamos al inicio y al final para mostrar emoción?",
+        "options": ["los signos de exclamación", "los signos de interrogación", "las comillas"],
+        "answerIndex": 0,
+        "hint": "Ese signo también se usa cuando gritamos de alegría.",
+        "explanation": "¡Genial! Los signos de exclamación van al inicio y al final para mostrar emoción. ¡Atrapaste a Pikachu!"
+      },
+      {
+        "id": "q11",
+        "wildPokemon": "Charmander",
+        "readingPassage": "Dobla la hoja por la mitad. Luego dobla las puntas hacia el centro. ¡Listo para volar!",
+        "question": "En un texto instructivo, ¿qué palabras nos dan los pasos?",
+        "options": ["palabras mágicas que hacen volar", "números o palabras como 'primero' y 'luego'", "solo nombres de amigos"],
+        "answerIndex": 1,
+        "hint": "Busca las palabritas que cuentan los pasos uno por uno.",
+        "explanation": "¡Muy bien! Las palabras como 'primero' y 'luego' nos dan los pasos del texto instructivo. ¡Atrapaste a Charmander!"
+      },
+      {
+        "id": "q12",
+        "wildPokemon": "Zubat",
+        "readingPassage": "Mi abuelo me enseñó a tejer con lana de colores. Ahora yo le enseño a mi hermanito.",
+        "question": "¿Cuál es la idea principal del texto?",
+        "options": ["mi abuelo tiene lanas de colores", "mi hermanito no quiere jugar", "aprender y enseñar cosas nuevas"],
+        "answerIndex": 2,
+        "hint": "Piensa qué pasa en las dos oraciones juntas.",
+        "explanation": "¡Excelente! La idea principal es que aprendemos y enseñamos cosas nuevas. ¡Atrapaste a Zubat!"
       }
     ]
   }

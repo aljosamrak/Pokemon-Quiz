@@ -1,4 +1,4 @@
-  {
+{
     "id": "matematica-division-y-fracciones",
     "title": "¡Matemáticas en el mercado peruano!",
     "subject": "Matemática",
@@ -61,10 +61,10 @@
         "wildPokemon": "Charmander",
         "readingPassage": "La panadera sacó una pizza redonda del horno.",
         "question": "El borde redondo que rodea a la pizza se llama...",
-        "options": ["el centro de la pizza", "la circunferencia o el borde redondo", "una línea recta"],
+        "options": ["el centro de la pizza", "la circunferencia", "una línea recta"],
         "answerIndex": 1,
         "hint": "Toca el borde con tu dedo y sigue todo el redondito.",
-        "explanation": "¡Excelente! La circunferencia es el borde que rodea al círculo. ¡Atrapaste a Charmander!"
+        "explanation": "¡Excelente! La circunferencia es el borde redondo que rodea al círculo, como el de la pizza. ¡Atrapaste a Charmander!"
       },
       {
         "id": "q7",
@@ -85,6 +85,46 @@
         "answerIndex": 2,
         "hint": "Suma un cuartito con otro cuartito.",
         "explanation": "¡Genial! 1/4 + 1/4 = 2/4, así que comiste dos cuartos de la torta. ¡Atrapaste a Zubat!"
+      },
+      {
+        "id": "q9",
+        "wildPokemon": "Pikachu",
+        "readingPassage": null,
+        "question": "Si 8 ÷ 2 = 4, ¿cuál es la multiplicación que va con esa división?",
+        "options": ["2 × 4 = 8", "3 × 5 = 15", "6 × 6 = 36"],
+        "answerIndex": 0,
+        "hint": "La multiplicación es la familia de la división.",
+        "explanation": "¡Genial! 2 × 4 = 8 va con la división 8 ÷ 2 = 4. ¡Atrapaste a Pikachu!"
+      },
+      {
+        "id": "q10",
+        "wildPokemon": "Squirtle",
+        "readingPassage": "Cada bolsita de papas del mercado cuesta S/ 6. Tú tienes S/ 18 para comprar.",
+        "question": "¿Cuántas bolsitas de papas puedes comprar?",
+        "options": ["dos bolsitas", "seis bolsitas", "tres bolsitas"],
+        "answerIndex": 2,
+        "hint": "Reparte los dieciocho soles en partes de seis.",
+        "explanation": "¡Muy bien! 18 ÷ 6 = 3, así que puedes comprar tres bolsitas de papas. ¡Atrapaste a Squirtle!"
+      },
+      {
+        "id": "q11",
+        "wildPokemon": "Bulbasaur",
+        "readingPassage": "La abuela cortó la torta en dos partes iguales y te dio una.",
+        "question": "¿Qué fracción comiste de la torta?",
+        "options": ["un medio (1/2)", "un cuarto (1/4)", "tres cuartos (3/4)"],
+        "answerIndex": 0,
+        "hint": "Cuenta las partes iguales y mira cuál te tocó a ti.",
+        "explanation": "¡Excelente! Si comes una de las dos partes iguales, comiste un medio (1/2). ¡Atrapaste a Bulbasaur!"
+      },
+      {
+        "id": "q12",
+        "wildPokemon": "Rattata",
+        "readingPassage": "En el recreo, la fruta se reparte en dos partes iguales entre tú y tu amiga.",
+        "question": "¿Qué fracción le toca a cada una?",
+        "options": ["un cuarto (1/4)", "un medio (1/2)", "tres cuartos (3/4)"],
+        "answerIndex": 1,
+        "hint": "Cuenta las partes iguales y mira la tuya.",
+        "explanation": "¡Genial! Si hay dos partes iguales, cada una es un medio (1/2). ¡Atrapaste a Rattata!"
       }
     ]
   }

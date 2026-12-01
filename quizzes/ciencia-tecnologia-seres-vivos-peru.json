@@ -1,4 +1,4 @@
-  {
+{
     "id": "ciencia-tecnologia-seres-vivos-peru",
     "title": "¡Cuidemos a los seres vivos!",
     "subject": "Ciencia y Tecnología",
@@ -41,7 +41,7 @@
         "wildPokemon": "Rattata",
         "readingPassage": null,
         "question": "¿Cuál de estas es una tecnología que usamos todos los días?",
-        "options": ["El zapato viejo del patio", "La rama del árbol", "El celular que llevas en el bolsillo"],
+        "options": ["Una piedra del río", "Una rama del árbol", "El celular que llevas en el bolsillo"],
         "answerIndex": 2,
         "hint": "Lo tienes cerca y te ayuda a hablar con tu familia.",
         "explanation": "¡Muy bien! El celular es una tecnología que nos ayuda a comunicarnos. ¡Atrapaste a Rattata!"
@@ -85,6 +85,46 @@
         "answerIndex": 1,
         "hint": "Piensa qué necesita una pajarita para criar a sus pollitos.",
         "explanation": "¡Excelente! Si no molestamos sus nidos y cuidamos los árboles, las aves viven felices. ¡Atrapaste a Pidgey!"
+      },
+      {
+        "id": "q9",
+        "wildPokemon": "Pikachu",
+        "readingPassage": null,
+        "question": "¿Qué pasa si acerco un imán a una moneda de metal?",
+        "options": ["La moneda vuela por el cielo", "El imán desaparece", "La moneda se pega al imán"],
+        "answerIndex": 2,
+        "hint": "Acércalo despacito y observa con atención.",
+        "explanation": "¡Genial! El imán atrae a las monedas de metal, ¡qué poder tiene! ¡Atrapaste a Pikachu!"
+      },
+      {
+        "id": "q10",
+        "wildPokemon": "Squirtle",
+        "readingPassage": null,
+        "question": "En la cadena alimenticia del mar de Paracas, ¿quién se come a los pececitos?",
+        "options": ["La planta del mar", "El delfín", "La roca de la playa"],
+        "answerIndex": 1,
+        "hint": "Es un animal amigable que nada y salta en el agua.",
+        "explanation": "¡Muy bien! El delfín se come a los pececitos y forma parte de la cadena alimenticia del mar. ¡Atrapaste a Squirtle!"
+      },
+      {
+        "id": "q11",
+        "wildPokemon": "Bulbasaur",
+        "readingPassage": null,
+        "question": "¿Qué podemos hacer para proteger a las plantas de tu barrio?",
+        "options": ["Pisarlas todos los días", "Tirarles botellas y papeles", "regarlas con agua limpia"],
+        "answerIndex": 2,
+        "hint": "Piensa qué necesita una plantita para crecer fuerte.",
+        "explanation": "¡Excelente! Si las regamos y no las pisamos, las plantas crecen felices. ¡Atrapaste a Bulbasaur!"
+      },
+      {
+        "id": "q12",
+        "wildPokemon": "Rattata",
+        "readingPassage": null,
+        "question": "Un robot que limpia el mar es un ejemplo de...",
+        "options": ["Un juguete para jugar en la playa", "Una tecnología que cuida el medio ambiente", "Una comida del mercado"],
+        "answerIndex": 1,
+        "hint": "Piensa en un invento que limpia y no contamina.",
+        "explanation": "¡Genial! Los robots limpiadores son tecnología que ayuda a cuidar nuestro planeta. ¡Atrapaste a Rattata!"
       }
     ]
   }
