@@ -1,0 +1,90 @@
+  {
+    "id": "matematica-division-y-fracciones",
+    "title": "¡Matemáticas en el mercado peruano!",
+    "subject": "Matemática",
+    "gymName": "Gimnasio Mercado Central",
+    "badgeName": "Medalla Inti",
+    "badgeColor": "#fbbf24",
+    "questions": [
+      {
+        "id": "q1",
+        "wildPokemon": "Bulbasaur",
+        "readingPassage": "Mamá compró una sandía en el mercado y la cortó en dos partes iguales.",
+        "question": "En un diagrama circular de la sandía, ¿qué parte del círculo le toca a cada uno?",
+        "options": ["la mitad del círculo", "un cuartito", "toda la fruta"],
+        "answerIndex": 0,
+        "hint": "Mira el círculo y cuenta en cuántas partes iguales se cortó la sandía.",
+        "explanation": "¡Muy bien! En el diagrama circular, cada parte igual es la mitad. ¡Atrapaste a Bulbasaur!"
+      },
+      {
+        "id": "q2",
+        "wildPokemon": "Rattata",
+        "readingPassage": "Tienes 12 galletas dulces para repartir entre tres amigos del recreo.",
+        "question": "Si repartimos las 12 galletas entre 3 amigos, ¿cuántas galletas recibe cada uno?",
+        "options": ["tres galletas", "seis galletas", "cuatro galletas"],
+        "answerIndex": 2,
+        "hint": "Divide en tres grupos iguales y cuenta uno de ellos.",
+        "explanation": "¡Exacto! 12 ÷ 3 = 4, así que cada amigo recibe cuatro galletas. ¡Atrapaste a Rattata!"
+      },
+      {
+        "id": "q3",
+        "wildPokemon": "Squirtle",
+        "readingPassage": "Un vendedor de la plaza quiere repartir quince soles (S/) en cinco bolsas iguales.",
+        "question": "¿Cuántos soles van en cada bolsa?",
+        "options": ["S/ 5", "S/ 3", "S/ 2"],
+        "answerIndex": 1,
+        "hint": "Reparte los quince soles en cinco partes iguales.",
+        "explanation": "¡Genial! 15 ÷ 5 = 3, entonces cada bolsa tiene tres soles. ¡Atrapaste a Squirtle!"
+      },
+      {
+        "id": "q4",
+        "wildPokemon": "Caterpie",
+        "readingPassage": "Quieres repartir siete dulces entre tres niños del barrio.",
+        "question": "Si repartimos 7 dulces entre 3 niños, ¿qué pasa?",
+        "options": ["quedan dos dulces sin repartir", "cada niño recibe siete dulces", "los dulces desaparecen"],
+        "answerIndex": 0,
+        "hint": "Reparte uno a cada niño y mira cuántos quedan.",
+        "explanation": "¡Muy bien! 7 ÷ 3 es una división inexacta: sobran dos dulces. ¡Atrapaste a Caterpie!"
+      },
+      {
+        "id": "q5",
+        "wildPokemon": "Pikachu",
+        "readingPassage": "En la tienda hay cuatro cajas con seis papeletas cada una.",
+        "question": "¿Cuántas papeletas hay en total?",
+        "options": ["diez papeletas", "doce papeletas", "veinticuatro papeletas"],
+        "answerIndex": 2,
+        "hint": "Piensa en sumar seis, cuatro veces.",
+        "explanation": "¡Genial! 4 × 6 = 24, así que hay veinticuatro papeletas. ¡Atrapaste a Pikachu!"
+      },
+      {
+        "id": "q6",
+        "wildPokemon": "Charmander",
+        "readingPassage": "La panadera sacó una pizza redonda del horno.",
+        "question": "El borde redondo que rodea a la pizza se llama...",
+        "options": ["el centro de la pizza", "la circunferencia o el borde redondo", "una línea recta"],
+        "answerIndex": 1,
+        "hint": "Toca el borde con tu dedo y sigue todo el redondito.",
+        "explanation": "¡Excelente! La circunferencia es el borde que rodea al círculo. ¡Atrapaste a Charmander!"
+      },
+      {
+        "id": "q7",
+        "wildPokemon": "Pidgey",
+        "readingPassage": "La abuela cortó la torta de manjar blanco en cuatro partes iguales.",
+        "question": "¿Qué fracción es cada parte de la torta?",
+        "options": ["un medio (1/2)", "un cuarto (1/4)", "tres cuartos (3/4)"],
+        "answerIndex": 1,
+        "hint": "Cuenta las partes iguales de la torta y mira qué fracción es una sola parte.",
+        "explanation": "¡Muy bien! Cada parte es un cuarto, o sea 1/4 de la torta. ¡Atrapaste a Pidgey!"
+      },
+      {
+        "id": "q8",
+        "wildPokemon": "Zubat",
+        "readingPassage": "En el recreo comes un cuarto de la torta y luego otro cuartito más.",
+        "question": "¿Cuánto comiste en total?",
+        "options": ["un cuarto (1/4)", "tres cuartos (3/4)", "dos cuartos (2/4)"],
+        "answerIndex": 2,
+        "hint": "Suma un cuartito con otro cuartito.",
+        "explanation": "¡Genial! 1/4 + 1/4 = 2/4, así que comiste dos cuartos de la torta. ¡Atrapaste a Zubat!"
+      }
+    ]
+  }

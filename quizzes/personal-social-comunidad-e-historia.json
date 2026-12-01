@@ -1,0 +1,90 @@
+  {
+    "id": "personal-social-comunidad-e-historia",
+    "title": "Mi comunidad, mi Perú y su historia",
+    "subject": "Personal Social",
+    "gymName": "Gimnasio Cusco Sagrado",
+    "badgeName": "Medalla Paracas",
+    "badgeColor": "#6366f1",
+    "questions": [
+      {
+        "id": "q1",
+        "wildPokemon": "Bulbasaur",
+        "readingPassage": null,
+        "question": "¿De qué está hecha nuestra Tierra para que los seres vivos podamos vivir?",
+        "options": ["de jugo y galletas", "de aire, agua y suelo", "solo de papel"],
+        "answerIndex": 1,
+        "hint": "Piensa en lo que respiras, lo que bebes y donde crecen las plantas.",
+        "explanation": "¡Muy bien! La Tierra tiene aire, agua y suelo para cuidar a los seres vivos. ¡Atrapaste a Bulbasaur!"
+      },
+      {
+        "id": "q2",
+        "wildPokemon": "Squirtle",
+        "readingPassage": null,
+        "question": "En la sierra del Perú, ¿cuándo llueve más y crecen las plantas?",
+        "options": ["cuando no hay nubes en el cielo", "en la época seca sin lluvia", "en la época de lluvias"],
+        "answerIndex": 2,
+        "hint": "Piensa en la estación que trae nubes y gotitas.",
+        "explanation": "¡Exacto! En la época de lluvias llueve más y las plantas crecen felices. ¡Atrapaste a Squirtle!"
+      },
+      {
+        "id": "q3",
+        "wildPokemon": "Pikachu",
+        "readingPassage": null,
+        "question": "El agua que sale por la llave y la luz eléctrica son ejemplos de...",
+        "options": ["juguetes para jugar en el patio", "servicios públicos que llegan a tu casa", "canciones que cantamos en clase"],
+        "answerIndex": 1,
+        "hint": "Pregúntate quién pone el agua y la luz en tu casa.",
+        "explanation": "¡Genial! El agua y la luz eléctrica son servicios públicos que cuidan a nuestra comunidad. ¡Atrapaste a Pikachu!"
+      },
+      {
+        "id": "q4",
+        "wildPokemon": "Pidgey",
+        "readingPassage": null,
+        "question": "En mi localidad, ¿dónde podemos pedir ayuda para resolver problemas del barrio?",
+        "options": ["en el cine de la ciudad", "en la panadería de la esquina", "en la municipalidad"],
+        "answerIndex": 2,
+        "hint": "Es un edificio donde trabajan personas que ayudan a todos.",
+        "explanation": "¡Muy bien! La municipalidad es una institución que ayuda a resolver problemas del barrio. ¡Atrapaste a Pidgey!"
+      },
+      {
+        "id": "q5",
+        "wildPokemon": "Rattata",
+        "readingPassage": null,
+        "question": "En mi comunidad, ¿quién barre las calles por la mañana para que estén limpias?",
+        "options": ["el barrendero del barrio", "la maestra de dibujo", "el panadero del mercado"],
+        "answerIndex": 0,
+        "hint": "Esa persona nos ayuda con una escoba y un recogedor.",
+        "explanation": "¡Excelente! El barrendero es uno de los servidores que cuidan a nuestra comunidad. ¡Atrapaste a Rattata!"
+      },
+      {
+        "id": "q6",
+        "wildPokemon": "Charmander",
+        "readingPassage": null,
+        "question": "En el período lítico, los primeros peruanos cazaban y usaban herramientas de piedra. Después, en el período arcaico, aprendieron a...",
+        "options": ["volar entre las nubes", "escribir con muchos colores", "sembrar y cuidar sus propias plantas"],
+        "answerIndex": 2,
+        "hint": "Piensa qué hacen los agricultores del campo.",
+        "explanation": "¡Genial! En el período arcaico aprendieron a sembrar, ¡y así nació la agricultura! ¡Atrapaste a Charmander!"
+      },
+      {
+        "id": "q7",
+        "wildPokemon": "Zubat",
+        "readingPassage": null,
+        "question": "La cultura Chavín, en los Andes, hizo templos con galerías subterráneas donde sonaba el agua. ¿Qué era especial de sus templos?",
+        "options": ["piscinas grandes para nadar", "pasadizos y galerías bajo la tierra", "tienditas de dulces en la entrada"],
+        "answerIndex": 1,
+        "hint": "Recuerda que 'subterráneo' significa debajo de la tierra.",
+        "explanation": "¡Muy bien! Los templos de Chavín tenían pasadizos y galerías bajo la tierra. ¡Atrapaste a Zubat!"
+      },
+      {
+        "id": "q8",
+        "wildPokemon": "Caterpie",
+        "readingPassage": null,
+        "question": "La cultura Paracas, en la costa del Perú, es famosa por sus textiles con muchos colores. ¿Qué hacían muy bien?",
+        "options": ["tejer mantos y ropas llenas de colores", "hacer aviones de papel", "construir rascacielos muy altos"],
+        "answerIndex": 0,
+        "hint": "Piensa en un bichito que hace hilos brillantes.",
+        "explanation": "¡Excelente! Paracas tejía mantos y ropas con colores hermosos, como el hilo de seda. ¡Atrapaste a Caterpie!"
+      }
+    ]
+  }

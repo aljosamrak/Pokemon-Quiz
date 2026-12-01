@@ -1,0 +1,90 @@
+  {
+    "id": "comunicacion-leer-escribir-2do",
+    "title": "¡Leamos y escribamos con alegría!",
+    "subject": "Comunicación",
+    "gymName": "Gimnasio Plaza de Armas",
+    "badgeName": "Medalla Cóndor",
+    "badgeColor": "#f59e0b",
+    "questions": [
+      {
+        "id": "q1",
+        "wildPokemon": "Caterpie",
+        "readingPassage": "La oruga come hojas verdes.",
+        "question": "En la oración 'La oruga come hojas verdes', ¿quién realiza la acción? Ese es el sujeto.",
+        "options": ["come", "hojas verdes", "la oruga"],
+        "answerIndex": 2,
+        "hint": "El sujeto es quien hace la acción, no lo que se come ni el verbo.",
+        "explanation": "¡Muy bien! La oruga es la que realiza la acción de comer. ¡Atrapaste a Caterpie!"
+      },
+      {
+        "id": "q2",
+        "wildPokemon": "Pidgey",
+        "readingPassage": "El cóndor vuela alto en los Andes.",
+        "question": "¿Qué hace el cóndor? Esa acción es el predicado.",
+        "options": ["vuela", "el cóndor", "los Andes"],
+        "answerIndex": 0,
+        "hint": "Busca la palabra que dice qué está pasando.",
+        "explanation": "¡Exacto! 'Vuela' es la acción, y por eso es el predicado. ¡Atrapaste a Pidgey!"
+      },
+      {
+        "id": "q3",
+        "wildPokemon": "Pikachu",
+        "readingPassage": "¡Qué alegría! ¿Vendrás a mi casa?",
+        "question": "¿Para qué usamos los signos de interrogación y exclamación?",
+        "options": ["Para escribir números grandes", "Para preguntar y mostrar emoción", "Para separar cada palabra"],
+        "answerIndex": 1,
+        "hint": "Un signo pregunta y el otro grita de alegría.",
+        "explanation": "¡Genial! Los signos nos ayudan a preguntar y a mostrar emoción al leer. ¡Atrapaste a Pikachu!"
+      },
+      {
+        "id": "q4",
+        "wildPokemon": "Rattata",
+        "readingPassage": "—¿Dónde vives, amigo? —Vivo en la selva de Perú.",
+        "question": "En una obra de teatro, los guiones (—) nos indican...",
+        "options": ["cuántas letras tiene la palabra", "dónde queda la escuela", "quién está hablando"],
+        "answerIndex": 2,
+        "hint": "Cada guioncito le pertenece a un personajito distinto.",
+        "explanation": "¡Muy bien! En el guión teatral, cada guion nos dice quién habla. ¡Atrapaste a Rattata!"
+      },
+      {
+        "id": "q5",
+        "wildPokemon": "Squirtle",
+        "readingPassage": "Para hacer chicha morada: lava las frutas, mézclalas con el jugo y sirve en un vaso.",
+        "question": "Un texto instructivo nos ayuda a...",
+        "options": ["conocer la historia de mi abuelo", "aprender a hacer algo paso a paso", "ganar un partido de fútbol"],
+        "answerIndex": 1,
+        "hint": "Piensa en una receta o en las reglas de un juego.",
+        "explanation": "¡Excelente! Los textos instructivos nos dan pasos para hacer cosas. ¡Atrapaste a Squirtle!"
+      },
+      {
+        "id": "q6",
+        "wildPokemon": "Charmander",
+        "readingPassage": "En la historieta, Pikachu dice: ¡Zas! Y dibujan rayos con su cola.",
+        "question": "¿Qué es una historieta?",
+        "options": ["una lista de compras del mercado", "una canción que no se canta", "un cuento con dibujos y bocas de diálogo"],
+        "answerIndex": 2,
+        "hint": "Busca dibujitos, bocas de diálogo y palotras como ¡Zas!",
+        "explanation": "¡Muy bien! La historieta cuenta cuentos con dibujos y bocas de diálogo. ¡Atrapaste a Charmander!"
+      },
+      {
+        "id": "q7",
+        "wildPokemon": "Bulbasaur",
+        "readingPassage": "En la selva hay peces, aves, monos y mariposas. Todos viven juntos en el mismo lugar.",
+        "question": "¿Cuál es la idea principal del texto?",
+        "options": ["los monos juegan al fútbol en la selva", "la selva es un lugar con muchos animales", "las mariposas cantan todas las mañanas"],
+        "answerIndex": 1,
+        "hint": "La idea principal resume de qué trata todo el texto.",
+        "explanation": "¡Genial! La idea principal nos dice que la selva tiene muchos animales. ¡Atrapaste a Bulbasaur!"
+      },
+      {
+        "id": "q8",
+        "wildPokemon": "Zubat",
+        "readingPassage": "¿Dónde está mi pelota? ¡La encontré en el patio!",
+        "question": "En la primera oración usamos signos de interrogación porque...",
+        "options": ["hacemos una pregunta", "estamos contentos", "escribimos un nombre"],
+        "answerIndex": 0,
+        "hint": "Lee la primera oración y fíjate si termina con un signo de interrogación.",
+        "explanation": "¡Exacto! Usamos signos de interrogación cuando hacemos una pregunta. ¡Atrapaste a Zubat!"
+      }
+    ]
+  }
