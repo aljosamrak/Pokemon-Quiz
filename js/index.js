@@ -774,6 +774,10 @@ function handleBackNavigation(screen) {
 }
 
 window.addEventListener('keydown', (e) => {
+    // Never hijack typing: text inputs, textareas, selects and contentEditable
+    // keep native behavior; NO key branch below may fire while mid-typing.
+    if (isMidTyping(document.activeElement)) return;
+
     const screen = getActiveScreen();
 
     /* 3. Back keys on every screen */
@@ -808,6 +812,8 @@ window.addEventListener('keydown', (e) => {
         else if (isActivateKey(e.key)) {
             // Native click handles buttons; avoid double nextQuestion()
             if (activeElement instanceof HTMLButtonElement) return;
+            // Only known-focusable controls may activate (not any natively-focusable element).
+            if (!(activeElement instanceof HTMLElement) || !activeElement.matches(NAV_FOCUSABLE_SELECTOR)) return;
             if (gameState.currentQuestionResolved) {
                 e.preventDefault();
                 nextQuestion();
@@ -821,7 +827,10 @@ window.addEventListener('keydown', (e) => {
     if (isActivateKey(e.key)) {
         // Native click handles buttons; avoid double activation.
         if (activeElement instanceof HTMLButtonElement) return;
-        if (activeElement instanceof HTMLElement && isNavigable(activeElement)) {
+        // Only activate elements listed in NAV_FOCUSABLE_SELECTOR (not any natively-focusable element).
+        if (activeElement instanceof HTMLElement &&
+            activeElement.matches(NAV_FOCUSABLE_SELECTOR) &&
+            isNavigable(activeElement)) {
             e.preventDefault();
             activateElement(activeElement);
         }
