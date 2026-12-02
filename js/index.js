@@ -1,4 +1,15 @@
 /* --- GAME STATE --- */
+function loadBadgesEarned() {
+    // Safe storage read: corrupt JSON / unavailable storage must never crash startup.
+    try {
+        const parsed = JSON.parse(localStorage.getItem('pk_badges_earned') || '{}');
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+        return {};
+    } catch (e) {
+        return {};
+    }
+}
+
 let gameState = {
     quizzesManifest: [],
     loadedQuizzes: {},
@@ -17,12 +28,13 @@ let gameState = {
     runLength: 0,
     musicEnabled: false,
     sfxEnabled: true,
-    badgesEarned: JSON.parse(localStorage.getItem('pk_badges_earned') || '{}')
+    badgesEarned: loadBadgesEarned()
 };
 
 /* --- INITIALIZATION & ROUTING --- */
 window.addEventListener('DOMContentLoaded', () => {
     loadExternalManifest();
+    bindResetBadges();
 });
 
 function showScreen(screenId) {
@@ -71,7 +83,7 @@ async function openStarterSelection(quizId) {
             if (!res.ok) throw new Error('Error al cargar');
             gameState.loadedQuizzes[quizId] = await res.json();
         } catch (err) {
-            alert('No se pudo cargar las preguntas de este gimnasio. Verifica el archivo JSON.');
+            showToast('No se pudo cargar este gimnasio.', 'err');
             return;
         }
     }
@@ -332,10 +344,10 @@ function finishGymBattle() {
         gameState.badgesEarned[gym.id] = true;
         try {
             localStorage.setItem('pk_badges_earned', JSON.stringify(gameState.badgesEarned));
-            showToast('Medalla guardada correctamente', 'success');
+            showToast('Medalla guardada correctamente', 'ok');
         } catch (e) {
             console.error('Error al guardar badges', e);
-            showToast('Error al guardar medalla', 'error');
+            showToast('Error al guardar medalla', 'err');
         }
     }
 
@@ -427,43 +439,47 @@ window.addEventListener('keydown', (e) => {
 });
 
 // --- TOAST AND BADGE FUNCTIONS ---
-function showToast(message) {
-    // Create toast element if not exists
-    let toast = document.getElementById('toast');
-    if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'toast';
-        toast.style.position = 'fixed';
-        toast.style.bottom = '20px';
-        toast.style.left = '50%';
-        toast.style.transform = 'translateX(-50%)';
-        toast.style.backgroundColor = 'rgba(0, 0, 0, 0.75)';
-        toast.style.color = '#fff';
-        toast.style.padding = '12px 24px';
-        toast.style.borderRadius = '8px';
-        toast.style.fontSize = '16px';
-        toast.style.zIndex = '1000';
-        document.body.appendChild(toast);
-    }
-    toast.innerText = message;
-    toast.style.opacity = '1';
-    // Hide after 3 seconds
-    setTimeout(() => {
-        toast.style.opacity = '0';
-        setTimeout(() => {
-            if (toast.parentNode) {
-                toast.parentNode.removeChild(toast);
-            }
-        }, 300);
-    }, 3000);
+/**
+ * Append a transient toast to #toast-container.
+ * @param {string} message
+ * @param {'ok'|'err'} [kind] default 'ok'; legacy 'success'/'error' are mapped.
+ * @returns {void}
+ */
+function showToast(message, kind) {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    let k = kind || 'ok';
+    if (k === 'success') k = 'ok';
+    if (k === 'error') k = 'err';
+    const toast = document.createElement('div');
+    toast.className = 'toast' + (k === 'err' ? ' toast-err' : '');
+    toast.setAttribute('role', 'status');
+    toast.textContent = message;
+    container.appendChild(toast);
+    // Auto-remove after 3.5 s
+    setTimeout(() => { toast.remove(); }, 3500);
 }
 
 function resetBadges() {
-    if (confirm('Are you sure you want to reset all badges? This will remove all earned badges.')) {
-        gameState.badgesEarned = {};
-        localStorage.setItem('pk_badges_earned', JSON.stringify(gameState.badgesEarned));
-        // Re-render home gym map to update badge status
-        renderGymMap();
-        showToast('Badges reset successfully!');
+    if (!confirm('¿Reiniciar todas las medallas ganadas?')) return;
+    gameState.badgesEarned = {};
+    // Safe storage handling: never let storage failures break the reset
+    try {
+        localStorage.removeItem('pk_badges_earned');
+    } catch (e) {
+        console.error('Error al borrar medallas guardadas', e);
     }
+    // Re-render home gym map to update badge status
+    renderGymMap();
+    showToast('Medallas reiniciadas.');
+}
+
+function bindResetBadges() {
+    const btn = document.getElementById('btn-reset-badges');
+    if (!btn) return;
+    if (btn.dataset.resetBound === 'true') return;
+    btn.dataset.resetBound = 'true';
+    // Markup uses inline onclick="resetBadges()"; remove it to avoid double handling
+    btn.removeAttribute('onclick');
+    btn.addEventListener('click', resetBadges);
 }
