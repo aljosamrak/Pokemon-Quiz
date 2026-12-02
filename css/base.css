@@ -1,0 +1,424 @@
+:root {
+    --bg-deep: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card-hover: #334155;
+    --accent-yellow: #f59e0b;
+    --accent-yellow-glow: rgba(245, 158, 11, 0.4);
+    --accent-red: #ef4444;
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #475569;
+    --shadow-pop: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Default: Full-bleed Phone Layout */
+#app-container {
+    width: 100vw;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* TV / Widescreen Mode (16:9 Locked Stage) */
+@media (min-width: 900px) and (orientation: landscape) {
+    #app-container {
+        aspect-ratio: 16 / 9;
+        width: auto;
+        height: 100dvh;
+        max-width: 100vw;
+        max-height: 56.25vw;
+        border: 4px solid var(--border-color);
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+    }
+}
+
+/* Header Bar */
+header {
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom: 0.1875rem solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.625rem 0.875rem;
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.header-title svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.header-title h1 {
+    font-size: 1rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #f59e0b, #ef4444);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.header-controls {
+    display: flex;
+    gap: 0.625rem;
+    align-items: center;
+}
+
+.btn-icon {
+    background: var(--bg-card);
+    border: 0.125rem solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+/* TV Header Scaling */
+@media (min-width: 900px) and (orientation: landscape) {
+    header {
+        padding: 0.875rem 1.75rem;
+    }
+    .header-title svg {
+        width: 2.125rem;
+        height: 2.125rem;
+    }
+    .header-title h1 {
+        font-size: 1.5rem;
+    }
+    .btn-icon {
+        padding: 0.625rem 1.125rem;
+        font-size: 1.125rem;
+    }
+}
+
+/* Screen Management */
+.screen {
+    flex: 1;
+    display: none;
+    flex-direction: column;
+    position: relative;
+    overflow-y: auto; /* Allows vertical scroll on small phones if needed */
+    padding: 0.75rem 0.875rem;
+}
+
+.screen.active {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Lock scroll on TV so everything fits cleanly in 16:9 */
+@media (min-width: 900px) and (orientation: landscape) {
+    .screen {
+        overflow: hidden;
+        padding: 1.25rem 2rem;
+    }
+}
+
+/* Shared Interactive Card Surface */
+.gym-card,
+.starter-card {
+    background: var(--bg-card);
+    border: 3px solid var(--border-color);
+    border-radius: 18px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-pop);
+}
+
+.gym-card:hover,
+.starter-card:hover,
+.starter-card.selected {
+    border-color: var(--accent-yellow);
+    background: var(--bg-card-hover);
+    box-shadow: 0 15px 30px -5px var(--accent-yellow-glow);
+}
+
+/* --- TOASTS --- */
+#toast-container {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+    max-width: calc(100% - 24px);
+}
+
+.toast {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent-yellow);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-pop);
+    animation: slideUp 0.25s ease;
+}
+
+.toast-err {
+    border-color: var(--accent-red);
+    border-left-color: var(--accent-red);
+}
+
+/* --- FILE LOADER BAR --- */
+.file-loader-bar {
+    text-align: center;
+    margin-top: 0.625rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    border: 2px dashed var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+/* TV / Widescreen Mode */
+@media (min-width: 900px) and (orientation: landscape) {
+    .file-loader-bar {
+        font-size: 0.9375rem;
+        padding: 0.625rem 1rem;
+    }
+}
+
+/* Shown only when actually needed (file:// or manifest failure) */
+.file-loader-bar[hidden],
+.file-loader-bar.hidden,
+.hidden {
+    display: none !important;
+}
+
+/* Text-only ghost button */
+.btn-ghost {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.btn-ghost:hover {
+    color: var(--text-main);
+    text-decoration: underline;
+}
+
+/* Tactile Tap & TV Remote/Keyboard Focus */
+.option-btn:active:not(:disabled),
+.btn-play:active,
+.btn-next:active,
+.btn-icon:active {
+    transform: translateY(2px) scale(0.98);
+}
+
+button:focus-visible,
+.btn-ghost:focus-visible,
+.gym-card:focus-visible,
+.starter-card:focus-visible {
+    outline: 4px solid var(--accent-yellow);
+    outline-offset: 3px;
+}
+
+/* Shared Pixel Art Sprite Sizing */
+.starter-svg-wrap img,
+#hud-partner-svg img,
+.tray-ball img,
+.wild-sprite img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* Victory tray caught sprites: object-fit contain at ~90% box size */
+.caught-slot img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* Focus rings (Task 9): visible amber keyboard focus; no default outline suppression. */
+button:focus-visible {
+    outline: 3px solid var(--accent-yellow);
+    outline-offset: 3px;
+}
+
+/* Reduced motion (Task 9). */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* --- COMPACT / TV-REMOTE SIZING BLOCK (max-width: 900px or max-height: 750px) ---
+   Canonical compact block. Batch B appends sizing for its own additions/relocations;
+   later batches extend THIS block. */
+@media (max-width: 900px), (max-height: 750px) {
+    /* Toasts (Task 3) */
+    #toast-container {
+        bottom: 12px;
+        gap: 6px;
+        max-width: calc(100% - 16px);
+    }
+
+    .toast {
+        font-size: 12px;
+        padding: 8px 12px;
+        border-left-width: 3px;
+        border-radius: 10px;
+    }
+
+    .toast-err {
+        border-left-width: 3px;
+    }
+
+    /* Ghost button (Task 3) */
+    .btn-ghost {
+        font-size: 13px;
+        padding: 3px 6px;
+    }
+
+    /* File loader bar (Task 6, relocated) */
+    .file-loader-bar {
+        font-size: 11px;
+        padding: 6px 10px;
+        margin-top: 8px;
+        gap: 8px;
+    }
+
+    /* --- Battle HUD + sprite fallback (Tasks 4 + 7) --- */
+    .encounter-row {
+        margin-bottom: 8px !important;
+    }
+
+    .question-meta {
+        gap: 4px !important;
+    }
+
+    .meta-row {
+        gap: 8px !important;
+    }
+
+    .progress-dots {
+        gap: 4px !important;
+        margin: 6px 0 !important;
+    }
+
+    .wild-badge {
+        font-size: 11px !important;
+        padding: 3px 10px !important;
+    }
+
+    #hud-progress-label {
+        font-size: 11px !important;
+    }
+
+    /* Wild sprite (Task 7) */
+    .wild-sprite {
+        width: 60px !important;
+        height: 60px !important;
+    }
+
+    /* Option key badges (Task 7) */
+    .option-key {
+        width: 20px !important;
+        height: 20px !important;
+        font-size: 12px !important;
+        margin-right: 8px !important;
+    }
+
+    /* Progress dots (Task 7) */
+    .progress-dots span {
+        width: 7px !important;
+        height: 7px !important;
+    }
+
+    /* Speak button (Task 7; wired in Task 8) */
+    .btn-speak {
+        padding: 5px 10px !important;
+        font-size: 12px !important;
+    }
+
+    /* Tinted medal badge SVG (Task 9) */
+    .badge-svg {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    /* Evolution threshold pip (Task 9; Batch F positions `left`) */
+    .evolution-pip {
+        width: 4px !important;
+    }
+
+    /* Offline sprite fallback (Task 4) */
+    .sprite-fallback {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .sprite-fallback svg {
+        width: 70% !important;
+        height: 70% !important;
+    }
+
+    .sprite-fallback .sprite-fallback-name {
+        font-size: 10px !important;
+    }
+
+    /* Victory run-score line (Batch E): dedicated sizing in compact. */
+    #victory-score {
+        font-size: 0.875rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "ingles-playtime-clothes-phonics",
+  "title": "Playtime & Cool Clothes!",
+  "subject": "Inglés",
+  "gymName": "Gimnasio Ciudad Azulona",
+  "badgeName": "Medalla Arcoíris",
+  "badgeColor": "#ec4899",
+  "questions": [
+    {
+      "id": "q1",
+      "wildPokemon": "Pikachu",
+      "readingPassage": "Look at my toy box! I have a red ball, a yellow car, and a brown teddy bear.",
+      "question": "What color is the teddy bear?",
+      "options": ["Red", "Yellow", "Brown"],
+      "answerIndex": 2,
+      "hint": "Read the end of the sentence to find the color before 'teddy bear'.",
+      "explanation": "¡Muy bien! The teddy bear is brown (marrón). ¡Atrapaste a Pikachu!"
+    },
+    {
+      "id": "q2",
+      "wildPokemon": "Bulbasaur",
+      "readingPassage": "At playtime in the park, Ana rides her pink bike and Leo flies his blue kite.",
+      "question": "What does Leo do at playtime?",
+      "options": ["He rides a bike", "He flies a kite", "He plays soccer"],
+      "answerIndex": 1,
+      "hint": "Find 'Leo' in the text and see what toy he is playing with.",
+      "explanation": "¡Exacto! Leo flies his blue kite (vuela su cometa azul). ¡Atrapaste a Bulbasaur!"
+    },
+    {
+      "id": "q3",
+      "wildPokemon": "Squirtle",
+      "readingPassage": "It is a sunny day in Lima! Mateo wears a green T-shirt, blue shorts, and white sneakers.",
+      "question": "What is Mateo wearing on his feet?",
+      "options": ["White sneakers", "Blue shorts", "A green T-shirt"],
+      "answerIndex": 0,
+      "hint": "Look for the clothing item you put on your feet to run and play.",
+      "explanation": "¡Genial! Mateo wears white sneakers (zapatillas blancas). ¡Atrapaste a Squirtle!"
+    },
+    {
+      "id": "q4",
+      "wildPokemon": "Charmander",
+      "readingPassage": "Brrr! It is cold in Cusco today. Sofía puts on her warm red jacket and a wool hat.",
+      "question": "Why does Sofía wear a jacket and a hat?",
+      "options": ["Because it is hot", "Because it is cold", "Because she is swimming"],
+      "answerIndex": 1,
+      "hint": "Look at how the weather is in Cusco at the beginning of the passage.",
+      "explanation": "¡Excelente! She wears a jacket and a hat because it is cold (hace frío). ¡Atrapaste a Charmander!"
+    },
+    {
+      "id": "q5",
+      "wildPokemon": "Jigglypuff",
+      "readingPassage": null,
+      "question": "Phonics time! Which word starts with the same sound as 'shoe' and 'shirt'?",
+      "options": ["Sock", "Shorts", "Skirt"],
+      "answerIndex": 1,
+      "hint": "Listen to the /sh/ sound at the beginning of 'shoe' and 'shirt'.",
+      "explanation": "¡Muy bien! 'Shorts' starts with the /sh/ sound, just like 'shoe' and 'shirt'. ¡Atrapaste a Jigglypuff!"
+    },
+    {
+      "id": "q6",
+      "wildPokemon": "Meowth",
+      "readingPassage": null,
+      "question": "Phonics time! Which word rhymes with 'hat' and 'cat'?",
+      "options": ["Bat", "Dog", "Pen"],
+      "answerIndex": 0,
+      "hint": "Find the word that ends with the same '-at' sound.",
+      "explanation": "¡Genial! 'Bat' ends with '-at', so it rhymes with 'hat' and 'cat'. ¡Atrapaste a Meowth!"
+    },
+    {
+      "id": "q7",
+      "wildPokemon": "Psyduck",
+      "readingPassage": "Carlos has a big puzzle with twenty pieces. He plays with his sister on the rug.",
+      "question": "What toy are Carlos and his sister playing with?",
+      "options": ["A doll", "A puzzle", "A robot"],
+      "answerIndex": 1,
+      "hint": "Look for the toy that has 'twenty pieces'.",
+      "explanation": "¡Muy bien! They are playing with a puzzle (rompecabezas). ¡Atrapaste a Psyduck!"
+    },
+    {
+      "id": "q8",
+      "wildPokemon": "Vulpix",
+      "readingPassage": "For the school party, Camila wears a purple dress and black shoes.",
+      "question": "What color is Camila's dress?",
+      "options": ["Black", "Purple", "Orange"],
+      "answerIndex": 1,
+      "hint": "Find the word right before 'dress' in the sentence.",
+      "explanation": "¡Exacto! Camila wears a purple dress (vestido morado). ¡Atrapaste a Vulpix!"
+    },
+    {
+      "id": "q9",
+      "wildPokemon": "Oddish",
+      "readingPassage": null,
+      "question": "Phonics time! Which word has the short 'e' sound like in 'red' and 'dress'?",
+      "options": ["Bed", "Bike", "Ball"],
+      "answerIndex": 0,
+      "hint": "Say 'red', 'dress', and each option out loud to hear the /e/ sound in the middle.",
+      "explanation": "¡Excelente! 'Bed' has the short /e/ sound, just like 'red' and 'dress'. ¡Atrapaste a Oddish!"
+    },
+    {
+      "id": "q10",
+      "wildPokemon": "Poliwag",
+      "readingPassage": "I have two hands and ten fingers. In winter, I wear warm gloves!",
+      "question": "Where do you wear gloves?",
+      "options": ["On your head", "On your hands", "On your legs"],
+      "answerIndex": 1,
+      "hint": "Read the first sentence to see which body part has ten fingers.",
+      "explanation": "¡Genial! You wear gloves (guantes) on your hands. ¡Atrapaste a Poliwag!"
+    },
+    {
+      "id": "q11",
+      "wildPokemon": "Eevee",
+      "readingPassage": null,
+      "question": "Phonics time! Which toy starts with the /ch/ sound like 'chicken' and 'chair'?",
+      "options": ["Train", "Chess", "Doll"],
+      "answerIndex": 1,
+      "hint": "Look for the word that starts with the letters 'ch'.",
+      "explanation": "¡Muy bien! 'Chess' (ajedrez) starts with the /ch/ sound, like 'chicken' and 'chair'. ¡Atrapaste a Eevee!"
+    },
+    {
+      "id": "q12",
+      "wildPokemon": "Snorlax",
+      "readingPassage": "After playtime, we put the blocks in the basket and put the books on the shelf.",
+      "question": "Where do the blocks go after playtime?",
+      "options": ["On the shelf", "In the basket", "Under the bed"],
+      "answerIndex": 1,
+      "hint": "Check the first part of the sentence to see where the blocks go.",
+      "explanation": "¡Excelente! The blocks go in the basket (en la canasta). ¡Atrapaste a Snorlax!"
+    }
+  ]
+}

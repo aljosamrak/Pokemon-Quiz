@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liga Pokémon Escolar - 2do de Primaria Perú</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/starter.css">
+    <link rel="stylesheet" href="css/battle.css">
+    <link rel="stylesheet" href="css/victory.css">
+</head>
+<body>
+<div id="app-container">
+    <!-- Header -->
+    <header>
+        <div class="header-title">
+            <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="45" fill="#ef4444" stroke="#1e293b" stroke-width="5"/>
+                <path d="M 5 50 L 95 50" stroke="#1e293b" stroke-width="8"/>
+                <circle cx="50" cy="50" r="15" fill="#fff" stroke="#1e293b" stroke-width="6"/>
+            </svg>
+            <h1>Liga Pokémon Escolar (2do Primaria)</h1>
+        </div>
+        <div class="header-controls">
+            <button type="button" class="btn-icon" id="btn-toggle-music" onclick="toggleMusic()">🎵 Música: <span id="music-status">OFF</span></button>
+            <button type="button" class="btn-icon" id="btn-toggle-sfx" onclick="toggleSfx()">🔊 Efectos: <span id="sfx-status">ON</span></button>
+            <button type="button" class="btn-ghost" id="btn-reset-badges" onclick="resetBadges()">🔄 Reiniciar medallas</button>
+        </div>
+    </header>
+
+    <div id="fx-overlay"></div>
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- SCREEN 1: GYM MAP HOME -->
+    <section id="screen-home" class="screen active">
+        <div class="home-header">
+            <h2>¡Elige un Gimnasio y Comienza la Aventura!</h2>
+            <p>Supera las preguntas del colegio, evoluciona a tu compañero y gana todas las Medallas del Perú.</p>
+        </div>
+        <div class="gym-grid" id="gym-grid">
+            <!-- Dynamically populated -->
+        </div>
+        <div class="file-loader-bar" hidden>
+            <label for="file-input-json">¿Usando archivo local (file://)? Puedes cargar un JSON adicional:</label>
+            <input type="file" id="file-input-json" accept=".json" multiple onchange="handleManualJsonLoad(event)">
+        </div>
+    </section>
+
+    <!-- SCREEN 2: STARTER SELECTION -->
+    <section id="screen-starter" class="screen">
+        <div class="starter-container">
+            <h2 id="starter-gym-title">Gimnasio</h2>
+            <p>Elige tu compañero Pokémon inicial para esta batalla de aprendizaje:</p>
+            <div class="starters-grid" id="starters-grid">
+                <!-- 4 Starters -->
+            </div>
+            <button type="button" class="btn-play" onclick="startGymQuiz()">¡Comenzar Gimnasio! 🚀</button>
+        </div>
+    </section>
+
+    <!-- SCREEN 3: QUIZ / BATTLE -->
+    <section id="screen-quiz" class="screen">
+        <div class="battle-hud">
+            <div class="partner-status">
+                <div class="partner-avatar-small" id="hud-partner-svg"></div>
+                <div class="partner-info">
+                    <h4 id="hud-partner-name">Charmander</h4>
+                    <p id="hud-partner-stage">Etapa 1</p>
+                </div>
+            </div>
+            <div class="evolution-bar-wrap">
+                <div class="evolution-bar-label">
+                    <span>Evolución</span>
+                    <span id="evolution-pct">0%</span>
+                </div>
+                <div class="evolution-bar">
+                    <span class="evolution-pip"></span>
+                    <span class="evolution-pip"></span>
+                    <div class="evolution-fill" id="evolution-fill"></div>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button type="button" class="btn-icon" onclick="returnToHome()">🏠 Salir</button>
+            </div>
+        </div>
+
+        <div class="quiz-arena">
+            <div class="question-box">
+                <div class="encounter-row">
+                    <div class="wild-sprite" id="wild-sprite"></div>
+                    <div class="question-meta">
+                        <div class="wild-badge" id="wild-pokemon-badge">⚡ Wild Pikachu</div>
+                        <div class="meta-row">
+                            <span id="hud-progress-label">Pregunta 1 de 8</span>
+                            <button type="button" class="btn-speak" id="btn-speak">🔊 Leer</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-dots" id="hud-progress-dots"></div>
+                <div id="reading-passage-container" style="display: none;">
+                    <div class="reading-passage" id="reading-passage-text"></div>
+                </div>
+                <div class="question-text" id="question-text">¿Pregunta de prueba?</div>
+            </div>
+
+            <div class="options-grid" id="options-grid">
+                <!-- 3 Options -->
+            </div>
+
+            <div class="feedback-box" id="feedback-box">
+                <div class="feedback-content">
+                    <h3 id="feedback-title">¡Correcto!</h3>
+                    <p id="feedback-desc">Atrapaste al Pokémon.</p>
+                </div>
+                <button type="button" class="btn-next" onclick="nextQuestion()" hidden>Siguiente ➜</button>
+            </div>
+        </div>
+
+        <div class="bottom-team-tray" id="bottom-team-tray">
+            <!-- Captured pokemon tray indicators -->
+        </div>
+    </section>
+
+    <!-- SCREEN 4: VICTORY -->
+    <section id="screen-victory" class="screen">
+        <div class="victory-container">
+            <div class="victory-badge-large" id="victory-badge-icon"></div>
+            <h2 id="victory-title">¡Gimnasio Superado!</h2>
+            <p id="victory-subtitle">Has ganado la Medalla Sol y demostrado ser un gran estudiante de 2do de primaria.</p>
+            <p id="victory-score"></p>
+            
+            <div class="caught-team-tray" id="victory-team-tray">
+                <!-- Summary of caught / escaped -->
+            </div>
+
+            <div class="victory-actions">
+                <button type="button" class="btn-action" onclick="returnToHome()">Mapa de Gimnasios</button>
+                <button type="button" class="btn-action primary" id="btn-rematch" onclick="startRematch()" style="display: none;">¡Revancha (Falladas)! ⚔️</button>
+            </div>
+        </div>
+    </section>
+</div>
+    <script src="js/pokemon-svgs.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/quiz-loader.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

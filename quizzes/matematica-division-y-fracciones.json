@@ -1,0 +1,130 @@
+{
+  "id": "matematica-division-y-fracciones",
+  "title": "¡Matemáticas en el mercado peruano!",
+  "subject": "Matemática",
+  "gymName": "Gimnasio Mercado Central",
+  "badgeName": "Medalla Inti",
+  "badgeColor": "#fbbf24",
+  "questions": [
+    {
+      "id": "q1",
+      "wildPokemon": "Bulbasaur",
+      "readingPassage": "Mamá compró una sandía en el mercado y la cortó en dos partes iguales.",
+      "question": "Si representamos la sandía como un círculo, ¿qué parte del círculo representa cada pedazo?",
+      "options": ["La mitad del círculo", "Un cuarto del círculo", "Todo el círculo"],
+      "answerIndex": 0,
+      "hint": "Imagina el círculo y cuenta en cuántas partes iguales se cortó la sandía.",
+      "explanation": "¡Muy bien! Al dividir el círculo en dos partes iguales, cada parte es la mitad. ¡Atrapaste a Bulbasaur!"
+    },
+    {
+      "id": "q2",
+      "wildPokemon": "Rattata",
+      "readingPassage": "Tienes 12 galletas dulces para repartir en partes iguales entre tres amigos en el recreo.",
+      "question": "Si repartimos las 12 galletas entre los 3 amigos, ¿cuántas galletas recibe cada uno?",
+      "options": ["Tres galletas", "Seis galletas", "Cuatro galletas"],
+      "answerIndex": 2,
+      "hint": "Divide las 12 galletas en tres grupos iguales y cuenta cuántas hay en uno.",
+      "explanation": "¡Exacto! 12 ÷ 3 = 4, así que cada amigo recibe cuatro galletas. ¡Atrapaste a Rattata!"
+    },
+    {
+      "id": "q3",
+      "wildPokemon": "Squirtle",
+      "readingPassage": "Un vendedor de la plaza quiere repartir 15 soles (S/ 15) en cinco bolsas con la misma cantidad.",
+      "question": "¿Cuántos soles van en cada bolsa?",
+      "options": ["S/ 5", "S/ 3", "S/ 2"],
+      "answerIndex": 1,
+      "hint": "Reparte los quince soles en cinco partes iguales.",
+      "explanation": "¡Genial! 15 ÷ 5 = 3, entonces cada bolsa tiene tres soles. ¡Atrapaste a Squirtle!"
+    },
+    {
+      "id": "q4",
+      "wildPokemon": "Caterpie",
+      "readingPassage": "Quieres repartir 7 dulces en partes iguales entre tres niños del barrio.",
+      "question": "Si repartimos 7 dulces entre 3 niños, ¿qué sucede?",
+      "options": ["Cada niño recibe 2 dulces y sobra 1 dulce", "Cada niño recibe 7 dulces", "Cada niño recibe 3 dulces y no sobra nada"],
+      "answerIndex": 0,
+      "hint": "Dale dos dulces a cada niño y mira cuántos te quedan en la mano.",
+      "explanation": "¡Muy bien! 7 ÷ 3 es una división inexacta: le toca 2 a cada uno (2 × 3 = 6) y sobra 1 dulce. ¡Atrapaste a Caterpie!"
+    },
+    {
+      "id": "q5",
+      "wildPokemon": "Pikachu",
+      "readingPassage": "En la tienda hay cuatro cajas con seis paquetes cada una.",
+      "question": "¿Cuántos paquetes hay en total?",
+      "options": ["Diez paquetes", "Doce paquetes", "Veinticuatro paquetes"],
+      "answerIndex": 2,
+      "hint": "Suma seis cuatro veces (6 + 6 + 6 + 6).",
+      "explanation": "¡Genial! 4 × 6 = 24, así que hay veinticuatro paquetes en total. ¡Atrapaste a Pikachu!"
+    },
+    {
+      "id": "q6",
+      "wildPokemon": "Charmander",
+      "readingPassage": "La panadera sacó una pizza redonda del horno.",
+      "question": "¿Cómo se llama el borde redondo que rodea a la pizza?",
+      "options": ["El centro", "La circunferencia", "Una línea recta"],
+      "answerIndex": 1,
+      "hint": "Imagina que pasas tu dedo por toda la orilla redonda de la pizza.",
+      "explanation": "¡Excelente! La circunferencia es el borde redondo que rodea al círculo, como la orilla de la pizza. ¡Atrapaste a Charmander!"
+    },
+    {
+      "id": "q7",
+      "wildPokemon": "Pidgey",
+      "readingPassage": "La abuela cortó una torta de manjar blanco en cuatro partes iguales.",
+      "question": "¿Qué fracción representa cada parte de la torta?",
+      "options": ["Un medio (1/2)", "Un cuarto (1/4)", "Tres cuartos (3/4)"],
+      "answerIndex": 1,
+      "hint": "Cuenta el total de partes iguales de la torta y mira qué fracción es una sola porción.",
+      "explanation": "¡Muy bien! Cada parte es un cuarto, es decir, 1/4 de la torta. ¡Atrapaste a Pidgey!"
+    },
+    {
+      "id": "q8",
+      "wildPokemon": "Zubat",
+      "readingPassage": "En el recreo te comes un cuarto (1/4) de una torta y luego otro cuarto (1/4) más.",
+      "question": "¿Qué fracción de la torta comiste en total?",
+      "options": ["Un cuarto (1/4)", "Tres cuartos (3/4)", "Dos cuartos (2/4)"],
+      "answerIndex": 2,
+      "hint": "Suma un cuarto más otro cuarto (1/4 + 1/4).",
+      "explanation": "¡Genial! 1/4 + 1/4 = 2/4 (que también equivale a la mitad de la torta). ¡Atrapaste a Zubat!"
+    },
+    {
+      "id": "q9",
+      "wildPokemon": "Pikachu",
+      "readingPassage": null,
+      "question": "Si 8 ÷ 2 = 4, ¿qué multiplicación nos ayuda a comprobar esa división?",
+      "options": ["2 × 4 = 8", "3 × 5 = 15", "6 × 6 = 36"],
+      "answerIndex": 0,
+      "hint": "Multiplica el divisor por el resultado para volver al número inicial.",
+      "explanation": "¡Genial! 2 × 4 = 8 comprueba la división 8 ÷ 2 = 4. ¡Atrapaste a Pikachu!"
+    },
+    {
+      "id": "q10",
+      "wildPokemon": "Squirtle",
+      "readingPassage": "Cada bolsita de papas del mercado cuesta S/ 6. Tú tienes S/ 18 para gastar.",
+      "question": "¿Cuántas bolsitas de papas puedes comprar?",
+      "options": ["Dos bolsitas", "Seis bolsitas", "Tres bolsitas"],
+      "answerIndex": 2,
+      "hint": "Divide tus dieciocho soles entre los seis soles que cuesta cada bolsita.",
+      "explanation": "¡Muy bien! 18 ÷ 6 = 3, así que puedes comprar tres bolsitas de papas. ¡Atrapaste a Squirtle!"
+    },
+    {
+      "id": "q11",
+      "wildPokemon": "Bulbasaur",
+      "readingPassage": "La abuela cortó un pastel en dos partes iguales y te sirvió una.",
+      "question": "¿Qué fracción del pastel comiste?",
+      "options": ["Un medio (1/2)", "Un cuarto (1/4)", "Tres cuartos (3/4)"],
+      "answerIndex": 0,
+      "hint": "Cuenta las partes iguales en las que se cortó el pastel y mira cuántas te tocaron.",
+      "explanation": "¡Excelente! Si comes una de las dos partes iguales, comiste un medio (1/2). ¡Atrapaste a Bulbasaur!"
+    },
+    {
+      "id": "q12",
+      "wildPokemon": "Rattata",
+      "readingPassage": "En el recreo, una manzana se corta en dos partes iguales para compartirla entre tú y tu amiga.",
+      "question": "¿Qué fracción de la manzana le toca a cada una?",
+      "options": ["Un cuarto (1/4)", "Un medio (1/2)", "Tres cuartos (3/4)"],
+      "answerIndex": 1,
+      "hint": "Cuenta en cuántas partes iguales se cortó la manzana.",
+      "explanation": "¡Genial! Como hay dos partes iguales, a cada una le toca un medio (1/2). ¡Atrapaste a Rattata!"
+    }
+  ]
+}

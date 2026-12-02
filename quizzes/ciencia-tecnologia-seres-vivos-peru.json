@@ -1,0 +1,130 @@
+{
+  "id": "ciencia-tecnologia-seres-vivos-peru",
+  "title": "¡Cuidemos a los seres vivos!",
+  "subject": "Ciencia y Tecnología",
+  "gymName": "Gimnasio Reserva Nacional Paracas",
+  "badgeName": "Medalla Orca",
+  "badgeColor": "#14b8a6",
+  "questions": [
+    {
+      "id": "q1",
+      "wildPokemon": "Bulbasaur",
+      "readingPassage": null,
+      "question": "¿Qué podemos hacer para proteger a los animales de la selva peruana?",
+      "options": ["Talar todos los árboles del bosque", "Cuidar el agua y no contaminar su hogar", "Hacer mucho ruido todo el día"],
+      "answerIndex": 1,
+      "hint": "Piensa en lo que necesitan para vivir: agua limpia, plantas y tranquilidad.",
+      "explanation": "¡Muy bien! Si cuidamos el agua, las plantas y no contaminamos, los animales pueden vivir sanos en su hábitat. ¡Atrapaste a Bulbasaur!"
+    },
+    {
+      "id": "q2",
+      "wildPokemon": "Caterpie",
+      "readingPassage": null,
+      "question": "En una cadena alimenticia, ¿quién se alimenta directamente de las hojas y las plantas?",
+      "options": ["El sol que brilla en el cielo", "Las rocas del río", "Los animales herbívoros"],
+      "answerIndex": 2,
+      "hint": "Piensa en un bichito pequeño que come muchas hojas verdes.",
+      "explanation": "¡Exacto! Los animales herbívoros son los que comen plantas en la cadena alimenticia, igual que las orugas. ¡Atrapaste a Caterpie!"
+    },
+    {
+      "id": "q3",
+      "wildPokemon": "Pikachu",
+      "readingPassage": null,
+      "question": "¿Qué objeto es atraído por un imán?",
+      "options": ["Un clip de acero", "Una hoja de papel", "Un trozo de madera"],
+      "answerIndex": 0,
+      "hint": "Piensa en objetos pequeños hechos de hierro o acero.",
+      "explanation": "¡Genial! El imán atrae materiales como el hierro y el acero, por ejemplo un clip. ¡Atrapaste a Pikachu!"
+    },
+    {
+      "id": "q4",
+      "wildPokemon": "Rattata",
+      "readingPassage": null,
+      "question": "¿Cuál de estos es un objeto tecnológico que usamos todos los días?",
+      "options": ["Una piedra del río", "La rama de un árbol", "Un teléfono celular"],
+      "answerIndex": 2,
+      "hint": "Es un aparato creado por las personas que sirve para comunicarnos a distancia.",
+      "explanation": "¡Muy bien! El celular es un objeto tecnológico que nos ayuda a comunicarnos. ¡Atrapaste a Rattata!"
+    },
+    {
+      "id": "q5",
+      "wildPokemon": "Charmander",
+      "readingPassage": null,
+      "question": "¿Cómo puede la tecnología ayudar a cuidar el medio ambiente?",
+      "options": ["Usando paneles solares para aprovechar la luz del sol", "Quemando más bosques", "Tirando botellas al río"],
+      "answerIndex": 0,
+      "hint": "Piensa en un invento que usa la energía del sol sin contaminar.",
+      "explanation": "¡Excelente! Los paneles solares transforman la luz del sol en electricidad limpia sin contaminar. ¡Atrapaste a Charmander!"
+    },
+    {
+      "id": "q6",
+      "wildPokemon": "Squirtle",
+      "readingPassage": null,
+      "question": "¿Qué debemos hacer con las botellas de plástico para cuidar el medio ambiente?",
+      "options": ["Quemarlas en la calle", "Reciclarlas y reutilizarlas", "Tirarlas al mar"],
+      "answerIndex": 1,
+      "hint": "Piensa qué pasa con los animales marinos cuando no botamos plásticos al agua.",
+      "explanation": "¡Muy bien! Reciclar y reutilizar evita que el mar se llene de basura y protege a los delfines y lobos marinos. ¡Atrapaste a Squirtle!"
+    },
+    {
+      "id": "q7",
+      "wildPokemon": "Zubat",
+      "readingPassage": null,
+      "question": "En la selva, el murciélago come insectos de noche. ¿Qué función cumple en la cadena alimenticia?",
+      "options": ["Produce su propio alimento con el sol", "No necesita comer nada", "Es un consumidor que se alimenta de otros seres vivos"],
+      "answerIndex": 2,
+      "hint": "Recuerda: las plantas producen su alimento, pero los animales deben comer otros seres vivos.",
+      "explanation": "¡Muy bien! El murciélago es un consumidor porque se alimenta de otros seres vivos, como los insectos. ¡Atrapaste a Zubat!"
+    },
+    {
+      "id": "q8",
+      "wildPokemon": "Pidgey",
+      "readingPassage": null,
+      "question": "Para cuidar a las aves de tu barrio, ¿qué es lo mejor que podemos hacer?",
+      "options": ["Romper sus nidos para verlos de cerca", "Respetar sus nidos y no molestarlas", "Darles comida muy salada"],
+      "answerIndex": 1,
+      "hint": "Piensa en qué necesita un ave para cuidar tranquila a sus crías.",
+      "explanation": "¡Excelente! Si respetamos sus nidos y cuidamos los árboles, las aves pueden vivir y criar a sus polluelos. ¡Atrapaste a Pidgey!"
+    },
+    {
+      "id": "q9",
+      "wildPokemon": "Pikachu",
+      "readingPassage": null,
+      "question": "¿Qué ocurre si acercas un imán a un tornillo de hierro?",
+      "options": ["El tornillo sale volando hacia el cielo", "El imán desaparece", "El tornillo se pega al imán"],
+      "answerIndex": 2,
+      "hint": "Acércalo despacio y observa qué pasa cuando dos materiales magnéticos se juntan.",
+      "explanation": "¡Genial! El imán atrae al hierro, por eso el tornillo se queda pegado a él. ¡Atrapaste a Pikachu!"
+    },
+    {
+      "id": "q10",
+      "wildPokemon": "Squirtle",
+      "readingPassage": null,
+      "question": "En la cadena alimenticia del mar de Paracas, ¿qué animal se alimenta de peces pequeños?",
+      "options": ["El alga marina", "El delfín", "La roca de la orilla"],
+      "answerIndex": 1,
+      "hint": "Es un mamífero marino muy ágil que nada y salta en el océano.",
+      "explanation": "¡Muy bien! El delfín se alimenta de peces pequeños y forma parte de la cadena alimenticia del mar peruano. ¡Atrapaste a Squirtle!"
+    },
+    {
+      "id": "q11",
+      "wildPokemon": "Bulbasaur",
+      "readingPassage": null,
+      "question": "¿Qué podemos hacer para cuidar las plantas de los parques de nuestro barrio?",
+      "options": ["Pisarlas todos los días", "Tirarles botellas y papeles", "Regarlas con agua limpia"],
+      "answerIndex": 2,
+      "hint": "Piensa en qué necesita una planta para crecer fuerte y sana.",
+      "explanation": "¡Excelente! Si las regamos y evitamos pisarlas, las plantas crecen fuertes y limpian el aire. ¡Atrapaste a Bulbasaur!"
+    },
+    {
+      "id": "q12",
+      "wildPokemon": "Rattata",
+      "readingPassage": null,
+      "question": "¿Qué es un robot diseñado para recoger basura del mar?",
+      "options": ["Un juguete para la arena", "Una tecnología que ayuda a cuidar el medio ambiente", "Una herramienta de cocina"],
+      "answerIndex": 1,
+      "hint": "Piensa en un invento creado para limpiar y proteger la naturaleza.",
+      "explanation": "¡Genial! Los robots limpiadores son un ejemplo de tecnología que ayuda a proteger nuestros océanos. ¡Atrapaste a Rattata!"
+    }
+  ]
+}

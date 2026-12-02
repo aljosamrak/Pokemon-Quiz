@@ -1,0 +1,65 @@
+[
+    {
+        "id": "matematica-soles",
+        "title": "Compras en el Mercado",
+        "subject": "Matemática",
+        "gymName": "Gimnasio Ciudad Lima",
+        "badgeName": "Medalla Sol",
+        "badgeColor": "#F59E0B",
+        "file": "quizzes/matematica-soles.json"
+    },
+    {
+        "id": "comunicacion-lectura",
+        "title": "Aventuras en la Lonchera",
+        "subject": "Comunicación",
+        "gymName": "Gimnasio Valle Verde",
+        "badgeName": "Medalla Hoja",
+        "badgeColor": "#10B981",
+        "file": "quizzes/comunicacion-lectura.json"
+    },
+    {
+        "id": "ciencia-tecnologia-seres-vivos-peru",
+        "title": "¡Cuidemos a los seres vivos!",
+        "subject": "Ciencia y Tecnología",
+        "gymName": "Gimnasio Reserva Nacional Paracas",
+        "badgeName": "Medalla Orca",
+        "badgeColor": "#14b8a6",
+        "file": "quizzes/ciencia-tecnologia-seres-vivos-peru.json"
+    },
+    {
+        "id": "comunicacion-leer-escribir-2do",
+        "title": "¡Leamos y escribamos con alegría!",
+        "subject": "Comunicación",
+        "gymName": "Gimnasio Plaza de Armas",
+        "badgeName": "Medalla Cóndor",
+        "badgeColor": "#f59e0b",
+        "file": "quizzes/comunicacion-leer-escribir-2do.json"
+    },
+    {
+        "id": "matematica-division-y-fracciones",
+        "title": "¡Matemáticas en el mercado peruano!",
+        "subject": "Matemática",
+        "gymName": "Gimnasio Mercado Central",
+        "badgeName": "Medalla Inti",
+        "badgeColor": "#fbbf24",
+        "file": "quizzes/matematica-division-y-fracciones.json"
+    },
+    {
+        "id": "personal-social-comunidad-e-historia",
+        "title": "Mi comunidad, mi Perú y su historia",
+        "subject": "Personal Social",
+        "gymName": "Gimnasio Cusco Sagrado",
+        "badgeName": "Medalla Paracas",
+        "badgeColor": "#6366f1",
+        "file": "quizzes/personal-social-comunidad-e-historia.json"
+    },
+    {
+        "id": "ingles-playtime-clothes-phonics",
+        "title": "Playtime & Cool Clothes!",
+        "subject": "Inglés",
+        "gymName": "Gimnasio Ciudad Azulona",
+        "badgeName": "Medalla Arcoíris",
+        "badgeColor": "#ec4899",
+        "file": "quizzes/ingles-playtime-clothes-phonics.json"
+    }
+]
