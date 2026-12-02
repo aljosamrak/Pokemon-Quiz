@@ -146,22 +146,22 @@
     color: var(--text-muted);
 }
 
-/* "Leer" speak button (wired in Task 8) */
+/* "Leer" speak button (read-aloud; wired in Task 8). Small pill, btn-icon language. */
 .btn-speak {
     padding: 8px 14px;
     font-size: 13px;
     font-weight: 700;
-    border-radius: 10px;
+    border-radius: 999px;
     border: 2px solid var(--border-color);
-    background: rgba(59, 130, 246, 0.15);
-    color: var(--accent-blue);
+    background: var(--bg-card);
+    color: var(--text-muted);
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .btn-speak:hover {
-    background: rgba(59, 130, 246, 0.25);
-    border-color: var(--accent-blue);
+    border-color: var(--accent-yellow);
+    color: var(--text-main);
 }
 
 /* --- Battle progress dots (Task 7) --- */

@@ -148,6 +148,9 @@ function setupQuestionQueue() {
 }
 
 function loadCurrentQuestion() {
+    // Stop read-aloud from the previous question first.
+    stopSpeaking();
+
     // Reset per-question state
     gameState.currentQuestionResolved = false;
     const btnNext = document.querySelector('.btn-next');
@@ -200,6 +203,20 @@ function loadCurrentQuestion() {
         btn.onclick = () => handleAnswerClick(idx, btn);
         optionsGrid.appendChild(btn);
     });
+
+    // Read-aloud wiring. Hide the button entirely when speech synthesis is unsupported.
+    const btnSpeak = document.getElementById('btn-speak');
+    if (btnSpeak) {
+        const speechSupported = 'speechSynthesis' in window;
+        btnSpeak.hidden = !speechSupported;
+        btnSpeak.onclick = () => {
+            speakText(
+                [q.readingPassage, q.question, ...q.options.map((o, i) => 'Opción ' + (i + 1) + ': ' + o)]
+                    .filter(Boolean)
+                    .join('. ')
+            );
+        };
+    }
 
     // Hide feedback
     document.getElementById('feedback-box').style.display = 'none';
@@ -460,6 +477,7 @@ function startRematch() {
 }
 
 function returnToHome() {
+    stopSpeaking();
     stopChiptuneLoop();
     gameState.musicEnabled = false;
     document.getElementById('music-status').innerText = 'OFF';

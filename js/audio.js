@@ -97,3 +97,23 @@ function stopChiptuneLoop() {
         musicInterval = null;
     }
 }
+
+/* --- WEB SPEECH (read-aloud) --- */
+
+// Speak text in Peruvian Spanish. Cancels any current utterance first.
+// No-op when speech synthesis is unsupported.
+function speakText(text) {
+    if (!('speechSynthesis' in window)) return;
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    const utterance = new SpeechSynthesisUtterance(String(text == null ? '' : text));
+    utterance.lang = 'es-PE';
+    utterance.rate = 0.9;
+    synth.speak(utterance);
+}
+
+// Stop any current utterance. No-op when speech synthesis is unsupported.
+function stopSpeaking() {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+}
