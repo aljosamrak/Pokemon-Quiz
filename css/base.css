@@ -281,3 +281,40 @@ button:focus-visible,
     object-fit: contain;
     image-rendering: pixelated;
 }
+
+/* --- COMPACT / TV-REMOTE SIZING BLOCK (max-width: 900px or max-height: 750px) ---
+   Canonical compact block. Batch B appends sizing for its own additions/relocations;
+   later batches extend THIS block. */
+@media (max-width: 900px), (max-height: 750px) {
+    /* Toasts (Task 3) */
+    #toast-container {
+        bottom: 12px;
+        gap: 6px;
+        max-width: calc(100% - 16px);
+    }
+
+    .toast {
+        font-size: 12px;
+        padding: 8px 12px;
+        border-left-width: 3px;
+        border-radius: 10px;
+    }
+
+    .toast-err {
+        border-left-width: 3px;
+    }
+
+    /* Ghost button (Task 3) */
+    .btn-ghost {
+        font-size: 13px;
+        padding: 3px 6px;
+    }
+
+    /* File loader bar (Task 6, relocated) */
+    .file-loader-bar {
+        font-size: 11px;
+        padding: 6px 10px;
+        margin-top: 8px;
+        gap: 8px;
+    }
+}
