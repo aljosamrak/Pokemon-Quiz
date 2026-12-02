@@ -162,3 +162,9 @@
         font-size: 1.25rem;
     }
 }
+
+/* Batch G: scrollable gym grid is keyboard-focusable; visible focus ring (never clipped). */
+#gym-grid:focus-visible {
+    outline: 3px solid var(--accent-yellow);
+    outline-offset: 3px;
+}

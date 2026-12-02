@@ -42,7 +42,12 @@ window.addEventListener('DOMContentLoaded', () => {
 
 function showScreen(screenId) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(screenId).classList.add('active');
+    const target = document.getElementById(screenId);
+    if (!target) return;
+    target.classList.add('active');
+    // Screen-entry focus: give the D-pad a starting point on the active screen.
+    // Skipped when the user is mid-typing (there are no text inputs today).
+    focusFirstControl(target);
 }
 
 /* --- RENDER HOME GYM MAP --- */
@@ -50,10 +55,15 @@ function renderGymMap() {
     const grid = document.getElementById('gym-grid');
     grid.innerHTML = '';
 
+    // Scrollable grid is itself a focusable control for D-pad / TV remote nav.
+    grid.tabIndex = 0;
+
     gameState.quizzesManifest.forEach(gym => {
         const isWon = gameState.badgesEarned[gym.id];
         const card = document.createElement('div');
         card.className = 'gym-card';
+        // D-pad spatial navigation target (ledger E6); :focus-visible ring already in css.
+        card.tabIndex = 0;
         card.innerHTML = `
             <div>
                 <div class="gym-badge-icon">${badgeSvg(gym.badgeColor || '#3b82f6')}</div>
@@ -78,6 +88,15 @@ function renderGymMap() {
     );
     const counter = document.getElementById('home-badge-counter');
     if (counter) counter.textContent = `Medallas: ${earnedBadges} de ${totalGyms}`;
+
+    // On the initial home render, give the D-pad a starting point — but never
+    // steal focus from something already focused or mid-typing.
+    const homeScreen = document.getElementById('screen-home');
+    if (homeScreen && homeScreen.classList.contains('active')
+        && !isMidTyping(document.activeElement)
+        && (document.activeElement === document.body || !document.activeElement)) {
+        focusFirstControl(homeScreen);
+    }
 }
 
 /* --- STARTER SELECTION --- */
@@ -109,6 +128,8 @@ async function openStarterSelection(quizId) {
     STARTER_PRESETS.forEach((starter, idx) => {
         const card = document.createElement('div');
         card.className = `starter-card ${idx === 0 ? 'selected' : ''}`;
+        // D-pad spatial navigation target (ledger D6); :focus-visible ring already in css.
+        card.tabIndex = 0;
         card.onclick = () => selectStarter(starter, card);
 
         card.innerHTML = `
@@ -431,6 +452,9 @@ function handleAnswerClick(selectedIndex, btnElement) {
             feedbackDesc.innerText = q.explanation + " (Podrás reintentarlo al final)";
             feedbackBox.style.display = 'flex';
             if (btnNext) btnNext.hidden = false;
+            // Resolved: move focus to Siguiente so Enter advances exactly once
+            // (native click + existing HTMLButtonElement guard; scrolled into view).
+            if (btnNext) btnNext.focus();
         }
     }
     renderBottomTray();
@@ -564,27 +588,249 @@ function triggerConfetti() {
 }
 
 /* --- KEYBOARD ACCESSIBILITY / TV REMOTE SUPPORT --- */
-window.addEventListener('keydown', (e) => {
-    const quizScreen = document.getElementById('screen-quiz');
-    if (!quizScreen || !quizScreen.classList.contains('active')) return;
+/* Google TV remote: ArrowUp/Down/Left/Right + Enter + Escape (GoBack/BrowserBack) + digits.
+   Fully playable with no pointer. Single integrated listener (no competing handlers). */
 
-    // Handle number keys 1-3 for option selection
-    if (['1', '2', '3', 'Digit1', 'Digit2', 'Digit3'].includes(e.key)) {
-        const index = parseInt(e.key.replace('Digit', '')) - 1;
-        const buttons = document.querySelectorAll('.options-grid .option-btn');
-        if (buttons[index] && !buttons[index].disabled) {
-            buttons[index].click();
-        }
+// Focusable controls per requirement: buttons, [tabindex]:not([tabindex="-1"]), links,
+// and the scrollable gym grid (#gym-grid has tabindex=0 once rendered).
+const NAV_FOCUSABLE_SELECTOR = [
+    'button:not([disabled])',
+    'a[href]',
+    '[tabindex]:not([tabindex="-1"]):not([disabled])'
+].join(', ');
+const NAV_ARROW_KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+const NAV_BACK_KEYS = ['Escape', 'GoBack', 'BrowserBack'];
+const NAV_ACTIVATE_KEYS = ['Enter', ' ', 'Spacebar'];
+
+function isArrowKey(key) { return NAV_ARROW_KEYS.includes(key); }
+function isBackKey(key) { return NAV_BACK_KEYS.includes(key); }
+function isActivateKey(key) { return NAV_ACTIVATE_KEYS.includes(key); }
+
+function getActiveScreen() { return document.querySelector('.screen.active'); }
+
+// Never hijack typing; there are no text inputs today, kept for safety.
+function isMidTyping(el) {
+    if (!(el instanceof HTMLElement)) return false;
+    return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable;
+}
+
+// Visible, enabled, on-screen element that can receive focus.
+function isNavigable(el) {
+    if (!(el instanceof HTMLElement)) return false;
+    if (el.hasAttribute('disabled')) return false;
+    if (el.getAttribute('aria-hidden') === 'true') return false;
+    if (el.hidden || el.closest('[hidden]')) return false;
+    if (!el.isConnected) return false;
+    const style = window.getComputedStyle(el);
+    if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse') return false;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return false;
+    return true;
+}
+
+// All focusable controls inside the active screen, in DOM order;
+// bare scrollable containers (e.g. #gym-grid) are kept last so real controls win ties.
+function getFocusables(screen) {
+    if (!screen) return [];
+    const els = Array.from(screen.querySelectorAll(NAV_FOCUSABLE_SELECTOR)).filter(isNavigable);
+    const containers = [];
+    const rest = [];
+    els.forEach(el => {
+        if (el.id === 'gym-grid' || el.classList.contains('gym-grid')) containers.push(el);
+        else rest.push(el);
+    });
+    return rest.concat(containers);
+}
+
+function centerOf(el) {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+
+function inDirection(dx, dy, dir) {
+    switch (dir) {
+        case 'ArrowRight': return dx > 0;
+        case 'ArrowLeft': return dx < 0;
+        case 'ArrowDown': return dy > 0;
+        case 'ArrowUp': return dy < 0;
     }
-    // Handle Enter or Space for next question when feedback is visible
-    else if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-        // Native click handles buttons; avoid double nextQuestion()
-        if (document.activeElement instanceof HTMLButtonElement) return;
-        if (gameState.currentQuestionResolved) {
-            nextQuestion();
+    return false;
+}
+
+// Standard spatial-nav heuristic: among candidates whose CENTRE is in the pressed
+// direction, pick the one with the smallest distance (not DOM order).
+function pickSpatialTarget(key, current, candidates) {
+    const cur = centerOf(current);
+    const inDir = candidates.filter(el => {
+        const c = centerOf(el);
+        return inDirection(c.x - cur.x, c.y - cur.y, key);
+    });
+    if (!inDir.length) return null;
+    let best = null;
+    let bestDist = Infinity;
+    for (const el of inDir) {
+        const c = centerOf(el);
+        const d = Math.hypot(c.x - cur.x, c.y - cur.y);
+        if (d < bestDist) { bestDist = d; best = el; }
+    }
+    return best;
+}
+
+// Scroll the focused card/button into view. `prefers-reduced-motion` -> 'auto'.
+function revealElement(el) {
+    if (!(el instanceof Element) || !el.isConnected) return;
+    const behavior = REDUCED_MOTION ? 'auto' : 'smooth';
+    try {
+        el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior });
+    } catch (e) { /* older engines: ignore */ }
+}
+
+// Focus without native pre-scroll, then reveal (via explicit call + global focusin hook).
+function focusAndReveal(el) {
+    if (!(el instanceof HTMLElement)) return;
+    try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+    revealElement(el);
+}
+
+// Requirement 1. D-pad spatial navigation on the active screen.
+function spatialNavigate(key, screen) {
+    const focusables = getFocusables(screen);
+    if (!focusables.length) return;
+    const current = document.activeElement;
+    // Nothing focused yet -> start at the first meaningful control.
+    if (!(current instanceof HTMLElement) || current === document.body || !isNavigable(current)) {
+        focusAndReveal(focusables[0]);
+        return;
+    }
+    // Exclude the current element itself; for card-like focusables, exclude their
+    // own inner controls so D-pad moves between cards (inner buttons stay Tab-reachable).
+    const candidates = focusables.filter(el =>
+        el !== current &&
+        !(current.classList.contains('gym-card') && current.contains(el)) &&
+        !(current.classList.contains('starter-card') && current.contains(el))
+    );
+    if (!candidates.length) return;
+    const best = pickSpatialTarget(key, current, candidates);
+    if (best) focusAndReveal(best);
+}
+
+// Requirement 4. Screen-entry focus: first meaningful control, skip when mid-typing.
+function focusFirstControl(screen) {
+    if (!screen || isMidTyping(document.activeElement)) return;
+    const focusables = getFocusables(screen);
+    if (!focusables.length) return;
+    const preferred = focusables.find(el =>
+        el.tagName === 'BUTTON' ||
+        el.tagName === 'A' ||
+        el.classList.contains('gym-card') ||
+        el.classList.contains('starter-card')
+    ) || focusables[0];
+    focusAndReveal(preferred);
+}
+
+// Requirement 2. Enter/Space activation for non-button focusables.
+// Buttons keep NATIVE activation; caller checks `activeElement instanceof HTMLButtonElement`.
+function activateElement(el) {
+    if (!(el instanceof HTMLElement)) return;
+    if (el instanceof HTMLButtonElement) return; // native click handles it
+    if (el.tagName === 'A') { el.click(); return; }
+    // Card-like focusables: activate their inner primary button when present.
+    if (el.classList.contains('gym-card')) {
+        const inner = el.querySelector('.btn-play:not(:disabled)');
+        if (inner) { inner.click(); return; }
+    }
+    el.click();
+}
+
+// Requirement 3. Back: Escape / GoBack / BrowserBack.
+const BACK_CONFIRM_MESSAGE = '¿Salir del combate? Perderás este intento.';
+
+function isHelpScreen(screen) { return !!screen && /help/i.test(screen.id || ''); }
+
+// Quiz back policy (documented): if the question is already resolved, exit freely;
+// mid-question, require confirm('¿Salir del combate? Perderás este intento.').
+function backFromQuiz() {
+    if (!gameState.currentQuestionResolved) {
+        let ok = false;
+        try { ok = confirm(BACK_CONFIRM_MESSAGE); } catch (e) { ok = false; }
+        if (!ok) return;
+    }
+    returnToHome();
+}
+
+function closeHelpScreen(screen) {
+    // No help screen exists in this app; defensive handler for a `screen-help`.
+    if (screen) screen.classList.remove('active');
+    showScreen('screen-home');
+}
+
+function handleBackNavigation(screen) {
+    const id = screen ? screen.id : '';
+    if (id === 'screen-starter') { showScreen('screen-home'); return; }       // starter -> gym map
+    if (id === 'screen-quiz') { backFromQuiz(); return; }                    // quiz -> map
+    if (id === 'screen-victory') { returnToHome(); return; }                 // victory -> map
+    if (isHelpScreen(screen)) { closeHelpScreen(screen); return; }           // help -> close
+    // gym map (screen-home) or unknown: nothing to go back to.
+}
+
+window.addEventListener('keydown', (e) => {
+    const screen = getActiveScreen();
+
+    /* 3. Back keys on every screen */
+    if (isBackKey(e.key)) {
+        e.preventDefault();
+        handleBackNavigation(screen);
+        return;
+    }
+
+    /* 1. D-pad spatial navigation on every screen */
+    if (isArrowKey(e.key)) {
+        if (isMidTyping(document.activeElement)) return; // don't hijack typing
+        e.preventDefault(); // stop native scrolling; we move focus ourselves
+        spatialNavigate(e.key, screen);
+        return;
+    }
+
+    const quizScreen = document.getElementById('screen-quiz');
+    const quizActive = !!quizScreen && quizScreen.classList.contains('active');
+    const activeElement = document.activeElement;
+
+    if (quizActive) {
+        // Handle number keys 1-3 for option selection
+        if (['1', '2', '3', 'Digit1', 'Digit2', 'Digit3'].includes(e.key)) {
+            const index = parseInt(e.key.replace('Digit', '')) - 1;
+            const buttons = document.querySelectorAll('.options-grid .option-btn');
+            if (buttons[index] && !buttons[index].disabled) {
+                buttons[index].click();
+            }
+        }
+        // Handle Enter or Space for next question when feedback is visible
+        else if (isActivateKey(e.key)) {
+            // Native click handles buttons; avoid double nextQuestion()
+            if (activeElement instanceof HTMLButtonElement) return;
+            if (gameState.currentQuestionResolved) {
+                e.preventDefault();
+                nextQuestion();
+            }
+            // Hint state (not resolved): Enter does nothing — never skips a question.
+        }
+        return;
+    }
+
+    /* 2. Enter/Space activates the focused element (non-quiz screens). Never double-fire. */
+    if (isActivateKey(e.key)) {
+        // Native click handles buttons; avoid double activation.
+        if (activeElement instanceof HTMLButtonElement) return;
+        if (activeElement instanceof HTMLElement && isNavigable(activeElement)) {
+            e.preventDefault();
+            activateElement(activeElement);
         }
     }
 });
+
+/* Any card/button gaining focus is scrolled into view (covers native Tab, clicks,
+   my D-pad nav, and the existing .focus() calls in handleAnswerClick). */
+window.addEventListener('focusin', (e) => revealElement(e.target));
 
 // --- TOAST AND BADGE FUNCTIONS ---
 /**

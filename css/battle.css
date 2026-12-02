@@ -547,3 +547,9 @@
     min-width: 2.5rem;
     text-align: right;
 }
+
+/* Batch G: feedback box can receive focus (existing tabindex=0 fallback); visible ring. */
+#feedback-box:focus-visible {
+    outline: 3px solid var(--accent-yellow);
+    outline-offset: 3px;
+}
