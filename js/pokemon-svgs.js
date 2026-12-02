@@ -16,6 +16,18 @@ const SVG_POKEMON = {
     Zubat: `https://play.pokemonshowdown.com/sprites/ani/zubat.gif`
 };
 
+// Tinted gym/victory medal badge. `hex` tints the main circle.
+function badgeSvg(hex) {
+    const fill = hex || '#3b82f6';
+    return `<svg viewBox="0 0 100 100" aria-hidden="true" class="badge-svg">
+  <path d="M34 4 L46 4 L55 40 L47 45 Z" fill="#ef4444"/>
+  <path d="M66 4 L54 4 L45 40 L53 45 Z" fill="#dc2626"/>
+  <circle cx="50" cy="64" r="30" fill="${fill}" stroke="#1e293b" stroke-width="5"/>
+  <circle cx="50" cy="64" r="21" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3"/>
+  <path d="M50 50 l4.3 8.7 9.7 1.4 -7 6.8 1.7 9.6 -8.7 -4.5 -8.7 4.5 1.7 -9.6 -7 -6.8 9.7 -1.4 Z" fill="#fff"/>
+</svg>`;
+}
+
 const STARTER_PRESETS = [
     { name: "Charmander", stages: ["Charmander", "Charmeleon", "Charizard"] },
     { name: "Squirtle", stages: ["Squirtle", "Wartortle", "Blastoise"] },

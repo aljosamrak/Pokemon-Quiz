@@ -14,6 +14,7 @@
     justify-content: center;
     font-size: 40px;
     border: 4px solid #fff;
+    background: rgba(15, 23, 42, 0.55);
     box-shadow: 0 0 30px var(--accent-yellow-glow), inset 0 5px 10px rgba(0,0,0,0.4);
     animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -155,7 +156,7 @@
     width: 12px;
     height: 12px;
     background-color: var(--accent-yellow);
-    animation: fall 3s linear infinite;
+    animation: fall 3s linear forwards;
 }
 
 @keyframes bounceIn {

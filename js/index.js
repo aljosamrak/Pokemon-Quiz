@@ -1,3 +1,6 @@
+/* Reduced-motion preference (Task 9): skip JS-driven animation when requested. */
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* --- GAME STATE --- */
 function loadBadgesEarned() {
     // Safe storage read: corrupt JSON / unavailable storage must never crash startup.
@@ -53,7 +56,7 @@ function renderGymMap() {
         card.className = 'gym-card';
         card.innerHTML = `
             <div>
-                <div class="gym-badge-icon" style="background: ${gym.badgeColor || '#3b82f6'};">🏅</div>
+                <div class="gym-badge-icon">${badgeSvg(gym.badgeColor || '#3b82f6')}</div>
                 <div class="gym-info">
                     <span class="subject-tag">${gym.subject}</span>
                     <h3>${gym.gymName}</h3>
@@ -393,6 +396,7 @@ function nextQuestion() {
 }
 
 function triggerPokeballThrow() {
+    if (REDUCED_MOTION) return;
     const overlay = document.getElementById('fx-overlay');
     const ball = document.createElement('div');
     ball.className = 'pokeball-flying';
@@ -431,7 +435,10 @@ function finishGymBattle() {
         }
     }
 
-    document.getElementById('victory-badge-icon').style.background = gym.badgeColor || '#3b82f6';
+    // Victory medal: tinted badge SVG (no inline background; CSS supplies the backdrop).
+    const victoryBadge = document.getElementById('victory-badge-icon');
+    victoryBadge.style.background = '';
+    victoryBadge.innerHTML = badgeSvg(gym.badgeColor || '#3b82f6');
     document.getElementById('victory-title').innerText = wonBadge ? `¡${gym.badgeName} Ganada! 🏅` : `¡Buen Esfuerzo!`;
     document.getElementById('victory-subtitle').innerText = wonBadge
         ? `Has demostrado un gran dominio en ${gym.subject}. ¡Sigue así campeón(a)!`
@@ -486,6 +493,7 @@ function returnToHome() {
 }
 
 function triggerConfetti() {
+    if (REDUCED_MOTION) return;
     const overlay = document.getElementById('fx-overlay');
     for (let i = 0; i < 60; i++) {
         const conf = document.createElement('div');
@@ -493,10 +501,11 @@ function triggerConfetti() {
         conf.style.left = `${Math.random() * 100}vw`;
         conf.style.top = `-20px`;
         conf.style.backgroundColor = ['#f59e0b', '#ef4444', '#3b82f6', '#10b981', '#ec4899'][Math.floor(Math.random() * 5)];
-        conf.style.animationDuration = `${2 + Math.random() * 2}s`;
-        conf.style.animationDelay = `${Math.random() * 1.5}s`;
+        conf.style.animationDuration = `${2 + Math.random() * 1.5}s`;
+        conf.style.animationDelay = `${Math.random() * 0.8}s`;
         overlay.appendChild(conf);
-        setTimeout(() => conf.remove(), 4000);
+        // Remove only after the piece has fully fallen.
+        setTimeout(() => conf.remove(), 5000);
     }
 }
 

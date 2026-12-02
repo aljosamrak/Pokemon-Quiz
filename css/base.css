@@ -290,6 +290,17 @@ button:focus-visible,
     image-rendering: pixelated;
 }
 
+/* Focus rings (Task 9): visible amber keyboard focus; no default outline suppression. */
+button:focus-visible {
+    outline: 3px solid var(--accent-yellow);
+    outline-offset: 3px;
+}
+
+/* Reduced motion (Task 9). */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
 /* --- COMPACT / TV-REMOTE SIZING BLOCK (max-width: 900px or max-height: 750px) ---
    Canonical compact block. Batch B appends sizing for its own additions/relocations;
    later batches extend THIS block. */
@@ -377,6 +388,17 @@ button:focus-visible,
     .btn-speak {
         padding: 5px 10px !important;
         font-size: 12px !important;
+    }
+
+    /* Tinted medal badge SVG (Task 9) */
+    .badge-svg {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    /* Evolution threshold pip (Task 9; Batch F positions `left`) */
+    .evolution-pip {
+        width: 4px !important;
     }
 
     /* Offline sprite fallback (Task 4) */
