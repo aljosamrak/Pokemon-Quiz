@@ -49,12 +49,12 @@ function handleManualJsonLoad(event) {
                     });
                 }
                 renderGymMap();
-                alert(`¡Cuestionario "${quizData.title}" cargado con éxito!`);
+                showToast(`¡Cuestionario "${quizData.title}" cargado con éxido!`, 'success');
             } else {
-                alert('El archivo JSON no tiene el formato correcto.');
+                showToast('El archivo JSON no tiene el formato correcto.', 'error');
             }
         } catch(err) {
-            alert('Error al parsear el archivo JSON.');
+            showToast('Error al parsear el archivo JSON.', 'error');
         }
     };
     reader.readAsText(file);

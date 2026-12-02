@@ -1,32 +1,31 @@
 .victory-container {
-    max-width: 900px;
+    width: 100%;
     margin: auto;
     text-align: center;
-    width: 100%;
 }
 
 .victory-badge-large {
-    width: 85px;
-    height: 85px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
     margin: 0 auto 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 42px;
-    border: 5px solid #fff;
-    box-shadow: 0 0 40px var(--accent-yellow-glow), inset 0 5px 10px rgba(0,0,0,0.4);
+    font-size: 40px;
+    border: 4px solid #fff;
+    box-shadow: 0 0 30px var(--accent-yellow-glow), inset 0 5px 10px rgba(0,0,0,0.4);
     animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .victory-container h2 {
-    font-size: 24px;
+    font-size: 22px;
     color: var(--accent-yellow);
-    margin-bottom: 10px;
+    margin-bottom: 6px;
 }
 
 .victory-container p {
-    font-size: 15px;
+    font-size: 14px;
     color: var(--text-muted);
     margin-bottom: 14px;
 }
@@ -34,61 +33,55 @@
 .caught-team-tray {
     display: flex;
     justify-content: center;
-    gap: 15px;
+    gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     background: var(--bg-card);
     border: 3px solid var(--border-color);
     padding: 12px;
-    border-radius: 20px;
+    border-radius: 18px;
 }
 
 .caught-slot {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     background: rgba(0,0,0,0.3);
     border: 2px solid var(--border-color);
-    border-radius: 14px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    position: relative;
 }
 
 .caught-slot.caught {
     border-color: var(--accent-green);
-    background: rgba(16, 185, 129, 0.1);
+    background: rgba(16, 185, 129, 0.12);
 }
 
 .caught-slot.escaped {
     border-color: var(--accent-red);
-    background: rgba(239, 68, 68, 0.1);
+    background: rgba(239, 68, 68, 0.12);
     opacity: 0.6;
 }
 
+/* Phone: Stacked full-width buttons */
 .victory-actions {
     display: flex;
-    justify-content: center;
-    gap: 20px;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .btn-action {
     background: var(--bg-card);
     border: 3px solid var(--border-color);
     color: var(--text-main);
-    padding: 15px 30px;
-    border-radius: 16px;
-    font-size: 20px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-size: 16px;
     font-weight: 700;
     cursor: pointer;
+    width: 100%;
     transition: all 0.2s;
-    box-shadow: var(--shadow-pop);
-}
-
-.btn-action:hover {
-    border-color: var(--accent-yellow);
-    background: var(--bg-card-hover);
-    transform: translateY(-3px);
 }
 
 .btn-action.primary {
@@ -97,13 +90,54 @@
     border: none;
 }
 
-/* FX Overlay & Keyframes */
+/* TV Scaling */
+@media (min-width: 900px) and (orientation: landscape) {
+    .victory-container {
+        max-width: 1000px;
+    }
+    .victory-badge-large {
+        width: 130px;
+        height: 130px;
+        font-size: 64px;
+        margin-bottom: 18px;
+    }
+    .victory-container h2 {
+        font-size: 36px;
+    }
+    .victory-container p {
+        font-size: 22px;
+        margin-bottom: 24px;
+    }
+    .caught-team-tray {
+        gap: 16px;
+        padding: 20px;
+        margin-bottom: 28px;
+    }
+    .caught-slot {
+        width: 72px;
+        height: 72px;
+    }
+    .victory-actions {
+        flex-direction: row;
+        justify-content: center;
+        gap: 24px;
+    }
+    .btn-action {
+        width: auto;
+        padding: 16px 36px;
+        font-size: 22px;
+    }
+    .btn-action:hover {
+        border-color: var(--accent-yellow);
+        background: var(--bg-card-hover);
+        transform: translateY(-3px);
+    }
+}
+
+/* FX Overlay (Container-relative percentages) */
 #fx-overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     pointer-events: none;
     z-index: 100;
     overflow: hidden;
@@ -131,12 +165,12 @@
 }
 
 @keyframes throwBall {
-    0% { transform: translate(100px, 500px) scale(0.5) rotate(0deg); opacity: 0; }
-    50% { transform: translate(calc(50vw - 30px), 200px) scale(1.2) rotate(360deg); opacity: 1; }
-    100% { transform: translate(calc(50vw - 30px), 150px) scale(1) rotate(720deg); opacity: 0; }
+    0% { transform: translate(15%, 80%) scale(0.5) rotate(0deg); opacity: 0; }
+    50% { transform: translate(calc(50% - 30px), 35%) scale(1.2) rotate(360deg); opacity: 1; }
+    100% { transform: translate(calc(50% - 30px), 25%) scale(1) rotate(720deg); opacity: 0; }
 }
 
 @keyframes fall {
     0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    100% { transform: translateY(105%) rotate(720deg); opacity: 0; }
 }

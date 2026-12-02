@@ -4,16 +4,17 @@
     align-items: center;
     background: var(--bg-card);
     border: 3px solid var(--border-color);
-    border-radius: 16px;
-    padding: 6px 14px;
-    margin-bottom: 20px;
+    border-radius: 14px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    gap: 10px;
     box-shadow: var(--shadow-pop);
 }
 
 .partner-status {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 10px;
 }
 
 .partner-avatar-small {
@@ -25,16 +26,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 5px;
+    padding: 4px;
+    flex-shrink: 0;
 }
 
 .partner-info h4 {
-    font-size: 20px;
+    font-size: 15px;
     color: var(--text-main);
 }
 
 .partner-info p {
-    font-size: 16px;
+    font-size: 12px;
     color: var(--accent-yellow);
     font-weight: 700;
 }
@@ -42,22 +44,22 @@
 .evolution-bar-wrap {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    width: 250px;
+    gap: 4px;
+    width: 130px;
 }
 
 .evolution-bar-label {
     display: flex;
     justify-content: space-between;
-    font-size: 14px;
+    font-size: 11px;
     color: var(--text-muted);
     font-weight: 700;
 }
 
 .evolution-bar {
-    height: 14px;
+    height: 10px;
     background: rgba(0,0,0,0.4);
-    border-radius: 7px;
+    border-radius: 6px;
     border: 2px solid var(--border-color);
     overflow: hidden;
 }
@@ -73,9 +75,6 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 4px 0;
-    max-width: 1100px;
-    margin: 0 auto;
     width: 100%;
     flex: 1;
     justify-content: center;
@@ -84,8 +83,8 @@
 .question-box {
     background: var(--bg-card);
     border: 3px solid var(--border-color);
-    border-radius: 20px;
-    padding: 16px 20px;
+    border-radius: 18px;
+    padding: 16px 14px;
     box-shadow: var(--shadow-pop);
     text-align: center;
     position: relative;
@@ -93,75 +92,68 @@
 
 .wild-badge {
     position: absolute;
-    top: -15px;
-    right: 30px;
+    top: -13px;
+    right: 16px;
     background: var(--accent-red);
     color: white;
-    padding: 6px 16px;
+    padding: 4px 12px;
     border-radius: 20px;
-    font-size: 16px;
+    font-size: 12px;
     font-weight: 800;
-    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
 }
 
 .reading-passage {
     background: rgba(0,0,0,0.3);
-    border-left: 5px solid var(--accent-blue);
-    padding: 8px 12px;
+    border-left: 4px solid var(--accent-blue);
+    padding: 8px 10px;
     margin-bottom: 8px;
-    border-radius: 0 12px 12px 0;
+    border-radius: 0 10px 10px 0;
     text-align: left;
-    font-size: 15px;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.45;
     color: #e2e8f0;
+    max-height: 110px;
+    overflow-y: auto;
 }
 
 .question-text {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 700;
     color: var(--text-main);
-    line-height: 1.4;
+    line-height: 1.35;
 }
 
+/* Phone: 1-column stack of large touch targets */
 .options-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    grid-template-columns: 1fr;
+    gap: 8px;
 }
 
 .option-btn {
     background: var(--bg-card);
     border: 3px solid var(--border-color);
-    border-radius: 16px;
+    border-radius: 14px;
     padding: 12px 14px;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 700;
     color: var(--text-main);
     cursor: pointer;
     transition: all 0.2s;
     box-shadow: var(--shadow-pop);
-    min-height: 54px;
+    min-height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
 }
 
-.option-btn:hover:not(:disabled) {
-    background: var(--bg-card-hover);
-    border-color: var(--accent-yellow);
-    transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
-}
-
 .option-btn.disabled {
     opacity: 0.4;
     cursor: not-allowed;
-    transform: none !important;
-    box-shadow: none !important;
 }
 
 .option-btn.correct {
@@ -181,22 +173,23 @@
 .feedback-box {
     background: var(--bg-card);
     border: 3px solid var(--border-color);
-    border-radius: 16px;
-    padding: 10px 18px;
+    border-radius: 14px;
+    padding: 10px 14px;
     display: none;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
     box-shadow: var(--shadow-pop);
-    animation: slideUp 0.3s ease;
+    animation: slideUp 0.25s ease;
 }
 
 .feedback-content h3 {
-    font-size: 18px;
-    margin-bottom: 5px;
+    font-size: 16px;
+    margin-bottom: 3px;
 }
 
 .feedback-content p {
-    font-size: 14px;
+    font-size: 13px;
     color: var(--text-muted);
 }
 
@@ -204,35 +197,30 @@
     background: linear-gradient(135deg, #10b981, #059669);
     color: white;
     border: none;
-    padding: 10px 24px;
-    border-radius: 14px;
+    padding: 10px 20px;
+    border-radius: 12px;
     font-size: 16px;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
-    transition: all 0.2s;
-}
-
-.btn-next:hover {
-    transform: scale(1.05);
-    filter: brightness(1.1);
+    width: 100%;
 }
 
 /* Bottom Team Tray */
 .bottom-team-tray {
-    height: 52px;
-    background: rgba(15, 23, 42, 0.8);
+    height: 48px;
+    background: rgba(15, 23, 42, 0.85);
     border-top: 2px solid var(--border-color);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 0 20px;
+    gap: 8px;
+    padding: 0 10px;
+    flex-shrink: 0;
 }
 
 .tray-ball {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: #334155;
     border: 2px solid var(--border-color);
@@ -250,8 +238,93 @@
 .tray-ball.caught {
     background: rgba(16, 185, 129, 0.2);
     border-color: var(--accent-green);
-    transform: scale(1.05);
+    transform: scale(1.08);
     box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+/* TV Scaling: 3-column options + 10-foot readable text */
+@media (min-width: 900px) and (orientation: landscape) {
+    .battle-hud {
+        padding: 12px 24px;
+        margin-bottom: 18px;
+    }
+    .partner-avatar-small {
+        width: 56px;
+        height: 56px;
+    }
+    .partner-info h4 {
+        font-size: 22px;
+    }
+    .partner-info p {
+        font-size: 16px;
+    }
+    .evolution-bar-wrap {
+        width: 280px;
+    }
+    .evolution-bar-label {
+        font-size: 15px;
+    }
+    .evolution-bar {
+        height: 16px;
+    }
+    .quiz-arena {
+        max-width: 1250px;
+        margin: 0 auto;
+        gap: 20px;
+    }
+    .question-box {
+        padding: 28px 34px;
+    }
+    .wild-badge {
+        font-size: 16px;
+        padding: 6px 18px;
+    }
+    .reading-passage {
+        font-size: 21px;
+        max-height: 160px;
+        padding: 14px 18px;
+    }
+    .question-text {
+        font-size: 30px;
+    }
+    .options-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+    .option-btn {
+        font-size: 24px;
+        padding: 22px 18px;
+        min-height: 85px;
+    }
+    .option-btn:hover:not(:disabled) {
+        background: var(--bg-card-hover);
+        border-color: var(--accent-yellow);
+        transform: translateY(-4px);
+    }
+    .feedback-box {
+        flex-direction: row;
+        text-align: left;
+        padding: 16px 28px;
+    }
+    .feedback-content h3 {
+        font-size: 24px;
+    }
+    .feedback-content p {
+        font-size: 18px;
+    }
+    .btn-next {
+        width: auto;
+        padding: 14px 36px;
+        font-size: 22px;
+    }
+    .bottom-team-tray {
+        height: 68px;
+        gap: 14px;
+    }
+    .tray-ball {
+        width: 46px;
+        height: 46px;
+    }
 }
 
 @keyframes shake {
@@ -261,12 +334,6 @@
 }
 
 @keyframes slideUp {
-    from { transform: translateY(20px); opacity: 0; }
+    from { transform: translateY(15px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
-}
-
-@media (max-width: 600px) {
-    .options-grid {
-        grid-template-columns: 1fr;
-    }
 }

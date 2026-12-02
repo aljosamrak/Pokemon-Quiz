@@ -6,12 +6,15 @@ let gameState = {
     currentQuizData: null,
     currentQuestionIndex: 0,
     selectedStarter: typeof STARTER_PRESETS !== 'undefined' ? STARTER_PRESETS[0] : null,
-    score: 0,
+
     correctCount: 0,
+    currentQuestionResolved: false,
     capturedPokemon: [],
     escapedQuestions: [],
     isRematchMode: false,
     attemptsOnCurrent: 0,
+    runCaughtCount: 0,
+    runLength: 0,
     musicEnabled: false,
     sfxEnabled: true,
     badgesEarned: JSON.parse(localStorage.getItem('pk_badges_earned') || '{}')
@@ -112,13 +115,15 @@ function selectStarter(starter, cardElement) {
 /* --- START GYM QUIZ / BATTLE --- */
 function startGymQuiz() {
     gameState.currentQuestionIndex = 0;
-    gameState.score = 0;
+
     gameState.correctCount = 0;
     gameState.capturedPokemon = [];
     gameState.escapedQuestions = [];
     gameState.isRematchMode = false;
     
     setupQuestionQueue();
+    gameState.runCaughtCount = 0;
+    gameState.runLength = activeQuestionsQueue.length;
     showScreen('screen-quiz');
     loadCurrentQuestion();
 }
@@ -142,6 +147,9 @@ function loadCurrentQuestion() {
 
     const q = activeQuestionsQueue[gameState.currentQuestionIndex];
     gameState.attemptsOnCurrent = 0;
+    gameState.currentQuestionResolved = false;
+    const btnNext = document.querySelector('.btn-next');
+    if (btnNext) btnNext.hidden = false;
 
     // HUD update
     updateHudPartner();
@@ -215,10 +223,21 @@ function handleAnswerClick(selectedIndex, btnElement) {
         
         // Disable all options
         document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+        // Shift focus to feedback box to keep remote in D-pad mode
+        const feedbackBox = document.getElementById('feedback-box');
+        if (feedbackBox) {
+            const nextBtn = feedbackBox.querySelector('.btn-next');
+            if (nextBtn) {
+                nextBtn.focus();
+            } else {
+                feedbackBox.tabIndex = 0;
+                feedbackBox.focus();
+            }
+        }
 
         if (gameState.attemptsOnCurrent === 0) {
             gameState.correctCount++;
-            gameState.score += 10;
+
         }
 
         gameState.capturedPokemon.push({ name: q.wildPokemon || 'Pokémon', status: 'caught' });
@@ -305,7 +324,13 @@ function finishGymBattle() {
     const wonBadge = successRate >= 0.6;
     if (wonBadge) {
         gameState.badgesEarned[gym.id] = true;
-        localStorage.setItem('pk_badges_earned', JSON.stringify(gameState.badgesEarned));
+        try {
+            localStorage.setItem('pk_badges_earned', JSON.stringify(gameState.badgesEarned));
+            showToast('Medalla guardada correctamente', 'success');
+        } catch (e) {
+            console.error('Error al guardar badges', e);
+            showToast('Error al guardar medalla', 'error');
+        }
     }
 
     document.getElementById('victory-badge-icon').style.background = gym.badgeColor || '#3b82f6';
@@ -340,6 +365,8 @@ function startRematch() {
     gameState.isRematchMode = true;
     gameState.currentQuestionIndex = 0;
     setupQuestionQueue();
+    gameState.runCaughtCount = 0;
+    gameState.runLength = activeQuestionsQueue.length;
     showScreen('screen-quiz');
     loadCurrentQuestion();
 }
@@ -370,18 +397,63 @@ function triggerConfetti() {
 /* --- KEYBOARD ACCESSIBILITY / TV REMOTE SUPPORT --- */
 window.addEventListener('keydown', (e) => {
     const quizScreen = document.getElementById('screen-quiz');
-    if (!quizScreen.classList.contains('active')) return;
+    if (!quizScreen || !quizScreen.classList.contains('active')) return;
 
-    if (e.key === '1' || e.key === '2' || e.key === '3') {
-        const index = parseInt(e.key) - 1;
+    // Handle number keys 1-3 for option selection
+    if (['1', '2', '3', 'Digit1', 'Digit2', 'Digit3'].includes(e.key)) {
+        const index = parseInt(e.key.replace('Digit', '')) - 1;
         const buttons = document.querySelectorAll('.options-grid .option-btn');
         if (buttons[index] && !buttons[index].disabled) {
             buttons[index].click();
         }
-    } else if (e.key === 'Enter' || e.key === ' ') {
+    }
+    // Handle Enter or Space for next question when feedback is visible
+    else if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
         const feedbackBox = document.getElementById('feedback-box');
-        if (feedbackBox.style.display === 'flex') {
+        if (feedbackBox && feedbackBox.style.display === 'flex') {
             nextQuestion();
         }
     }
 });
+
+// --- TOAST AND BADGE FUNCTIONS ---
+function showToast(message) {
+    // Create toast element if not exists
+    let toast = document.getElementById('toast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        toast.style.position = 'fixed';
+        toast.style.bottom = '20px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = 'rgba(0, 0, 0, 0.75)';
+        toast.style.color = '#fff';
+        toast.style.padding = '12px 24px';
+        toast.style.borderRadius = '8px';
+        toast.style.fontSize = '16px';
+        toast.style.zIndex = '1000';
+        document.body.appendChild(toast);
+    }
+    toast.innerText = message;
+    toast.style.opacity = '1';
+    // Hide after 3 seconds
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        }, 300);
+    }, 3000);
+}
+
+function resetBadges() {
+    if (confirm('Are you sure you want to reset all badges? This will remove all earned badges.')) {
+        gameState.badgesEarned = {};
+        localStorage.setItem('pk_badges_earned', JSON.stringify(gameState.badgesEarned));
+        // Re-render home gym map to update badge status
+        renderGymMap();
+        showToast('Badges reset successfully!');
+    }
+}

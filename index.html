@@ -26,10 +26,12 @@
         <div class="header-controls">
             <button type="button" class="btn-icon" id="btn-toggle-music" onclick="toggleMusic()">🎵 Música: <span id="music-status">OFF</span></button>
             <button type="button" class="btn-icon" id="btn-toggle-sfx" onclick="toggleSfx()">🔊 Efectos: <span id="sfx-status">ON</span></button>
+            <button type="button" class="btn-icon" id="btn-reset-badges" onclick="resetBadges()">🗑️ Reset Badges</button>
         </div>
     </header>
 
     <div id="fx-overlay"></div>
+        <div id="toast-container"></div>
 
     <!-- SCREEN 1: GYM MAP HOME -->
     <section id="screen-home" class="screen active">
