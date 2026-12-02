@@ -140,6 +140,11 @@ function setupQuestionQueue() {
 }
 
 function loadCurrentQuestion() {
+    // Reset per-question state
+    gameState.currentQuestionResolved = false;
+    const btnNext = document.querySelector('.btn-next');
+    if (btnNext) btnNext.hidden = false;
+
     if (gameState.currentQuestionIndex >= activeQuestionsQueue.length) {
         finishGymBattle();
         return;
@@ -147,9 +152,6 @@ function loadCurrentQuestion() {
 
     const q = activeQuestionsQueue[gameState.currentQuestionIndex];
     gameState.attemptsOnCurrent = 0;
-    gameState.currentQuestionResolved = false;
-    const btnNext = document.querySelector('.btn-next');
-    if (btnNext) btnNext.hidden = false;
 
     // HUD update
     updateHudPartner();
@@ -214,6 +216,7 @@ function handleAnswerClick(selectedIndex, btnElement) {
     const feedbackBox = document.getElementById('feedback-box');
     const feedbackTitle = document.getElementById('feedback-title');
     const feedbackDesc = document.getElementById('feedback-desc');
+    const btnNext = document.querySelector('.btn-next');
 
     if (selectedIndex === q.answerIndex) {
         // 1st or 2nd attempt correct
@@ -223,17 +226,6 @@ function handleAnswerClick(selectedIndex, btnElement) {
         
         // Disable all options
         document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
-        // Shift focus to feedback box to keep remote in D-pad mode
-        const feedbackBox = document.getElementById('feedback-box');
-        if (feedbackBox) {
-            const nextBtn = feedbackBox.querySelector('.btn-next');
-            if (nextBtn) {
-                nextBtn.focus();
-            } else {
-                feedbackBox.tabIndex = 0;
-                feedbackBox.focus();
-            }
-        }
 
         if (gameState.attemptsOnCurrent === 0) {
             gameState.correctCount++;
@@ -241,10 +233,22 @@ function handleAnswerClick(selectedIndex, btnElement) {
         }
 
         gameState.capturedPokemon.push({ name: q.wildPokemon || 'Pokémon', status: 'caught' });
-        
+        gameState.currentQuestionResolved = true;
+
         feedbackTitle.innerText = "¡Atrapado con Éxito! 🎯";
         feedbackDesc.innerText = q.explanation;
         feedbackBox.style.display = 'flex';
+        if (btnNext) btnNext.hidden = false;
+
+        // Shift focus to feedback box to keep remote in D-pad mode
+        if (feedbackBox) {
+            if (btnNext) {
+                btnNext.focus();
+            } else {
+                feedbackBox.tabIndex = 0;
+                feedbackBox.focus();
+            }
+        }
 
         // Check evolution fanfare
         if (gameState.correctCount === 3 || gameState.correctCount === 6) {
@@ -265,6 +269,8 @@ function handleAnswerClick(selectedIndex, btnElement) {
             feedbackTitle.innerText = "¡Casi! Pista del Pokédex 💡";
             feedbackDesc.innerText = q.hint;
             feedbackBox.style.display = 'flex';
+            // Hint state is not resolved: hide Siguiente, keep trying
+            if (btnNext) btnNext.hidden = true;
             // Do not advance question yet, let them try again
         } else {
             // 2nd Attempt Wrong: Reveal correct, mark escaped
@@ -276,10 +282,12 @@ function handleAnswerClick(selectedIndex, btnElement) {
 
             gameState.capturedPokemon.push({ name: q.wildPokemon || 'Pokémon', status: 'escaped' });
             gameState.escapedQuestions.push(q);
+            gameState.currentQuestionResolved = true;
 
             feedbackTitle.innerText = "¡El Pokémon se escapó! 💨";
             feedbackDesc.innerText = q.explanation + " (Podrás reintentarlo al final)";
             feedbackBox.style.display = 'flex';
+            if (btnNext) btnNext.hidden = false;
         }
     }
     renderBottomTray();
@@ -409,8 +417,9 @@ window.addEventListener('keydown', (e) => {
     }
     // Handle Enter or Space for next question when feedback is visible
     else if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-        const feedbackBox = document.getElementById('feedback-box');
-        if (feedbackBox && feedbackBox.style.display === 'flex') {
+        // Native click handles buttons; avoid double nextQuestion()
+        if (document.activeElement instanceof HTMLButtonElement) return;
+        if (gameState.currentQuestionResolved) {
             nextQuestion();
         }
     }
