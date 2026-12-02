@@ -421,4 +421,39 @@ button:focus-visible {
         font-size: 0.875rem !important;
         margin-bottom: 0.5rem !important;
     }
+
+    /* Batch F: question-type accent sized in compact. */
+    .qtype-math,
+    .qtype-vocab,
+    .qtype-reading {
+        border-left-width: 4px !important;
+    }
+
+    /* Batch F: home badge counter sized in compact. */
+    .home-badge-counter {
+        font-size: 12px !important;
+        padding: 3px 8px !important;
+        margin-top: 4px !important;
+    }
+
+    /* Batch F: victory progress sized in compact. */
+    #victory-progress,
+    .victory-progress {
+        gap: 6px !important;
+        margin: 2px auto 6px !important;
+        max-width: 100% !important;
+    }
+
+    .victory-progress-track {
+        height: 6px !important;
+    }
+
+    .victory-progress-fill {
+        height: 100% !important;
+    }
+
+    .victory-progress-label {
+        font-size: 12px !important;
+        min-width: 2rem !important;
+    }
 }

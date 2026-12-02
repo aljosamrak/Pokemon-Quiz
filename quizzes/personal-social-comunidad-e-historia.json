@@ -14,7 +14,8 @@
       "options": ["Solo rocas y arena", "Aire, agua y suelo", "Plástico y metal"],
       "answerIndex": 1,
       "hint": "Piensa en lo que respiras, lo que bebes y donde crecen las plantas.",
-      "explanation": "¡Muy bien! La Tierra nos brinda aire, agua y suelo para que todos los seres vivos podamos vivir. ¡Atrapaste a Bulbasaur!"
+      "explanation": "¡Muy bien! La Tierra nos brinda aire, agua y suelo para que todos los seres vivos podamos vivir. ¡Atrapaste a Bulbasaur!",
+      "type": "capture"
     },
     {
       "id": "q2",
@@ -24,7 +25,8 @@
       "options": ["En la época de heladas", "En la época seca", "En la época de lluvias"],
       "answerIndex": 2,
       "hint": "Es la temporada del año en la que el cielo se llena de nubes cargadas de agua.",
-      "explanation": "¡Exacto! En la época de lluvias cae más agua y las plantas crecen fuertes y verdes. ¡Atrapaste a Squirtle!"
+      "explanation": "¡Exacto! En la época de lluvias cae más agua y las plantas crecen fuertes y verdes. ¡Atrapaste a Squirtle!",
+      "type": "capture"
     },
     {
       "id": "q3",
@@ -34,7 +36,8 @@
       "options": ["Recursos que nacen solos en el jardín", "Servicios públicos que llegan a nuestra comunidad", "Adornos de las calles"],
       "answerIndex": 1,
       "hint": "Son servicios básicos que las instituciones hacen llegar a nuestros hogares.",
-      "explanation": "¡Genial! El agua potable y la luz eléctrica son servicios públicos esenciales para nuestra comunidad. ¡Atrapaste a Pikachu!"
+      "explanation": "¡Genial! El agua potable y la luz eléctrica son servicios públicos esenciales para nuestra comunidad. ¡Atrapaste a Pikachu!",
+      "type": "capture"
     },
     {
       "id": "q4",
@@ -44,7 +47,8 @@
       "options": ["Al cine de la ciudad", "A la panadería de la esquina", "A la municipalidad"],
       "answerIndex": 2,
       "hint": "Es la institución donde trabajan el alcalde o alcaldesa y los regidores.",
-      "explanation": "¡Muy bien! La municipalidad es la institución encargada de cuidar y mejorar nuestro barrio. ¡Atrapaste a Pidgey!"
+      "explanation": "¡Muy bien! La municipalidad es la institución encargada de cuidar y mejorar nuestro barrio. ¡Atrapaste a Pidgey!",
+      "type": "capture"
     },
     {
       "id": "q5",
@@ -54,7 +58,8 @@
       "options": ["El trabajador de limpieza pública", "La profesora de arte", "El panadero del mercado"],
       "answerIndex": 0,
       "hint": "Esta persona recorre las calles desde muy temprano con su escoba y recogedor.",
-      "explanation": "¡Excelente! El trabajador de limpieza pública es un servidor muy importante que mantiene limpia nuestra comunidad. ¡Atrapaste a Rattata!"
+      "explanation": "¡Excelente! El trabajador de limpieza pública es un servidor muy importante que mantiene limpia nuestra comunidad. ¡Atrapaste a Rattata!",
+      "type": "capture"
     },
     {
       "id": "q6",
@@ -64,7 +69,8 @@
       "options": ["A construir aviones", "A escribir libros en papel", "A sembrar y cultivar sus propias plantas"],
       "answerIndex": 2,
       "hint": "Piensa en la actividad que realizan los agricultores en la chacra.",
-      "explanation": "¡Genial! En el período arcaico aprendieron a cultivar plantas y domesticar animales: ¡así nació la agricultura! ¡Atrapaste a Charmander!"
+      "explanation": "¡Genial! En el período arcaico aprendieron a cultivar plantas y domesticar animales: ¡así nació la agricultura! ¡Atrapaste a Charmander!",
+      "type": "capture"
     },
     {
       "id": "q7",
@@ -74,7 +80,8 @@
       "options": ["Piscinas grandes para nadar", "Pasadizos y galerías subterráneas donde corría el agua", "Tiendas de dulces en la entrada"],
       "answerIndex": 1,
       "hint": "Recuerda que «subterráneo» significa que está construido debajo de la tierra.",
-      "explanation": "¡Muy bien! Los templos de Chavín tenían pasadizos y galerías subterráneas por donde corría el agua haciendo un sonido impresionante. ¡Atrapaste a Zubat!"
+      "explanation": "¡Muy bien! Los templos de Chavín tenían pasadizos y galerías subterráneas por donde corría el agua haciendo un sonido impresionante. ¡Atrapaste a Zubat!",
+      "type": "capture"
     },
     {
       "id": "q8",
@@ -84,7 +91,8 @@
       "options": ["Mantos y prendas tejidas con muchos colores", "Barcos de metal", "Edificios muy altos"],
       "answerIndex": 0,
       "hint": "Usaban algodón y lana de camélidos teñidos con colores brillantes para vestir.",
-      "explanation": "¡Excelente! Los Paracas tejían hermosos mantos y prendas de colores usando algodón y lana de alpaca o vicuña. ¡Atrapaste a Caterpie!"
+      "explanation": "¡Excelente! Los Paracas tejían hermosos mantos y prendas de colores usando algodón y lana de alpaca o vicuña. ¡Atrapaste a Caterpie!",
+      "type": "capture"
     },
     {
       "id": "q9",
@@ -94,7 +102,8 @@
       "options": ["El servicio de telecomunicaciones", "El servicio de agua potable", "El servicio de limpieza"],
       "answerIndex": 0,
       "hint": "Es el servicio que hace funcionar los teléfonos e internet.",
-      "explanation": "¡Muy bien! El servicio de telecomunicaciones nos ayuda a comunicarnos y enviar mensajes a distancia. ¡Atrapaste a Pikachu!"
+      "explanation": "¡Muy bien! El servicio de telecomunicaciones nos ayuda a comunicarnos y enviar mensajes a distancia. ¡Atrapaste a Pikachu!",
+      "type": "capture"
     },
     {
       "id": "q10",
@@ -104,7 +113,8 @@
       "options": ["A la peluquería del barrio", "Al puesto de salud o posta médica", "Al cine de la ciudad"],
       "answerIndex": 1,
       "hint": "Allí trabajan médicos y enfermeras que cuidan nuestra salud.",
-      "explanation": "¡Exacto! En el puesto de salud o posta médica nos atienden y cuidan cuando estamos enfermos. ¡Atrapaste a Squirtle!"
+      "explanation": "¡Exacto! En el puesto de salud o posta médica nos atienden y cuidan cuando estamos enfermos. ¡Atrapaste a Squirtle!",
+      "type": "capture"
     },
     {
       "id": "q11",
@@ -114,7 +124,8 @@
       "options": ["La maestra", "La panadera del mercado", "La conductora del bus"],
       "answerIndex": 0,
       "hint": "Esta persona nos acompaña cada día en el aula para ayudarnos a aprender.",
-      "explanation": "¡Genial! La maestra es una servidora muy valiosa que guía nuestra educación en la escuela. ¡Atrapaste a Charmander!"
+      "explanation": "¡Genial! La maestra es una servidora muy valiosa que guía nuestra educación en la escuela. ¡Atrapaste a Charmander!",
+      "type": "capture"
     },
     {
       "id": "q12",
@@ -124,7 +135,8 @@
       "options": ["Porque vivían en lo alto de los nevados", "Porque veían esos animales en la televisión", "Porque vivían junto al mar y era muy importante para su vida"],
       "answerIndex": 2,
       "hint": "Piensa en el paisaje natural que rodeaba a los antiguos pobladores de Paracas, en Ica.",
-      "explanation": "¡Excelente! Los Paracas vivían en la costa junto al mar, por eso valoraban y representaban a los animales marinos en sus tejidos. ¡Atrapaste a Caterpie!"
+      "explanation": "¡Excelente! Los Paracas vivían en la costa junto al mar, por eso valoraban y representaban a los animales marinos en sus tejidos. ¡Atrapaste a Caterpie!",
+      "type": "capture"
     }
   ]
 }

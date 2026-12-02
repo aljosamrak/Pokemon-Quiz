@@ -14,7 +14,8 @@
       "options": ["Red", "Yellow", "Brown"],
       "answerIndex": 2,
       "hint": "Read the end of the sentence to find the color before 'teddy bear'.",
-      "explanation": "¡Muy bien! The teddy bear is brown (marrón). ¡Atrapaste a Pikachu!"
+      "explanation": "¡Muy bien! The teddy bear is brown (marrón). ¡Atrapaste a Pikachu!",
+      "type": "reading"
     },
     {
       "id": "q2",
@@ -24,7 +25,8 @@
       "options": ["He rides a bike", "He flies a kite", "He plays soccer"],
       "answerIndex": 1,
       "hint": "Find 'Leo' in the text and see what toy he is playing with.",
-      "explanation": "¡Exacto! Leo flies his blue kite (vuela su cometa azul). ¡Atrapaste a Bulbasaur!"
+      "explanation": "¡Exacto! Leo flies his blue kite (vuela su cometa azul). ¡Atrapaste a Bulbasaur!",
+      "type": "reading"
     },
     {
       "id": "q3",
@@ -34,7 +36,8 @@
       "options": ["White sneakers", "Blue shorts", "A green T-shirt"],
       "answerIndex": 0,
       "hint": "Look for the clothing item you put on your feet to run and play.",
-      "explanation": "¡Genial! Mateo wears white sneakers (zapatillas blancas). ¡Atrapaste a Squirtle!"
+      "explanation": "¡Genial! Mateo wears white sneakers (zapatillas blancas). ¡Atrapaste a Squirtle!",
+      "type": "reading"
     },
     {
       "id": "q4",
@@ -44,7 +47,8 @@
       "options": ["Because it is hot", "Because it is cold", "Because she is swimming"],
       "answerIndex": 1,
       "hint": "Look at how the weather is in Cusco at the beginning of the passage.",
-      "explanation": "¡Excelente! She wears a jacket and a hat because it is cold (hace frío). ¡Atrapaste a Charmander!"
+      "explanation": "¡Excelente! She wears a jacket and a hat because it is cold (hace frío). ¡Atrapaste a Charmander!",
+      "type": "reading"
     },
     {
       "id": "q5",
@@ -54,7 +58,8 @@
       "options": ["Sock", "Shorts", "Skirt"],
       "answerIndex": 1,
       "hint": "Listen to the /sh/ sound at the beginning of 'shoe' and 'shirt'.",
-      "explanation": "¡Muy bien! 'Shorts' starts with the /sh/ sound, just like 'shoe' and 'shirt'. ¡Atrapaste a Jigglypuff!"
+      "explanation": "¡Muy bien! 'Shorts' starts with the /sh/ sound, just like 'shoe' and 'shirt'. ¡Atrapaste a Jigglypuff!",
+      "type": "vocab"
     },
     {
       "id": "q6",
@@ -64,7 +69,8 @@
       "options": ["Bat", "Dog", "Pen"],
       "answerIndex": 0,
       "hint": "Find the word that ends with the same '-at' sound.",
-      "explanation": "¡Genial! 'Bat' ends with '-at', so it rhymes with 'hat' and 'cat'. ¡Atrapaste a Meowth!"
+      "explanation": "¡Genial! 'Bat' ends with '-at', so it rhymes with 'hat' and 'cat'. ¡Atrapaste a Meowth!",
+      "type": "vocab"
     },
     {
       "id": "q7",
@@ -74,7 +80,8 @@
       "options": ["A doll", "A puzzle", "A robot"],
       "answerIndex": 1,
       "hint": "Look for the toy that has 'twenty pieces'.",
-      "explanation": "¡Muy bien! They are playing with a puzzle (rompecabezas). ¡Atrapaste a Psyduck!"
+      "explanation": "¡Muy bien! They are playing with a puzzle (rompecabezas). ¡Atrapaste a Psyduck!",
+      "type": "reading"
     },
     {
       "id": "q8",
@@ -84,7 +91,8 @@
       "options": ["Black", "Purple", "Orange"],
       "answerIndex": 1,
       "hint": "Find the word right before 'dress' in the sentence.",
-      "explanation": "¡Exacto! Camila wears a purple dress (vestido morado). ¡Atrapaste a Vulpix!"
+      "explanation": "¡Exacto! Camila wears a purple dress (vestido morado). ¡Atrapaste a Vulpix!",
+      "type": "reading"
     },
     {
       "id": "q9",
@@ -94,7 +102,8 @@
       "options": ["Bed", "Bike", "Ball"],
       "answerIndex": 0,
       "hint": "Say 'red', 'dress', and each option out loud to hear the /e/ sound in the middle.",
-      "explanation": "¡Excelente! 'Bed' has the short /e/ sound, just like 'red' and 'dress'. ¡Atrapaste a Oddish!"
+      "explanation": "¡Excelente! 'Bed' has the short /e/ sound, just like 'red' and 'dress'. ¡Atrapaste a Oddish!",
+      "type": "vocab"
     },
     {
       "id": "q10",
@@ -104,7 +113,8 @@
       "options": ["On your head", "On your hands", "On your legs"],
       "answerIndex": 1,
       "hint": "Read the first sentence to see which body part has ten fingers.",
-      "explanation": "¡Genial! You wear gloves (guantes) on your hands. ¡Atrapaste a Poliwag!"
+      "explanation": "¡Genial! You wear gloves (guantes) on your hands. ¡Atrapaste a Poliwag!",
+      "type": "reading"
     },
     {
       "id": "q11",
@@ -114,7 +124,8 @@
       "options": ["Train", "Chess", "Doll"],
       "answerIndex": 1,
       "hint": "Look for the word that starts with the letters 'ch'.",
-      "explanation": "¡Muy bien! 'Chess' (ajedrez) starts with the /ch/ sound, like 'chicken' and 'chair'. ¡Atrapaste a Eevee!"
+      "explanation": "¡Muy bien! 'Chess' (ajedrez) starts with the /ch/ sound, like 'chicken' and 'chair'. ¡Atrapaste a Eevee!",
+      "type": "vocab"
     },
     {
       "id": "q12",
@@ -124,7 +135,8 @@
       "options": ["On the shelf", "In the basket", "Under the bed"],
       "answerIndex": 1,
       "hint": "Check the first part of the sentence to see where the blocks go.",
-      "explanation": "¡Excelente! The blocks go in the basket (en la canasta). ¡Atrapaste a Snorlax!"
+      "explanation": "¡Excelente! The blocks go in the basket (en la canasta). ¡Atrapaste a Snorlax!",
+      "type": "reading"
     }
   ]
 }

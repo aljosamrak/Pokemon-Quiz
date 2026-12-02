@@ -38,6 +38,7 @@
         <div class="home-header">
             <h2>¡Elige un Gimnasio y Comienza la Aventura!</h2>
             <p>Supera las preguntas del colegio, evoluciona a tu compañero y gana todas las Medallas del Perú.</p>
+            <div class="home-badge-counter" id="home-badge-counter">Medallas: 0 de 7</div>
         </div>
         <div class="gym-grid" id="gym-grid">
             <!-- Dynamically populated -->
@@ -130,7 +131,11 @@
             <h2 id="victory-title">¡Gimnasio Superado!</h2>
             <p id="victory-subtitle">Has ganado la Medalla Sol y demostrado ser un gran estudiante de 2do de primaria.</p>
             <p id="victory-score"></p>
-            
+            <div id="victory-progress" class="victory-progress">
+                <div class="victory-progress-track"><div class="victory-progress-fill" id="victory-progress-fill"></div></div>
+                <span class="victory-progress-label" id="victory-progress-label">0%</span>
+            </div>
+
             <div class="caught-team-tray" id="victory-team-tray">
                 <!-- Summary of caught / escaped -->
             </div>

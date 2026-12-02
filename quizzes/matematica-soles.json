@@ -18,7 +18,8 @@
       ],
       "answerIndex": 1,
       "hint": "Cuenta cuánto le falta al 9 para llegar al 14.",
-      "explanation": "¡Excelente! 14 menos 9 es 5. ¡Atrapaste a Pikachu!"
+      "explanation": "¡Excelente! 14 menos 9 es 5. ¡Atrapaste a Pikachu!",
+      "type": "math"
     },
     {
       "id": "q2",
@@ -32,7 +33,8 @@
       ],
       "answerIndex": 0,
       "hint": "Resta las unidades: 8 - 2 y las decenas: 2 - 1.",
-      "explanation": "¡Muy bien! 28 - 12 = 16. ¡Atrapaste a Charmander!"
+      "explanation": "¡Muy bien! 28 - 12 = 16. ¡Atrapaste a Charmander!",
+      "type": "math"
     },
     {
       "id": "q3",
@@ -46,7 +48,8 @@
       ],
       "answerIndex": 1,
       "hint": "Suma las decenas: 30 + 10 y añade 5.",
-      "explanation": "¡Perfecto! 35 + 10 = 45 soles. ¡Atrapaste a Squirtle!"
+      "explanation": "¡Perfecto! 35 + 10 = 45 soles. ¡Atrapaste a Squirtle!",
+      "type": "math"
     },
     {
       "id": "q4",
@@ -60,7 +63,8 @@
       ],
       "answerIndex": 0,
       "hint": "4 decenas son 40 unidades.",
-      "explanation": "¡Así es! 40 + 7 = 47. ¡Atrapaste a Bulbasaur!"
+      "explanation": "¡Así es! 40 + 7 = 47. ¡Atrapaste a Bulbasaur!",
+      "type": "math"
     },
     {
       "id": "q5",
@@ -74,7 +78,8 @@
       ],
       "answerIndex": 1,
       "hint": "Busca qué número sumado consigo mismo da 18.",
-      "explanation": "¡Genial! 9 + 9 = 18. ¡Atrapaste a Pidgey!"
+      "explanation": "¡Genial! 9 + 9 = 18. ¡Atrapaste a Pidgey!",
+      "type": "math"
     },
     {
       "id": "q6",
@@ -88,7 +93,8 @@
       ],
       "answerIndex": 1,
       "hint": "Resta 5 a 23.",
-      "explanation": "¡Correcto! 23 - 5 = 18 pasajeros. ¡Atrapaste a Caterpie!"
+      "explanation": "¡Correcto! 23 - 5 = 18 pasajeros. ¡Atrapaste a Caterpie!",
+      "type": "math"
     },
     {
       "id": "q7",
@@ -102,7 +108,8 @@
       ],
       "answerIndex": 1,
       "hint": "Los números van sumando de 5 en 5.",
-      "explanation": "¡Excelente! Después del 25 sigue el 30. ¡Atrapaste a Rattata!"
+      "explanation": "¡Excelente! Después del 25 sigue el 30. ¡Atrapaste a Rattata!",
+      "type": "math"
     },
     {
       "id": "q8",
@@ -116,7 +123,8 @@
       ],
       "answerIndex": 1,
       "hint": "Suma 4 tres veces: 4 + 4 + 4.",
-      "explanation": "¡Muy bien! 3 x 4 = 12 soles. ¡Atrapaste a Zubat!"
+      "explanation": "¡Muy bien! 3 x 4 = 12 soles. ¡Atrapaste a Zubat!",
+      "type": "math"
     }
   ]
 }

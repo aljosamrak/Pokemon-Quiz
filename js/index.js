@@ -70,6 +70,14 @@ function renderGymMap() {
         `;
         grid.appendChild(card);
     });
+
+    // Home progress counter: earned vs. total badges (recomputed on every render).
+    const totalGyms = gameState.quizzesManifest.length;
+    const earnedBadges = gameState.quizzesManifest.reduce(
+        (n, gym) => n + (gameState.badgesEarned[gym.id] ? 1 : 0), 0
+    );
+    const counter = document.getElementById('home-badge-counter');
+    if (counter) counter.textContent = `Medallas: ${earnedBadges} de ${totalGyms}`;
 }
 
 /* --- STARTER SELECTION --- */
@@ -170,8 +178,29 @@ function loadCurrentQuestion() {
     // HUD update
     updateHudPartner();
 
-    // Wild encounter badge (textContent — q.wildPokemon is data, never markup)
-    document.getElementById('wild-pokemon-badge').textContent = `⚡ Wild ${q.wildPokemon || 'Pokémon'}`;
+    // Question type: optional `type` field; default 'capture'. Presentation only —
+    // the capture/catch mechanic runs for every type.
+    const QTYPES = ['capture', 'math', 'vocab', 'reading'];
+    const qType = QTYPES.includes(q.type) ? q.type : 'capture';
+
+    // qtype-<type> accent class on the question box.
+    const questionBox = document.querySelector('.question-box');
+    if (questionBox) {
+        questionBox.classList.remove('qtype-capture', 'qtype-math', 'qtype-vocab', 'qtype-reading');
+        questionBox.classList.add(`qtype-${qType}`);
+    }
+
+    // Badge label per type (textContent — data, never markup).
+    const wildBadge = document.getElementById('wild-pokemon-badge');
+    if (qType === 'math') {
+        wildBadge.textContent = '🧮 Desafío de Matemáticas';
+    } else if (qType === 'vocab') {
+        wildBadge.textContent = '📖 Vocabulario';
+    } else if (qType === 'reading') {
+        wildBadge.textContent = '📖 Lectura';
+    } else {
+        wildBadge.textContent = `⚡ Wild ${q.wildPokemon || 'Pokémon'}`;
+    }
 
     // Wild sprite
     document.getElementById('wild-sprite').innerHTML = renderPokemonVisual(q.wildPokemon, 'wild-img');
@@ -291,18 +320,34 @@ function handleSpriteError(img) {
     img.parentNode.replaceChild(fallback, img);
 }
 
+// Run-length-relative evolution thresholds (Ruling 6).
+// runLength = activeQuestionsQueue.length (tracked in gameState.runLength).
+function evolutionThresholds(runLength) {
+    const len = runLength == null ? gameState.runLength : runLength;
+    const t1 = Math.max(1, Math.ceil(len / 3));
+    const t2 = Math.max(t1 + 1, Math.ceil((2 * len) / 3));
+    return { t1, t2 };
+}
+
 // 2. Updated HUD function
 function updateHudPartner() {
-    const stageIndex = gameState.correctCount <= 2 ? 0 : (gameState.correctCount <= 5 ? 1 : 2);
-    const currentForm = gameState.selectedStarter.stages[stageIndex];
-    
+    const runLength = gameState.runLength || activeQuestionsQueue.length;
+    const { t1, t2 } = evolutionThresholds(runLength);
+    const stage = gameState.correctCount >= t2 ? 2 : (gameState.correctCount >= t1 ? 1 : 0);
+    const currentForm = gameState.selectedStarter.stages[stage];
+
     document.getElementById('hud-partner-svg').innerHTML = renderPokemonVisual(currentForm);
     document.getElementById('hud-partner-name').innerText = currentForm;
-    document.getElementById('hud-partner-stage').innerText = `Etapa ${stageIndex + 1}`;
+    document.getElementById('hud-partner-stage').innerText = `Etapa ${stage + 1}`;
 
-    const pct = Math.min(100, Math.round((gameState.correctCount / 6) * 100));
+    const pct = runLength > 0 ? Math.min(100, Math.round((gameState.correctCount / runLength) * 100)) : 0;
     document.getElementById('evolution-pct').innerText = `${pct}%`;
     document.getElementById('evolution-fill').style.width = `${pct}%`;
+
+    // Position the two evolution pips at the two thresholds.
+    const pips = document.querySelectorAll('.evolution-pip');
+    if (pips[0]) pips[0].style.left = `${(t1 / runLength) * 100}%`;
+    if (pips[1]) pips[1].style.left = `${(t2 / runLength) * 100}%`;
 }
 
 
@@ -347,8 +392,9 @@ function handleAnswerClick(selectedIndex, btnElement) {
             }
         }
 
-        // Check evolution fanfare
-        if (gameState.correctCount === 3 || gameState.correctCount === 6) {
+        // Check evolution fanfare on crossing t1 / t2 (run-length-relative)
+        const { t1, t2 } = evolutionThresholds(gameState.runLength);
+        if (gameState.correctCount === t1 || gameState.correctCount === t2) {
             setTimeout(() => playSfx('evolve'), 600);
         }
         updateHudPartner();
@@ -444,6 +490,14 @@ function finishGymBattle() {
         ? `Has demostrado un gran dominio en ${gym.subject}. ¡Sigue así campeón(a)!`
         : `¡Casi! Inténtalo de nuevo para ganar la medalla.`;
     document.getElementById('victory-score').innerText = `Atrapaste ${gameState.runCaughtCount} de ${gameState.runLength} en este combate.`;
+
+    // Run progress bar + label (no constant denominator).
+    const progressPct = gameState.runLength > 0
+        ? Math.round((gameState.runCaughtCount / gameState.runLength) * 100) : 0;
+    const vProgressFill = document.getElementById('victory-progress-fill');
+    if (vProgressFill) vProgressFill.style.width = `${progressPct}%`;
+    const vProgressLabel = document.getElementById('victory-progress-label');
+    if (vProgressLabel) vProgressLabel.textContent = `${progressPct}%`;
 
     // Victory tray
     const vTray = document.getElementById('victory-team-tray');

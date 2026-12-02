@@ -14,7 +14,8 @@
       "options": ["Talar todos los árboles del bosque", "Cuidar el agua y no contaminar su hogar", "Hacer mucho ruido todo el día"],
       "answerIndex": 1,
       "hint": "Piensa en lo que necesitan para vivir: agua limpia, plantas y tranquilidad.",
-      "explanation": "¡Muy bien! Si cuidamos el agua, las plantas y no contaminamos, los animales pueden vivir sanos en su hábitat. ¡Atrapaste a Bulbasaur!"
+      "explanation": "¡Muy bien! Si cuidamos el agua, las plantas y no contaminamos, los animales pueden vivir sanos en su hábitat. ¡Atrapaste a Bulbasaur!",
+      "type": "capture"
     },
     {
       "id": "q2",
@@ -24,7 +25,8 @@
       "options": ["El sol que brilla en el cielo", "Las rocas del río", "Los animales herbívoros"],
       "answerIndex": 2,
       "hint": "Piensa en un bichito pequeño que come muchas hojas verdes.",
-      "explanation": "¡Exacto! Los animales herbívoros son los que comen plantas en la cadena alimenticia, igual que las orugas. ¡Atrapaste a Caterpie!"
+      "explanation": "¡Exacto! Los animales herbívoros son los que comen plantas en la cadena alimenticia, igual que las orugas. ¡Atrapaste a Caterpie!",
+      "type": "capture"
     },
     {
       "id": "q3",
@@ -34,7 +36,8 @@
       "options": ["Un clip de acero", "Una hoja de papel", "Un trozo de madera"],
       "answerIndex": 0,
       "hint": "Piensa en objetos pequeños hechos de hierro o acero.",
-      "explanation": "¡Genial! El imán atrae materiales como el hierro y el acero, por ejemplo un clip. ¡Atrapaste a Pikachu!"
+      "explanation": "¡Genial! El imán atrae materiales como el hierro y el acero, por ejemplo un clip. ¡Atrapaste a Pikachu!",
+      "type": "capture"
     },
     {
       "id": "q4",
@@ -44,7 +47,8 @@
       "options": ["Una piedra del río", "La rama de un árbol", "Un teléfono celular"],
       "answerIndex": 2,
       "hint": "Es un aparato creado por las personas que sirve para comunicarnos a distancia.",
-      "explanation": "¡Muy bien! El celular es un objeto tecnológico que nos ayuda a comunicarnos. ¡Atrapaste a Rattata!"
+      "explanation": "¡Muy bien! El celular es un objeto tecnológico que nos ayuda a comunicarnos. ¡Atrapaste a Rattata!",
+      "type": "capture"
     },
     {
       "id": "q5",
@@ -54,7 +58,8 @@
       "options": ["Usando paneles solares para aprovechar la luz del sol", "Quemando más bosques", "Tirando botellas al río"],
       "answerIndex": 0,
       "hint": "Piensa en un invento que usa la energía del sol sin contaminar.",
-      "explanation": "¡Excelente! Los paneles solares transforman la luz del sol en electricidad limpia sin contaminar. ¡Atrapaste a Charmander!"
+      "explanation": "¡Excelente! Los paneles solares transforman la luz del sol en electricidad limpia sin contaminar. ¡Atrapaste a Charmander!",
+      "type": "capture"
     },
     {
       "id": "q6",
@@ -64,7 +69,8 @@
       "options": ["Quemarlas en la calle", "Reciclarlas y reutilizarlas", "Tirarlas al mar"],
       "answerIndex": 1,
       "hint": "Piensa qué pasa con los animales marinos cuando no botamos plásticos al agua.",
-      "explanation": "¡Muy bien! Reciclar y reutilizar evita que el mar se llene de basura y protege a los delfines y lobos marinos. ¡Atrapaste a Squirtle!"
+      "explanation": "¡Muy bien! Reciclar y reutilizar evita que el mar se llene de basura y protege a los delfines y lobos marinos. ¡Atrapaste a Squirtle!",
+      "type": "capture"
     },
     {
       "id": "q7",
@@ -74,7 +80,8 @@
       "options": ["Produce su propio alimento con el sol", "No necesita comer nada", "Es un consumidor que se alimenta de otros seres vivos"],
       "answerIndex": 2,
       "hint": "Recuerda: las plantas producen su alimento, pero los animales deben comer otros seres vivos.",
-      "explanation": "¡Muy bien! El murciélago es un consumidor porque se alimenta de otros seres vivos, como los insectos. ¡Atrapaste a Zubat!"
+      "explanation": "¡Muy bien! El murciélago es un consumidor porque se alimenta de otros seres vivos, como los insectos. ¡Atrapaste a Zubat!",
+      "type": "capture"
     },
     {
       "id": "q8",
@@ -84,7 +91,8 @@
       "options": ["Romper sus nidos para verlos de cerca", "Respetar sus nidos y no molestarlas", "Darles comida muy salada"],
       "answerIndex": 1,
       "hint": "Piensa en qué necesita un ave para cuidar tranquila a sus crías.",
-      "explanation": "¡Excelente! Si respetamos sus nidos y cuidamos los árboles, las aves pueden vivir y criar a sus polluelos. ¡Atrapaste a Pidgey!"
+      "explanation": "¡Excelente! Si respetamos sus nidos y cuidamos los árboles, las aves pueden vivir y criar a sus polluelos. ¡Atrapaste a Pidgey!",
+      "type": "capture"
     },
     {
       "id": "q9",
@@ -94,7 +102,8 @@
       "options": ["El tornillo sale volando hacia el cielo", "El imán desaparece", "El tornillo se pega al imán"],
       "answerIndex": 2,
       "hint": "Acércalo despacio y observa qué pasa cuando dos materiales magnéticos se juntan.",
-      "explanation": "¡Genial! El imán atrae al hierro, por eso el tornillo se queda pegado a él. ¡Atrapaste a Pikachu!"
+      "explanation": "¡Genial! El imán atrae al hierro, por eso el tornillo se queda pegado a él. ¡Atrapaste a Pikachu!",
+      "type": "capture"
     },
     {
       "id": "q10",
@@ -104,7 +113,8 @@
       "options": ["El alga marina", "El delfín", "La roca de la orilla"],
       "answerIndex": 1,
       "hint": "Es un mamífero marino muy ágil que nada y salta en el océano.",
-      "explanation": "¡Muy bien! El delfín se alimenta de peces pequeños y forma parte de la cadena alimenticia del mar peruano. ¡Atrapaste a Squirtle!"
+      "explanation": "¡Muy bien! El delfín se alimenta de peces pequeños y forma parte de la cadena alimenticia del mar peruano. ¡Atrapaste a Squirtle!",
+      "type": "capture"
     },
     {
       "id": "q11",
@@ -114,7 +124,8 @@
       "options": ["Pisarlas todos los días", "Tirarles botellas y papeles", "Regarlas con agua limpia"],
       "answerIndex": 2,
       "hint": "Piensa en qué necesita una planta para crecer fuerte y sana.",
-      "explanation": "¡Excelente! Si las regamos y evitamos pisarlas, las plantas crecen fuertes y limpian el aire. ¡Atrapaste a Bulbasaur!"
+      "explanation": "¡Excelente! Si las regamos y evitamos pisarlas, las plantas crecen fuertes y limpian el aire. ¡Atrapaste a Bulbasaur!",
+      "type": "capture"
     },
     {
       "id": "q12",
@@ -124,7 +135,8 @@
       "options": ["Un juguete para la arena", "Una tecnología que ayuda a cuidar el medio ambiente", "Una herramienta de cocina"],
       "answerIndex": 1,
       "hint": "Piensa en un invento creado para limpiar y proteger la naturaleza.",
-      "explanation": "¡Genial! Los robots limpiadores son un ejemplo de tecnología que ayuda a proteger nuestros océanos. ¡Atrapaste a Rattata!"
+      "explanation": "¡Genial! Los robots limpiadores son un ejemplo de tecnología que ayuda a proteger nuestros océanos. ¡Atrapaste a Rattata!",
+      "type": "capture"
     }
   ]
 }

@@ -18,7 +18,8 @@
       ],
       "answerIndex": 0,
       "hint": "Fíjate en la primera oración para ver qué carga consigo al salir.",
-      "explanation": "¡Correcto! El texto dice que sale con su mochila de cuero. ¡Atrapaste a Bulbasaur!"
+      "explanation": "¡Correcto! El texto dice que sale con su mochila de cuero. ¡Atrapaste a Bulbasaur!",
+      "type": "reading"
     },
     {
       "id": "qc2",
@@ -32,7 +33,8 @@
       ],
       "answerIndex": 1,
       "hint": "Revisa los alimentos de la lonchera e identifica cuál de ellos es una fruta.",
-      "explanation": "¡Excelente! Llevó un jugoso durazno. ¡Atrapaste a Squirtle!"
+      "explanation": "¡Excelente! Llevó un jugoso durazno. ¡Atrapaste a Squirtle!",
+      "type": "reading"
     },
     {
       "id": "qc3",
@@ -46,7 +48,8 @@
       ],
       "answerIndex": 1,
       "hint": "Busca el nombre del ave grande que vuela sobre los nevados del Cusco.",
-      "explanation": "¡Así es! El cóndor Kuntur vigila los bosques desde las alturas. ¡Atrapaste a Pikachu!"
+      "explanation": "¡Así es! El cóndor Kuntur vigila los bosques desde las alturas. ¡Atrapaste a Pikachu!",
+      "type": "reading"
     },
     {
       "id": "qc4",
@@ -60,7 +63,8 @@
       ],
       "answerIndex": 0,
       "hint": "Lee con atención qué tipo de arbolitos plantaron en el jardín del colegio.",
-      "explanation": "¡Muy bien! Sembraron arbolitos de molle. ¡Atrapaste a Charmander!"
+      "explanation": "¡Muy bien! Sembraron arbolitos de molle. ¡Atrapaste a Charmander!",
+      "type": "reading"
     },
     {
       "id": "qc5",
@@ -74,7 +78,8 @@
       ],
       "answerIndex": 1,
       "hint": "Vuelve al inicio del texto para recordar el lugar junto al mar donde está Pipo.",
-      "explanation": "¡Perfecto! Espera en la caleta de pescadores. ¡Atrapaste a Pidgey!"
+      "explanation": "¡Perfecto! Espera en la caleta de pescadores. ¡Atrapaste a Pidgey!",
+      "type": "reading"
     },
     {
       "id": "qc6",
@@ -88,7 +93,8 @@
       ],
       "answerIndex": 0,
       "hint": "Fíjate qué fibra natural usa doña Juana para tejer en Puno.",
-      "explanation": "¡Genial! Están hechas con lana de alpaca. ¡Atrapaste a Caterpie!"
+      "explanation": "¡Genial! Están hechas con lana de alpaca. ¡Atrapaste a Caterpie!",
+      "type": "reading"
     },
     {
       "id": "qc7",
@@ -102,7 +108,8 @@
       ],
       "answerIndex": 1,
       "hint": "Revisa la segunda oración para recordar los colores brillantes de sus plumas.",
-      "explanation": "¡Correcto! Su plumaje es de color rojo anaranjado. ¡Atrapaste a Rattata!"
+      "explanation": "¡Correcto! Su plumaje es de color rojo anaranjado. ¡Atrapaste a Rattata!",
+      "type": "reading"
     },
     {
       "id": "qc8",
@@ -116,7 +123,8 @@
       ],
       "answerIndex": 0,
       "hint": "Lee el final del texto para saber de qué planta se alimenta.",
-      "explanation": "¡Excelente! Come ichu tierno y fresco. ¡Atrapaste a Zubat!"
+      "explanation": "¡Excelente! Come ichu tierno y fresco. ¡Atrapaste a Zubat!",
+      "type": "reading"
     }
   ]
 }
