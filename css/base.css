@@ -62,11 +62,11 @@ html, body {
 /* Header Bar */
 header {
     background: rgba(15, 23, 42, 0.95);
-    border-bottom: 3px solid var(--border-color);
+    border-bottom: 0.1875rem solid var(--border-color);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 14px;
+    padding: 0.625rem 0.875rem;
     z-index: 10;
     flex-shrink: 0;
 }
@@ -74,16 +74,16 @@ header {
 .header-title {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.625rem;
 }
 
 .header-title svg {
-    width: 24px;
-    height: 24px;
+    width: 1.5rem;
+    height: 1.5rem;
 }
 
 .header-title h1 {
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 800;
     background: linear-gradient(to right, #f59e0b, #ef4444);
     -webkit-background-clip: text;
@@ -94,7 +94,7 @@ header {
 
 .header-controls {
     display: flex;
-    gap: 10px;
+    gap: 0.625rem;
     align-items: center;
 }
 
@@ -116,14 +116,14 @@ header {
 /* TV Header Scaling */
 @media (min-width: 900px) and (orientation: landscape) {
     header {
-        padding: 14px 28px;
+        padding: 0.875rem 1.75rem;
     }
     .header-title svg {
-        width: 34px;
-        height: 34px;
+        width: 2.125rem;
+        height: 2.125rem;
     }
     .header-title h1 {
-        font-size: 24px;
+        font-size: 1.5rem;
     }
     .btn-icon {
         padding: 0.625rem 1.125rem;
@@ -138,7 +138,7 @@ header {
     flex-direction: column;
     position: relative;
     overflow-y: auto; /* Allows vertical scroll on small phones if needed */
-    padding: 12px 14px;
+    padding: 0.75rem 0.875rem;
 }
 
 .screen.active {
@@ -150,7 +150,7 @@ header {
 @media (min-width: 900px) and (orientation: landscape) {
     .screen {
         overflow: hidden;
-        padding: 20px 32px;
+        padding: 1.25rem 2rem;
     }
 }
 
@@ -194,8 +194,8 @@ header {
     border: 1px solid var(--border-color);
     border-left: 4px solid var(--accent-yellow);
     border-radius: 12px;
-    padding: 12px 16px;
-    font-size: 14px;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
     font-weight: 600;
     box-shadow: var(--shadow-pop);
     animation: slideUp 0.25s ease;
@@ -209,9 +209,9 @@ header {
 /* --- FILE LOADER BAR --- */
 .file-loader-bar {
     text-align: center;
-    margin-top: 10px;
-    padding: 8px 12px;
-    font-size: 12px;
+    margin-top: 0.625rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
     background: rgba(255,255,255,0.03);
     border-radius: 12px;
     border: 2px dashed var(--border-color);
@@ -225,8 +225,8 @@ header {
 /* TV / Widescreen Mode */
 @media (min-width: 900px) and (orientation: landscape) {
     .file-loader-bar {
-        font-size: 15px;
-        padding: 10px 16px;
+        font-size: 0.9375rem;
+        padding: 0.625rem 1rem;
     }
 }
 
