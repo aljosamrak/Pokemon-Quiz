@@ -164,8 +164,8 @@ function loadCurrentQuestion() {
     // HUD update
     updateHudPartner();
 
-    // Wild encounter badge
-    document.getElementById('wild-pokemon-badge').innerHTML = `⚡ Wild ${q.wildPokemon || 'Pokémon'}`;
+    // Wild encounter badge (textContent — q.wildPokemon is data, never markup)
+    document.getElementById('wild-pokemon-badge').textContent = `⚡ Wild ${q.wildPokemon || 'Pokémon'}`;
 
     // Wild sprite
     document.getElementById('wild-sprite').innerHTML = renderPokemonVisual(q.wildPokemon, 'wild-img');
@@ -229,6 +229,16 @@ function renderBattleProgress() {
 // Inline pokéball SVG (same markup as the app's pokéball logo; scaled by CSS).
 const POKEBALL_SVG = `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#ef4444" stroke="#1e293b" stroke-width="5"/><path d="M 5 50 L 95 50" stroke="#1e293b" stroke-width="8"/><circle cx="50" cy="50" r="15" fill="#fff" stroke="#1e293b" stroke-width="6"/></svg>`;
 
+// Escape & < > " ' so values can't break out of HTML attributes or inject markup.
+function escapeHtml(value) {
+    return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 // 1. Helper function to render either a remote sprite or a fallback inline SVG.
 // `extraClass` is added to the <img>'s class. Remote images carry
 // onerror="handleSpriteError(this)" so offline use degrades gracefully.
@@ -237,9 +247,10 @@ function renderPokemonVisual(pokemonName, extraClass) {
     if (!visualData || !String(visualData).startsWith('http')) {
         return visualData || POKEBALL_SVG;
     }
-    const safeName = pokemonName || 'Pokémon';
-    const cls = extraClass ? ` class="${extraClass}"` : '';
-    return `<img src="${visualData}" alt="${safeName}"${cls} onerror="handleSpriteError(this)" />`;
+    const safeName = escapeHtml(pokemonName || 'Pokémon');
+    const src = escapeHtml(visualData);
+    const cls = extraClass ? ` class="${escapeHtml(extraClass)}"` : '';
+    return `<img src="${src}" alt="${safeName}"${cls} onerror="handleSpriteError(this)" />`;
 }
 
 // Replace a broken <img> with a pokéball + name fallback. Idempotent.
