@@ -137,6 +137,7 @@ function setupQuestionQueue() {
     } else {
         activeQuestionsQueue = [...gameState.currentQuizData.questions];
     }
+    gameState.runLength = activeQuestionsQueue.length;
 }
 
 function loadCurrentQuestion() {
@@ -233,6 +234,7 @@ function handleAnswerClick(selectedIndex, btnElement) {
         }
 
         gameState.capturedPokemon.push({ name: q.wildPokemon || 'Pokémon', status: 'caught' });
+        gameState.runCaughtCount++;
         gameState.currentQuestionResolved = true;
 
         feedbackTitle.innerText = "¡Atrapado con Éxito! 🎯";
@@ -325,11 +327,7 @@ function finishGymBattle() {
     triggerConfetti();
 
     const gym = gameState.currentQuizData;
-    const total = activeQuestionsQueue.length;
-    const caughtCount = gameState.capturedPokemon.filter(p => p.status === 'caught').length;
-    const successRate = caughtCount / (total || 1);
-
-    const wonBadge = successRate >= 0.6;
+    const wonBadge = gameState.runLength > 0 && gameState.runCaughtCount / gameState.runLength >= 0.6;
     if (wonBadge) {
         gameState.badgesEarned[gym.id] = true;
         try {
@@ -342,10 +340,11 @@ function finishGymBattle() {
     }
 
     document.getElementById('victory-badge-icon').style.background = gym.badgeColor || '#3b82f6';
-    document.getElementById('victory-title').innerText = wonBadge ? `¡Medalla ${gym.badgeName} Ganada! 🏅` : `¡Buen Esfuerzo!`;
-    document.getElementById('victory-subtitle').innerText = wonBadge 
-        ? `Has demostrado un gran dominio en ${gym.subject}. ¡Sigue así campeón(a)!` 
-        : `Atrapaste ${caughtCount} de ${total}. ¡Inténtalo de nuevo para ganar la medalla!`;
+    document.getElementById('victory-title').innerText = wonBadge ? `¡${gym.badgeName} Ganada! 🏅` : `¡Buen Esfuerzo!`;
+    document.getElementById('victory-subtitle').innerText = wonBadge
+        ? `Has demostrado un gran dominio en ${gym.subject}. ¡Sigue así campeón(a)!`
+        : `¡Casi! Inténtalo de nuevo para ganar la medalla.`;
+    document.getElementById('victory-score').innerText = `Atrapaste ${gameState.runCaughtCount} de ${gameState.runLength} en este combate.`;
 
     // Victory tray
     const vTray = document.getElementById('victory-team-tray');
@@ -370,6 +369,8 @@ function finishGymBattle() {
 }
 
 function startRematch() {
+    // Tray dedupe: keep only caught pokemon from previous runs
+    gameState.capturedPokemon = gameState.capturedPokemon.filter(p => p.status === 'caught');
     gameState.isRematchMode = true;
     gameState.currentQuestionIndex = 0;
     setupQuestionQueue();
