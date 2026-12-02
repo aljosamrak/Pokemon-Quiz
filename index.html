@@ -42,9 +42,9 @@
         <div class="gym-grid" id="gym-grid">
             <!-- Dynamically populated -->
         </div>
-        <div class="file-loader-bar">
+        <div class="file-loader-bar" hidden>
             <label for="file-input-json">¿Usando archivo local (file://)? Puedes cargar un JSON adicional:</label>
-            <input type="file" id="file-input-json" accept=".json" onchange="handleManualJsonLoad(event)">
+            <input type="file" id="file-input-json" accept=".json" multiple onchange="handleManualJsonLoad(event)">
         </div>
     </section>
 

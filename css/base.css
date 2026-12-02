@@ -206,6 +206,37 @@ header {
     border-left-color: var(--accent-red);
 }
 
+/* --- FILE LOADER BAR --- */
+.file-loader-bar {
+    text-align: center;
+    margin-top: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    border: 2px dashed var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+/* TV / Widescreen Mode */
+@media (min-width: 900px) and (orientation: landscape) {
+    .file-loader-bar {
+        font-size: 15px;
+        padding: 10px 16px;
+    }
+}
+
+/* Shown only when actually needed (file:// or manifest failure) */
+.file-loader-bar[hidden],
+.file-loader-bar.hidden,
+.hidden {
+    display: none !important;
+}
+
 /* Text-only ghost button */
 .btn-ghost {
     background: none;
