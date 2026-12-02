@@ -100,13 +100,8 @@ async function openStarterSelection(quizId) {
         card.className = `starter-card ${idx === 0 ? 'selected' : ''}`;
         card.onclick = () => selectStarter(starter, card);
 
-        const visualData = SVG_POKEMON[starter.stages[0]];
-        const visualHtml = visualData.startsWith('http')
-            ? `<img src="${visualData}" alt="${starter.name}" style="width: 64px; height: 64px; object-fit: contain;" />`
-            : visualData;
-
         card.innerHTML = `
-            <div class="starter-svg-wrap">${visualHtml}</div>
+            <div class="starter-svg-wrap">${renderPokemonVisual(starter.stages[0], 'starter-img')}</div>
             <h3>${starter.name}</h3>
             <span>Evoluciona en equipo</span>
         `;
@@ -172,6 +167,12 @@ function loadCurrentQuestion() {
     // Wild encounter badge
     document.getElementById('wild-pokemon-badge').innerHTML = `⚡ Wild ${q.wildPokemon || 'Pokémon'}`;
 
+    // Wild sprite
+    document.getElementById('wild-sprite').innerHTML = renderPokemonVisual(q.wildPokemon, 'wild-img');
+
+    // Battle progress: label + one dot per queued question
+    renderBattleProgress();
+
     // Reading passage
     const passageContainer = document.getElementById('reading-passage-container');
     const passageText = document.getElementById('reading-passage-text');
@@ -190,7 +191,12 @@ function loadCurrentQuestion() {
     q.options.forEach((opt, idx) => {
         const btn = document.createElement('button');
         btn.className = 'option-btn';
-        btn.innerText = opt;
+        // Key badge (1/2/3) + text node; textContent construction keeps escaping safe.
+        const key = document.createElement('span');
+        key.className = 'option-key';
+        key.textContent = String(idx + 1);
+        btn.appendChild(key);
+        btn.appendChild(document.createTextNode(opt));
         btn.onclick = () => handleAnswerClick(idx, btn);
         optionsGrid.appendChild(btn);
     });
@@ -200,12 +206,58 @@ function loadCurrentQuestion() {
     renderBottomTray();
 }
 
-// 1. Helper function to render either a PokeAPI URL or a fallback inline SVG
-function renderPokemonVisual(pokemonName) {
+// Update progress label + dots: `done` < current, `current` active, `pending` rest.
+function renderBattleProgress() {
+    const total = activeQuestionsQueue.length;
+    const current = gameState.currentQuestionIndex;
+
+    const label = document.getElementById('hud-progress-label');
+    if (label) label.innerText = `Pregunta ${current + 1} de ${total}`;
+
+    const dots = document.getElementById('hud-progress-dots');
+    if (!dots) return;
+    dots.innerHTML = '';
+    for (let i = 0; i < total; i++) {
+        const dot = document.createElement('span');
+        if (i < current) dot.className = 'done';
+        else if (i === current) dot.className = 'current';
+        else dot.className = 'pending';
+        dots.appendChild(dot);
+    }
+}
+
+// Inline pokéball SVG (same markup as the app's pokéball logo; scaled by CSS).
+const POKEBALL_SVG = `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#ef4444" stroke="#1e293b" stroke-width="5"/><path d="M 5 50 L 95 50" stroke="#1e293b" stroke-width="8"/><circle cx="50" cy="50" r="15" fill="#fff" stroke="#1e293b" stroke-width="6"/></svg>`;
+
+// 1. Helper function to render either a remote sprite or a fallback inline SVG.
+// `extraClass` is added to the <img>'s class. Remote images carry
+// onerror="handleSpriteError(this)" so offline use degrades gracefully.
+function renderPokemonVisual(pokemonName, extraClass) {
     const visualData = SVG_POKEMON[pokemonName] || SVG_POKEMON['Pikachu'];
-    return visualData.startsWith('http')
-        ? `<img src="${visualData}" alt="${pokemonName}" style="width: 100%; height: 100%; object-fit: contain;" />`
-        : visualData;
+    if (!visualData || !String(visualData).startsWith('http')) {
+        return visualData || POKEBALL_SVG;
+    }
+    const safeName = pokemonName || 'Pokémon';
+    const cls = extraClass ? ` class="${extraClass}"` : '';
+    return `<img src="${visualData}" alt="${safeName}"${cls} onerror="handleSpriteError(this)" />`;
+}
+
+// Replace a broken <img> with a pokéball + name fallback. Idempotent.
+function handleSpriteError(img) {
+    if (!img || !img.parentNode) return; // already replaced / detached
+    if (img.dataset && img.dataset.spriteFallbackApplied === 'true') return;
+
+    const fallback = document.createElement('div');
+    fallback.className = 'sprite-fallback';
+    fallback.innerHTML = POKEBALL_SVG; // pokéball scaled by CSS
+
+    const label = document.createElement('span');
+    label.className = 'sprite-fallback-name';
+    label.textContent = img.alt || '';
+    fallback.appendChild(label);
+
+    if (img.dataset) img.dataset.spriteFallbackApplied = 'true';
+    img.parentNode.replaceChild(fallback, img);
 }
 
 // 2. Updated HUD function
@@ -364,7 +416,11 @@ function finishGymBattle() {
     gameState.capturedPokemon.forEach(p => {
         const slot = document.createElement('div');
         slot.className = `caught-slot ${p.status}`;
-        slot.innerHTML = `<span style="font-size: 24px;">${p.status === 'caught' ? '🏆' : '💨'}</span>`;
+        slot.title = `${p.name} (${p.status})`;
+        // Caught slots show the actual Pokémon caught; escaped slots keep 💨.
+        slot.innerHTML = p.status === 'caught'
+            ? renderPokemonVisual(p.name, 'caught-img')
+            : `<span style="font-size: 24px;">💨</span>`;
         vTray.appendChild(slot);
     });
 

@@ -274,10 +274,18 @@ button:focus-visible,
 /* Shared Pixel Art Sprite Sizing */
 .starter-svg-wrap img,
 #hud-partner-svg img,
-.caught-slot img,
-.tray-ball img {
+.tray-ball img,
+.wild-sprite img {
     width: 85%;
     height: 85%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* Victory tray caught sprites: object-fit contain at ~90% box size */
+.caught-slot img {
+    width: 90%;
+    height: 90%;
     object-fit: contain;
     image-rendering: pixelated;
 }
@@ -316,5 +324,73 @@ button:focus-visible,
         padding: 6px 10px;
         margin-top: 8px;
         gap: 8px;
+    }
+
+    /* --- Battle HUD + sprite fallback (Tasks 4 + 7) --- */
+    .encounter-row {
+        margin-bottom: 8px !important;
+    }
+
+    .question-meta {
+        gap: 4px !important;
+    }
+
+    .meta-row {
+        gap: 8px !important;
+    }
+
+    .progress-dots {
+        gap: 4px !important;
+        margin: 6px 0 !important;
+    }
+
+    .wild-badge {
+        font-size: 11px !important;
+        padding: 3px 10px !important;
+    }
+
+    #hud-progress-label {
+        font-size: 11px !important;
+    }
+
+    /* Wild sprite (Task 7) */
+    .wild-sprite {
+        width: 60px !important;
+        height: 60px !important;
+    }
+
+    /* Option key badges (Task 7) */
+    .option-key {
+        width: 20px !important;
+        height: 20px !important;
+        font-size: 12px !important;
+        margin-right: 8px !important;
+    }
+
+    /* Progress dots (Task 7) */
+    .progress-dots span {
+        width: 7px !important;
+        height: 7px !important;
+    }
+
+    /* Speak button (Task 7; wired in Task 8) */
+    .btn-speak {
+        padding: 5px 10px !important;
+        font-size: 12px !important;
+    }
+
+    /* Offline sprite fallback (Task 4) */
+    .sprite-fallback {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .sprite-fallback svg {
+        width: 70% !important;
+        height: 70% !important;
+    }
+
+    .sprite-fallback .sprite-fallback-name {
+        font-size: 10px !important;
     }
 }

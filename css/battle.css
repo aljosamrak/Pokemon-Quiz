@@ -90,19 +90,150 @@
     position: relative;
 }
 
+/* --- Wild encounter row (Task 7) --- */
+.encounter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.wild-sprite {
+    width: 96px;
+    height: 96px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.wild-sprite img {
+    width: 100%;
+    height: 100%;
+}
+
+.question-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+}
+
+/* Static label (no longer an absolutely-positioned floating chip) */
 .wild-badge {
-    position: absolute;
-    top: -13px;
-    right: 16px;
-    background: var(--accent-red);
-    color: white;
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--accent-red);
     padding: 4px 12px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: 800;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 5px;
+}
+
+.meta-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+#hud-progress-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* "Leer" speak button (wired in Task 8) */
+.btn-speak {
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--accent-blue);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-speak:hover {
+    background: rgba(59, 130, 246, 0.25);
+    border-color: var(--accent-blue);
+}
+
+/* --- Battle progress dots (Task 7) --- */
+.progress-dots {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+    margin: 8px 0 10px;
+}
+
+.progress-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #64748b; /* pending: slate */
+    display: inline-block;
+}
+
+.progress-dots span.done {
+    background: var(--accent-green); /* done: green */
+}
+
+.progress-dots span.current {
+    background: var(--accent-yellow); /* current: amber with ring */
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+}
+
+.progress-dots span.pending {
+    background: #64748b;
+}
+
+/* --- Option key badges (Task 7) --- */
+.option-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    font-size: 15px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+/* --- Offline sprite fallback (Task 4) --- */
+.sprite-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.sprite-fallback svg {
+    width: 70%;
+    height: 70%;
+    flex-shrink: 0;
+}
+
+.sprite-fallback .sprite-fallback-name {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.1;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 .reading-passage {

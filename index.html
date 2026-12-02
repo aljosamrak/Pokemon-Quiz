@@ -86,7 +86,17 @@
 
         <div class="quiz-arena">
             <div class="question-box">
-                <div class="wild-badge" id="wild-pokemon-badge">⚡ Wild Pikachu</div>
+                <div class="encounter-row">
+                    <div class="wild-sprite" id="wild-sprite"></div>
+                    <div class="question-meta">
+                        <div class="wild-badge" id="wild-pokemon-badge">⚡ Wild Pikachu</div>
+                        <div class="meta-row">
+                            <span id="hud-progress-label">Pregunta 1 de 8</span>
+                            <button type="button" class="btn-speak" id="btn-speak">🔊 Leer</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-dots" id="hud-progress-dots"></div>
                 <div id="reading-passage-container" style="display: none;">
                     <div class="reading-passage" id="reading-passage-text"></div>
                 </div>
