@@ -26,6 +26,7 @@
         <div class="header-controls">
             <button type="button" class="btn-icon" id="btn-toggle-music" onclick="toggleMusic()">🎵 Música: <span id="music-status">OFF</span></button>
             <button type="button" class="btn-icon" id="btn-toggle-sfx" onclick="toggleSfx()">🔊 Efectos: <span id="sfx-status">ON</span></button>
+            <button type="button" class="btn-icon" id="btn-help" onclick="openHelp()">❓ Ayuda</button>
             <button type="button" class="btn-ghost" id="btn-reset-badges" onclick="resetBadges()">🔄 Reiniciar medallas</button>
         </div>
     </header>
@@ -157,6 +158,99 @@
                 <button type="button" class="btn-action" onclick="returnToHome()">Mapa de Gimnasios</button>
                 <button type="button" class="btn-action primary" id="btn-rematch" onclick="startRematch()" style="display: none;">¡Revancha (Falladas)! ⚔️</button>
             </div>
+        </div>
+    </section>
+
+    <!-- SCREEN 5: AYUDA (in-game help; mirrors README player-facing sections) -->
+    <section id="screen-help" class="screen">
+        <div class="help-container" id="help-container" tabindex="0" role="region" aria-label="Contenido de ayuda">
+            <div class="help-header">
+                <h2>❓ Ayuda</h2>
+                <button type="button" class="btn-icon" id="btn-help-close" onclick="closeHelpScreen()">✕ Cerrar</button>
+            </div>
+
+            <article class="help-section">
+                <h3 id="help-como-jugar">Cómo se juega</h3>
+                <p>Liga Pokémon Escolar es un juego de preguntas estilo Pokémon para 2.º de primaria. Cada gimnasio tiene preguntas con <strong>tres opciones</strong>; solo una es correcta.</p>
+                <ol class="help-list">
+                    <li><strong>Mapa de gimnasios:</strong> elige un gimnasio y pulsa «Desafiar ⚔️». Tu progreso se ve en <em>Medallas: X de Y</em>.</li>
+                    <li><strong>Elige tu compañero:</strong> Charmander, Squirtle, Bulbasaur o Pikachu. Tu compañero evoluciona con tus aciertos.</li>
+                    <li><strong>Combate:</strong> aparece un Pokémon salvaje con una pregunta. Lee con calma y elige una respuesta. Barra <em>Pregunta X de N</em> y puntos muestran tu avance real.</li>
+                    <li><strong>Victoria:</strong> al terminar ves tu resultado <em>Atrapaste X de Y en este combate.</em>, los puntos, los logros y tus Pokémon capturados. Puedes volver al mapa o hacer una <strong>Revancha</strong> solo con las preguntas falladas.</li>
+                </ol>
+            </article>
+
+            <article class="help-section">
+                <h3 id="help-captura">Captura y pista sin salto</h3>
+                <ul class="help-list">
+                    <li><strong>Primer intento correcto:</strong> ¡Atrapado con Éxito! Pokémon capturado (<strong>+10 puntos</strong>).</li>
+                    <li><strong>Primer error:</strong> aparece la <strong>Pista del Pokédex</strong> 💡; la pregunta <strong>no se puede saltar</strong> (no se avanza) y el botón Siguiente no aparece. Elige otra opción; la opción fallada queda desactivada.</li>
+                    <li><strong>Acierto tras la pista (segundo intento):</strong> Pokémon capturado (<strong>+5 puntos</strong>).</li>
+                    <li><strong>Dos errores:</strong> el Pokémon <strong>se escapa</strong> (<strong>+0 puntos</strong>), se muestra la respuesta correcta y <strong>vuelve al final del gimnasio</strong>; con «Revancha (Falladas)» reintentas solo las escapadas.</li>
+                </ul>
+            </article>
+
+            <article class="help-section">
+                <h3 id="help-controles">Controles</h3>
+                <p><strong>Ratón / táctil:</strong> haz clic en las opciones y botones.</p>
+                <h4>Teclado</h4>
+                <ul class="help-list">
+                    <li><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> responden la opción 1, 2 o 3.</li>
+                    <li><kbd>Enter</kbd> / <kbd>Espacio</kbd> activan el control enfocado; tras resolver la pregunta avanzan (<em>Siguiente</em>); en estado de pista no hacen nada.</li>
+                    <li><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> navegan entre controles (navegación espacial D-pad); <kbd>Tab</kbd> navega nativamente; el foco se muestra con anillo amarillo y hace scroll.</li>
+                    <li><kbd>Esc</kbd> vuelve atrás: selección de inicial → mapa; combate → mapa (si la pregunta no está resuelta pide confirmar «¿Salir del combate? Perderás este intento.»; si está resuelta sale); victoria → mapa; Ayuda → cerrar. En mandos TV también <em>GoBack</em> / <em>BrowserBack</em>.</li>
+                </ul>
+                <h4>Mando TV (Google TV)</h4>
+                <p>Con un mando TV (Google TV) puedes jugar sin ratón: flechas + <kbd>Enter</kbd> + <kbd>Esc</kbd>/<em>GoBack</em>. Todas las pantallas se pueden desplazar y el elemento enfocado se lleva a la vista. La escena de 16:9 se mantiene y esta ayuda tiene un contenedor con scroll.</p>
+            </article>
+
+            <article class="help-section">
+                <h3 id="help-puntos">Puntos, rachas y logros</h3>
+                <ul class="help-list">
+                    <li><strong>+10</strong> respuesta correcta al primer intento.</li>
+                    <li><strong>+5</strong> respuesta correcta tras la pista (segundo intento).</li>
+                    <li><strong>+0</strong> si el Pokémon se escapa (dos errores).</li>
+                    <li><strong>+25</strong> al conseguir una medalla nueva (una sola vez por medalla).</li>
+                </ul>
+                <p><strong>Racha:</strong> encadena aciertos al primer intento; se reinicia si aciertas tras la pista o si el Pokémon se escapa. Se muestra 🔥 x<em>N</em> y se guarda tu mejor racha.</p>
+                <p>Los puntos se ven ⭐ en combate, en la victoria (Puntos esta ronda / Puntos totales / Mejor racha) y en el mapa. Los datos se guardan en este navegador.</p>
+                <h4>Logros</h4>
+                <ul class="help-list help-achievements">
+                    <li><strong>Primera captura:</strong> primer acierto en cualquier gimnasio.</li>
+                    <li><strong>Racha de 3:</strong> 3 aciertos seguidos al primer intento.</li>
+                    <li><strong>Racha de 5:</strong> 5 aciertos seguidos al primer intento.</li>
+                    <li><strong>Gimnasio perfecto:</strong> atrapar todas las preguntas del gimnasio.</li>
+                    <li><strong>Primera medalla:</strong> ganar la primera medalla.</li>
+                    <li><strong>100 puntos:</strong> acumular 100 puntos en total.</li>
+                    <li><strong>Maestro de la Liga:</strong> tener todas las medallas.</li>
+                </ul>
+            </article>
+
+            <article class="help-section">
+                <h3 id="help-medalla">Regla de medallas</h3>
+                <p>Ganas la medalla del gimnasio si atrapas <strong>al menos el 60 %</strong> de las preguntas de <strong>este combate</strong> (<em>runCaughtCount / runLength ≥ 0.6</em>).</p>
+                <p>El cálculo usa <strong>solo la ronda actual</strong>: no mezcla intentos anteriores ni la revancha con el combate anterior; en la revancha se cuenta por separado. <em>Medallas: X de Y</em>. Si ya tenías la medalla, el bono +25 no se repite.</p>
+            </article>
+
+            <article class="help-section">
+                <h3 id="help-evolucion">Evolución</h3>
+                <p>Tu compañero tiene 3 etapas. Con <em>N</em> preguntas en el gimnasio:</p>
+                <ul class="help-list">
+                    <li><strong>Etapa 1 → 2</strong> al llegar a <em>ceil(N/3)</em> aciertos al primer intento (mínimo 1).</li>
+                    <li><strong>Etapa 2 → 3</strong> al llegar a <em>ceil(2N/3)</em> (siempre después de la primera evolución).</li>
+                </ul>
+                <p>La barra de <em>Evolución</em> muestra el % real (aciertos al primer intento / total), con marcas en los dos umbrales. Los umbrales se recalculan por gimnasio y por revancha; no hay números fijos.</p>
+            </article>
+
+            <article class="help-section">
+                <h3 id="help-docentes">Consejos para docentes</h3>
+                <ul class="help-list">
+                    <li><strong>Reiniciar medallas:</strong> botón 🔄 Reiniciar medallas en la cabecera; pide confirmación. Borra <strong>solo las medallas</strong>; los <strong>puntos y los logros se conservan</strong>.</li>
+                    <li>Añade tus propias preguntas en <em>quizzes/*.json</em> y regístralas en <em>quizzes/index.json</em>. Si el juego se abre como archivo local (file://) o falla la carga, aparece abajo el cargador de JSON (acepta varios archivos).</li>
+                    <li>Funciona sin conexión: no usa fuentes externas ni CDN; los dibujos de los Pokémon, si no cargan, se sustituyen por una pokéball.</li>
+                    <li>Los datos del progreso se guardan en el navegador del alumno (localStorage); usa siempre el mismo navegador y perfil en clase.</li>
+                </ul>
+            </article>
         </div>
     </section>
 </div>

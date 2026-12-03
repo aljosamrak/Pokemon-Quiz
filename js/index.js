@@ -85,7 +85,10 @@ let gameState = {
     stats: loadStats(),       // persisted { totalPoints, bestStreak, achievements }
     streak: 0,                // current-run streak (first-try-correct chain); not persisted
     runPoints: 0,             // points earned in current run; not persisted
-    runAchievements: []       // achievement ids unlocked during current run
+    runAchievements: [],      // achievement ids unlocked during current run
+
+    // Batch I: screen to return to when closing the help screen
+    helpReturnScreen: 'screen-home'
 };
 
 /* Add points to totalPoints + current-run tally, persist, refresh HUD. */
@@ -985,10 +988,26 @@ function backFromQuiz() {
     returnToHome();
 }
 
+/* --- HELP SCREEN (Batch I) --- */
+
+// Open `#screen-help`; remember where we came from to return on close (Escape/back).
+function openHelp() {
+    const active = getActiveScreen();
+    if (active && active.id && active.id !== 'screen-help') {
+        gameState.helpReturnScreen = active.id;
+    }
+    showScreen('screen-help');
+}
+
+// Close help; return to the previous screen when possible, else the gym map.
 function closeHelpScreen(screen) {
-    // No help screen exists in this app; defensive handler for a `screen-help`.
-    if (screen) screen.classList.remove('active');
-    showScreen('screen-home');
+    const help = screen || document.getElementById('screen-help');
+    if (help) help.classList.remove('active');
+    const targetId = gameState.helpReturnScreen && gameState.helpReturnScreen !== 'screen-help'
+        ? gameState.helpReturnScreen
+        : 'screen-home';
+    const target = document.getElementById(targetId);
+    showScreen(target ? targetId : 'screen-home');
 }
 
 function handleBackNavigation(screen) {
