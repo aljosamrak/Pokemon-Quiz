@@ -100,16 +100,29 @@ function stopChiptuneLoop() {
 
 /* --- WEB SPEECH (read-aloud) --- */
 
+// Retain the utterance in a module-level variable so GC can't cancel speech (Firefox).
+let currentUtterance = null;
+
 // Speak text in Peruvian Spanish. Cancels any current utterance first.
-// No-op when speech synthesis is unsupported.
+// No-op when speech synthesis is unsupported; synthesis failures fail silently.
 function speakText(text) {
     if (!('speechSynthesis' in window)) return;
     const synth = window.speechSynthesis;
-    synth.cancel();
+    try { synth.cancel(); } catch (e) {}
     const utterance = new SpeechSynthesisUtterance(String(text == null ? '' : text));
     utterance.lang = 'es-PE';
     utterance.rate = 0.9;
-    synth.speak(utterance);
+    // Fallback: if the voice list is loaded and contains no es-PE voice, use es-ES.
+    // Empty voice list (async loading) keeps es-PE.
+    try {
+        const voices = (typeof synth.getVoices === 'function') ? synth.getVoices() : [];
+        if (voices && voices.length > 0) {
+            const hasEsPe = voices.some(v => String((v && v.lang) || '').replace(/_/g, '-').toLowerCase() === 'es-pe');
+            if (!hasEsPe) utterance.lang = 'es-ES';
+        }
+    } catch (e) {}
+    currentUtterance = utterance;
+    try { synth.speak(utterance); } catch (e) {}
 }
 
 // Stop any current utterance. No-op when speech synthesis is unsupported.

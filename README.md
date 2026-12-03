@@ -36,7 +36,7 @@ puros, listos para abrir desde un servidor estático. Tema oscuro de combate.
        (siempre disponible en la cabecera; Esc cierra y vuelve a la pantalla anterior)
 ```
 
-Escapa (Pokémon huido) → vuelve al **final** del combate. **Revancha** → COMBATE solo con las falladas.
+Escapa (Pokémon huido) → queda para la **Revancha (Falladas)**. **Revancha** → COMBATE solo con las falladas.
 
 ---
 
@@ -106,8 +106,8 @@ todo esto dentro del juego.
   opción fallada queda desactivada. (No cuenta como fallo extra: el segundo intento decide.)
 - **Acierto tras la pista (segundo intento):** Pokémon **capturado** (**+5 puntos**).
 - **Dos errores:** el Pokémon **se escapa** (`¡El Pokémon se escapó! 💨`, **+0 puntos**), se
-  muestra la respuesta correcta, *Podrás reintentarlo al final*; **vuelve al final** del
-  gimnasio y se ofrece **Revancha** solo con las preguntas escapadas.
+  muestra la respuesta correcta, queda para la **Revancha (Falladas)** y se ofrece **Revancha**
+  solo con las preguntas escapadas.
 - Una captura es **al primer intento (acierto + capturado)** o **al segundo intento tras un
   error (capturado)**; las escapadas no son captura.
 
@@ -130,6 +130,7 @@ revancha recalculada):
 Ejemplo N=8 → umbrales **3** y **6**; N=12 → **4** y **8**. La barra **Evolución** muestra el
 **% real** (`aciertos al primer intento / N`), con **marcas (pips)** en los dos umbrales; no
 hay números fijos. Los umbrales se **recalculan por gimnasio y por revancha**.
+Pikachu solo tiene 2 formas (Pikachu → Raichu): en la etapa 3 se queda en Raichu.
 
 ### Barras de progreso reales
 

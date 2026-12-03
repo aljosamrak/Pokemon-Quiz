@@ -18,7 +18,7 @@ const SVG_POKEMON = {
 
 // Tinted gym/victory medal badge. `hex` tints the main circle.
 function badgeSvg(hex) {
-    const fill = hex || '#3b82f6';
+    const fill = (typeof hex === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(hex)) ? hex : '#3b82f6';
     return `<svg viewBox="0 0 100 100" aria-hidden="true" class="badge-svg">
   <path d="M34 4 L46 4 L55 40 L47 45 Z" fill="#ef4444"/>
   <path d="M66 4 L54 4 L45 40 L53 45 Z" fill="#dc2626"/>

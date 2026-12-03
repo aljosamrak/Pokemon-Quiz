@@ -243,20 +243,49 @@ function renderGymMap() {
         card.className = 'gym-card';
         // D-pad spatial navigation target (ledger E6); :focus-visible ring already in css.
         card.tabIndex = 0;
-        card.innerHTML = `
-            <div>
-                <div class="gym-badge-icon">${badgeSvg(gym.badgeColor || '#3b82f6')}</div>
-                <div class="gym-info">
-                    <span class="subject-tag">${gym.subject}</span>
-                    <h3>${gym.gymName}</h3>
-                    <p>${gym.title}</p>
-                </div>
-            </div>
-            <div class="gym-footer">
-                <span class="badge-status ${isWon ? 'won' : ''}">${isWon ? '✓ ' + gym.badgeName : 'Pendiente'}</span>
-                <button class="btn-play" onclick="openStarterSelection('${gym.id}')">Desafiar ⚔️</button>
-            </div>
-        `;
+        // Build with DOM APIs: manifest strings are data, never HTML or event-handler source.
+        const inner = document.createElement('div');
+
+        const badgeIcon = document.createElement('div');
+        badgeIcon.className = 'gym-badge-icon';
+        badgeIcon.innerHTML = badgeSvg(gym.badgeColor || '#3b82f6');
+        inner.appendChild(badgeIcon);
+
+        const info = document.createElement('div');
+        info.className = 'gym-info';
+
+        const subjectTag = document.createElement('span');
+        subjectTag.className = 'subject-tag';
+        subjectTag.textContent = gym.subject;
+        info.appendChild(subjectTag);
+
+        const nameEl = document.createElement('h3');
+        nameEl.textContent = gym.gymName;
+        info.appendChild(nameEl);
+
+        const titleEl = document.createElement('p');
+        titleEl.textContent = gym.title;
+        info.appendChild(titleEl);
+
+        inner.appendChild(info);
+        card.appendChild(inner);
+
+        const footer = document.createElement('div');
+        footer.className = 'gym-footer';
+
+        const badgeStatus = document.createElement('span');
+        badgeStatus.className = 'badge-status' + (isWon ? ' won' : '');
+        badgeStatus.textContent = isWon ? '✓ ' + gym.badgeName : 'Pendiente';
+        footer.appendChild(badgeStatus);
+
+        const btnPlay = document.createElement('button');
+        btnPlay.className = 'btn-play';
+        btnPlay.textContent = 'Desafiar ⚔️';
+        const gymId = gym.id;
+        btnPlay.addEventListener('click', () => openStarterSelection(gymId));
+        footer.appendChild(btnPlay);
+
+        card.appendChild(footer);
         grid.appendChild(card);
     });
 
@@ -538,7 +567,8 @@ function updateHudPartner() {
     const runLength = gameState.runLength || activeQuestionsQueue.length;
     const { t1, t2 } = evolutionThresholds(runLength);
     const stage = gameState.correctCount >= t2 ? 2 : (gameState.correctCount >= t1 ? 1 : 0);
-    const currentForm = gameState.selectedStarter.stages[stage];
+    const stages = gameState.selectedStarter.stages || [];
+    const currentForm = stages[Math.min(stage, Math.max(0, stages.length - 1))] || stages[0] || '';
 
     document.getElementById('hud-partner-svg').innerHTML = renderPokemonVisual(currentForm);
     document.getElementById('hud-partner-name').innerText = currentForm;
@@ -550,8 +580,8 @@ function updateHudPartner() {
 
     // Position the two evolution pips at the two thresholds.
     const pips = document.querySelectorAll('.evolution-pip');
-    if (pips[0]) pips[0].style.left = `${(t1 / runLength) * 100}%`;
-    if (pips[1]) pips[1].style.left = `${(t2 / runLength) * 100}%`;
+    if (pips[0]) pips[0].style.left = `${(Math.min(t1, runLength) / runLength) * 100}%`;
+    if (pips[1]) pips[1].style.left = `${(Math.min(t2, runLength) / runLength) * 100}%`;
 
     // Batch H: live points + streak readout.
     updateHudStats();
@@ -658,7 +688,7 @@ function handleAnswerClick(selectedIndex, btnElement) {
             updateHudStats();
 
             feedbackTitle.innerText = "¡El Pokémon se escapó! 💨";
-            feedbackDesc.innerText = q.explanation + " (Podrás reintentarlo al final)";
+            feedbackDesc.innerText = q.explanation + " — Podrás reintentarlo en la Revancha (Falladas).";
             feedbackBox.style.display = 'flex';
             if (btnNext) btnNext.hidden = false;
             // Resolved: move focus to Siguiente so Enter advances exactly once
@@ -784,6 +814,7 @@ function startRematch() {
     gameState.isRematchMode = true;
     gameState.currentQuestionIndex = 0;
     setupQuestionQueue();
+    gameState.correctCount = 0;
     gameState.runCaughtCount = 0;
     gameState.runLength = activeQuestionsQueue.length;
     resetRunStats(); // Batch H: fresh streak / run points / run achievements
@@ -992,6 +1023,7 @@ function backFromQuiz() {
 
 // Open `#screen-help`; remember where we came from to return on close (Escape/back).
 function openHelp() {
+    stopSpeaking();
     const active = getActiveScreen();
     if (active && active.id && active.id !== 'screen-help') {
         gameState.helpReturnScreen = active.id;
