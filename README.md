@@ -64,7 +64,7 @@ python3 -m http.server 8765
   `8765` es el usado por este proyecto, pero no es obligatorio.
 - **`file://` (abrir `index.html` directamente):** los navegadores bloquean `fetch`, así que
   `quizzes/index.json` no se puede cargar automáticamente. En ese caso aparece la
-  **barra de carga JSON** (`carga el JSON abajo` / «Cargar archivo JSON») para **cargar los
+  **barra de carga JSON** (**¿Usando archivo local (file://)? Puedes cargar un JSON adicional:** con selector `accept=".json" multiple`, varios a la vez) para **cargar los
   archivos `quizzes/*.json` a mano** (acepta **varios a la vez**). Con un servidor local,
   esa barra permanece oculta. La misma barra se muestra si `quizzes/index.json` falla.
 - **Sin conexión / modo offline:** la app no necesita internet salvo por los **sprites**
@@ -115,8 +115,7 @@ todo esto dentro del juego.
 
 Ganas la medalla si atrapas **≥ 60 % de las preguntas de este combate**:
 `runCaughtCount / runLength >= 0.6`. **Solo cuenta la ronda actual**: no se mezcla con
-intentos anteriores ni con la revancha; **la revancha se puntúa por separado** y no regala
-medalla. Medalla `badgeName` + `badgeColor` del gimnasio; `Medallas: X de Y`. Al conseguir
+intentos anteriores; **la revancha se puntúa por separado** (solo cuenta su propia ronda): si atrapas ≥ 60 % en la revancha también puedes ganar la medalla; el historial anterior nunca la regala. Medalla `badgeName` + `badgeColor` del gimnasio; `Medallas: X de Y`. Al conseguir
 una medalla **nueva** sumas **+25** una vez (si ya la tenías, no se repite). Guardada en
 `localStorage.pk_badges_earned`.
 
@@ -350,7 +349,7 @@ Documentación de esta ronda de mejoras (todo integrado, sin dependencias):
   intentos/capturas; mid-typing no secuestra teclas.
 - **Medalla por ronda actual / run-scoped badge math (rematch exploit):** `runCaughtCount /
   runLength >= 0.6` solo sobre la ronda actual; **rematch por separado**; no mezcla
-  historial; no medalla gratis; +25 solo al ganar medalla nueva.
+  historial; sin medalla gratis por el historial anterior (la revancha puede ganarla con ≥60 % de su propia ronda); +25 solo al ganar medalla nueva.
 - **Tray de-duplication:** no se duplican huecos; `runLength` real; capturado+escapado
   correcto; rematch limpia escapados; no 11-slots; real sprite en capturados.
 - **Victory copy + score line:** *¡Medalla X Ganada!* sin duplicar «Medalla»; *¡Buen
