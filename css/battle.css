@@ -553,3 +553,24 @@
     outline: 3px solid var(--accent-yellow);
     outline-offset: 3px;
 }
+
+/* Batch H: points + streak readout in the battle HUD (current run). */
+.hud-stats {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    flex-shrink: 0;
+    min-width: 4.5rem;
+    padding: 0 0.25rem;
+}
+.hud-points,
+.hud-streak {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+.hud-points { color: var(--accent-yellow); }
+.hud-streak { color: var(--accent-red); }

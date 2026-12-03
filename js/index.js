@@ -13,6 +13,54 @@ function loadBadgesEarned() {
     }
 }
 
+/* --- GAMIFICATION: points, streaks, achievements (Batch H) --- */
+
+// Scoring (keep exactly these numbers).
+const POINTS_FIRST_TRY = 10;      // correct on first attempt
+const POINTS_AFTER_HINT = 5;      // correct after the hint (second attempt)
+const POINTS_ESCAPED = 0;         // two wrong answers
+const POINTS_BADGE_BONUS = 25;    // gym badge earned (once per badge, only when finishGymBattle awards it)
+
+// Fixed achievement ids + Spanish labels (never rename).
+const ACHIEVEMENTS = [
+    { id: 'first-catch', label: 'Primera captura', icon: '🎯' },
+    { id: 'streak-3', label: 'Racha de 3', icon: '🔥' },
+    { id: 'streak-5', label: 'Racha de 5', icon: '🔥' },
+    { id: 'perfect-run', label: 'Gimnasio perfecto', icon: '🌟' },
+    { id: 'first-badge', label: 'Primera medalla', icon: '🏅' },
+    { id: 'points-100', label: '100 puntos', icon: '⭐' },
+    { id: 'all-badges', label: 'Maestro de la Liga', icon: '👑' }
+];
+const ACHIEVEMENT_LABELS = ACHIEVEMENTS.reduce((m, a) => { m[a.id] = a.label; return m; }, {});
+
+// Persistent stats in localStorage['pk_stats']: { totalPoints, bestStreak, achievements: { id: true } }.
+// Read defensively (try/catch, same pattern as badges); corrupt/missing data -> empty stats.
+function loadStats() {
+    const empty = { totalPoints: 0, bestStreak: 0, achievements: {} };
+    try {
+        const parsed = JSON.parse(localStorage.getItem('pk_stats') || 'null');
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return empty;
+        const totalPoints = Number.isFinite(parsed.totalPoints) ? Math.max(0, parsed.totalPoints) : 0;
+        const bestStreak = Number.isFinite(parsed.bestStreak) ? Math.max(0, parsed.bestStreak) : 0;
+        let achievements = {};
+        if (parsed.achievements && typeof parsed.achievements === 'object' && !Array.isArray(parsed.achievements)) {
+            achievements = parsed.achievements;
+        }
+        return { totalPoints, bestStreak, achievements };
+    } catch (e) {
+        return empty;
+    }
+}
+
+function saveStats() {
+    // Safe storage write: storage failures must never break gameplay.
+    try {
+        localStorage.setItem('pk_stats', JSON.stringify(gameState.stats));
+    } catch (e) {
+        console.error('Error al guardar estadísticas', e);
+    }
+}
+
 let gameState = {
     quizzesManifest: [],
     loadedQuizzes: {},
@@ -31,8 +79,136 @@ let gameState = {
     runLength: 0,
     musicEnabled: false,
     sfxEnabled: true,
-    badgesEarned: loadBadgesEarned()
+    badgesEarned: loadBadgesEarned(),
+
+    // Batch H gamification
+    stats: loadStats(),       // persisted { totalPoints, bestStreak, achievements }
+    streak: 0,                // current-run streak (first-try-correct chain); not persisted
+    runPoints: 0,             // points earned in current run; not persisted
+    runAchievements: []       // achievement ids unlocked during current run
 };
+
+/* Add points to totalPoints + current-run tally, persist, refresh HUD. */
+function addPoints(n) {
+    if (!n) return;
+    gameState.stats.totalPoints += n;
+    gameState.runPoints += n;
+    saveStats();
+    updateHudStats();
+    if (gameState.stats.totalPoints >= 100) unlockAchievement('points-100');
+}
+
+/* Unlock an achievement once: record in pk_stats, toast, re-render strips. Never twice. */
+function unlockAchievement(id) {
+    if (!ACHIEVEMENT_LABELS[id]) return;
+    if (gameState.stats.achievements[id]) return;
+    gameState.stats.achievements[id] = true;
+    if (gameState.runAchievements.indexOf(id) === -1) gameState.runAchievements.push(id);
+    saveStats();
+    showToast(`¡Logro desbloqueado: ${ACHIEVEMENT_LABELS[id]}! 🏆`);
+    renderAchievements();
+}
+
+/* Reset per-run gamification (new run / rematch). */
+function resetRunStats() {
+    gameState.streak = 0;
+    gameState.runPoints = 0;
+    gameState.runAchievements = [];
+    updateHudStats();
+}
+
+/* Battle HUD readout: ⭐ <points> (current run) + 🔥 x<streak> (current run). */
+function updateHudStats() {
+    const pts = document.getElementById('hud-points');
+    const stk = document.getElementById('hud-streak');
+    if (pts) pts.textContent = `⭐ ${gameState.runPoints}`;
+    if (stk) stk.textContent = `🔥 x${gameState.streak}`;
+}
+
+/* Home achievements strip: total points + one chip per achievement (✓ / 🔒 + label). */
+function renderAchievements() {
+    const strip = document.getElementById('achievements-strip');
+    if (!strip) return;
+    strip.innerHTML = '';
+
+    const total = document.createElement('div');
+    total.className = 'achievements-total';
+    total.textContent = `⭐ ${gameState.stats.totalPoints} puntos`;
+    strip.appendChild(total);
+
+    const chips = document.createElement('div');
+    chips.className = 'achievements-chips';
+    ACHIEVEMENTS.forEach(a => {
+        const unlocked = !!gameState.stats.achievements[a.id];
+        const chip = document.createElement('span');
+        chip.className = 'achievement-chip ' + (unlocked ? 'unlocked' : 'locked');
+        const icon = document.createElement('span');
+        icon.className = 'achievement-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = unlocked ? '✓' : '🔒';
+        const label = document.createElement('span');
+        label.className = 'achievement-label';
+        label.textContent = a.label;
+        chip.appendChild(icon);
+        chip.appendChild(label);
+        chips.appendChild(chip);
+    });
+    strip.appendChild(chips);
+}
+
+/* Victory screen: run points, total points, best streak. */
+function renderVictoryStats() {
+    const el = document.getElementById('victory-stats');
+    if (!el) return;
+    el.innerHTML = '';
+    const rows = [
+        { key: 'victory-run-points', text: `Puntos esta ronda: +${gameState.runPoints}` },
+        { key: 'victory-total-points', text: `Puntos totales: ${gameState.stats.totalPoints}` },
+        { key: 'victory-best-streak', text: `Mejor racha: 🔥 x${gameState.stats.bestStreak}` }
+    ];
+    rows.forEach(r => {
+        const span = document.createElement('span');
+        span.className = 'victory-stat';
+        span.id = r.key;
+        span.textContent = r.text;
+        el.appendChild(span);
+    });
+}
+
+/* Victory screen: every achievement; those unlocked in this run highlighted, locked greyed. */
+function renderVictoryAchievements() {
+    const el = document.getElementById('victory-achievements');
+    if (!el) return;
+    el.innerHTML = '';
+
+    const heading = document.createElement('h3');
+    heading.className = 'victory-achievements-title';
+    heading.textContent = 'Logros';
+    el.appendChild(heading);
+
+    const list = document.createElement('div');
+    list.className = 'achievements-chips';
+    const runSet = gameState.runAchievements || [];
+    ACHIEVEMENTS.forEach(a => {
+        const unlocked = !!gameState.stats.achievements[a.id];
+        const inThisRun = runSet.indexOf(a.id) !== -1;
+        const chip = document.createElement('span');
+        chip.className = 'achievement-chip'
+            + (unlocked ? ' unlocked' : ' locked')
+            + (inThisRun ? ' new' : '');
+        const icon = document.createElement('span');
+        icon.className = 'achievement-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = unlocked ? '✓' : '🔒';
+        const label = document.createElement('span');
+        label.className = 'achievement-label';
+        label.textContent = a.label;
+        chip.appendChild(icon);
+        chip.appendChild(label);
+        list.appendChild(chip);
+    });
+    el.appendChild(list);
+}
 
 /* --- INITIALIZATION & ROUTING --- */
 window.addEventListener('DOMContentLoaded', () => {
@@ -97,6 +273,9 @@ function renderGymMap() {
         && (document.activeElement === document.body || !document.activeElement)) {
         focusFirstControl(homeScreen);
     }
+
+    // Batch H: home achievements strip + total points.
+    renderAchievements();
 }
 
 /* --- STARTER SELECTION --- */
@@ -159,10 +338,11 @@ function startGymQuiz() {
     gameState.capturedPokemon = [];
     gameState.escapedQuestions = [];
     gameState.isRematchMode = false;
-    
+
     setupQuestionQueue();
     gameState.runCaughtCount = 0;
     gameState.runLength = activeQuestionsQueue.length;
+    resetRunStats(); // Batch H: fresh streak / run points / run achievements
     showScreen('screen-quiz');
     loadCurrentQuestion();
 }
@@ -369,6 +549,9 @@ function updateHudPartner() {
     const pips = document.querySelectorAll('.evolution-pip');
     if (pips[0]) pips[0].style.left = `${(t1 / runLength) * 100}%`;
     if (pips[1]) pips[1].style.left = `${(t2 / runLength) * 100}%`;
+
+    // Batch H: live points + streak readout.
+    updateHudStats();
 }
 
 
@@ -389,10 +572,29 @@ function handleAnswerClick(selectedIndex, btnElement) {
         // Disable all options
         document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
 
-        if (gameState.attemptsOnCurrent === 0) {
+        const firstTry = gameState.attemptsOnCurrent === 0;
+        if (firstTry) {
             gameState.correctCount++;
-
         }
+
+        // Batch H scoring + streak.
+        if (firstTry) {
+            // Correct on first attempt: +10 points, streak += 1.
+            gameState.streak += 1;
+            addPoints(POINTS_FIRST_TRY);
+            if (gameState.streak > gameState.stats.bestStreak) {
+                gameState.stats.bestStreak = gameState.streak;
+                saveStats();
+            }
+            if (gameState.streak >= 3) unlockAchievement('streak-3');
+            if (gameState.streak >= 5) unlockAchievement('streak-5');
+        } else {
+            // Correct after hint (second attempt): +5 points, streak = 0.
+            gameState.streak = 0;
+            addPoints(POINTS_AFTER_HINT);
+        }
+        // First question answered correctly in any run.
+        unlockAchievement('first-catch');
 
         gameState.capturedPokemon.push({ name: q.wildPokemon || 'Pokémon', status: 'caught' });
         gameState.runCaughtCount++;
@@ -448,6 +650,10 @@ function handleAnswerClick(selectedIndex, btnElement) {
             gameState.escapedQuestions.push(q);
             gameState.currentQuestionResolved = true;
 
+            // Batch H: question escaped (two wrong): 0 points, streak = 0.
+            gameState.streak = 0;
+            updateHudStats();
+
             feedbackTitle.innerText = "¡El Pokémon se escapó! 💨";
             feedbackDesc.innerText = q.explanation + " (Podrás reintentarlo al final)";
             feedbackBox.style.display = 'flex';
@@ -494,6 +700,7 @@ function finishGymBattle() {
 
     const gym = gameState.currentQuizData;
     const wonBadge = gameState.runLength > 0 && gameState.runCaughtCount / gameState.runLength >= 0.6;
+    const alreadyHadBadge = !!gameState.badgesEarned[gym.id];
     if (wonBadge) {
         gameState.badgesEarned[gym.id] = true;
         try {
@@ -503,6 +710,21 @@ function finishGymBattle() {
             console.error('Error al guardar badges', e);
             showToast('Error al guardar medalla', 'err');
         }
+
+        // Batch H: +25 bonus once per earned badge; only when finishGymBattle actually awards it.
+        if (!alreadyHadBadge) addPoints(POINTS_BADGE_BONUS);
+        // First badge earned.
+        unlockAchievement('first-badge');
+        // Every gym in quizzesManifest has a badge.
+        if (gameState.quizzesManifest.length > 0 &&
+            gameState.quizzesManifest.every(g => gameState.badgesEarned[g.id])) {
+            unlockAchievement('all-badges');
+        }
+    }
+
+    // Batch H: perfect run — runCaughtCount === runLength at the end of a run.
+    if (gameState.runLength > 0 && gameState.runCaughtCount === gameState.runLength) {
+        unlockAchievement('perfect-run');
     }
 
     // Victory medal: tinted badge SVG (no inline background; CSS supplies the backdrop).
@@ -522,6 +744,10 @@ function finishGymBattle() {
     if (vProgressFill) vProgressFill.style.width = `${progressPct}%`;
     const vProgressLabel = document.getElementById('victory-progress-label');
     if (vProgressLabel) vProgressLabel.textContent = `${progressPct}%`;
+
+    // Batch H: run points, total points, best streak + achievements unlocked this run.
+    renderVictoryStats();
+    renderVictoryAchievements();
 
     // Victory tray
     const vTray = document.getElementById('victory-team-tray');
@@ -557,6 +783,7 @@ function startRematch() {
     setupQuestionQueue();
     gameState.runCaughtCount = 0;
     gameState.runLength = activeQuestionsQueue.length;
+    resetRunStats(); // Batch H: fresh streak / run points / run achievements
     showScreen('screen-quiz');
     loadCurrentQuestion();
 }

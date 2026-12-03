@@ -456,4 +456,57 @@ button:focus-visible {
         font-size: 12px !important;
         min-width: 2rem !important;
     }
+
+    /* Batch H: battle HUD points + streak sized in compact. */
+    .hud-stats {
+        min-width: 3.25rem !important;
+        gap: 1px !important;
+        padding: 0 2px !important;
+    }
+    .hud-points,
+    .hud-streak {
+        font-size: 11px !important;
+    }
+
+    /* Batch H: home achievements strip sized in compact. */
+    .achievements-strip {
+        gap: 4px !important;
+        margin: 0 0 8px !important;
+        padding: 6px 8px !important;
+    }
+    .achievements-total {
+        font-size: 12px !important;
+    }
+    .achievements-chips {
+        gap: 4px !important;
+    }
+
+    /* Batch H: achievement chips sized in compact (home + victory). */
+    .achievement-chip {
+        font-size: 10px !important;
+        padding: 2px 6px !important;
+        gap: 3px !important;
+    }
+    .achievement-chip .achievement-icon {
+        font-size: 10px !important;
+    }
+
+    /* Batch H: victory stats + achievements list sized in compact. */
+    .victory-stats {
+        gap: 4px 6px !important;
+        margin: 2px auto 6px !important;
+        max-width: 100% !important;
+    }
+    .victory-stat {
+        font-size: 11px !important;
+        padding: 2px 6px !important;
+    }
+    .victory-achievements {
+        margin: 2px auto 8px !important;
+        max-width: 100% !important;
+    }
+    .victory-achievements-title {
+        font-size: 12px !important;
+        margin-bottom: 4px !important;
+    }
 }

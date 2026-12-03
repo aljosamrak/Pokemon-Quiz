@@ -40,6 +40,10 @@
             <p>Supera las preguntas del colegio, evoluciona a tu compañero y gana todas las Medallas del Perú.</p>
             <div class="home-badge-counter" id="home-badge-counter">Medallas: 0 de 7</div>
         </div>
+        <!-- Batch H: achievements strip + total points (rendered by renderAchievements()) -->
+        <section class="achievements-strip" id="achievements-strip" aria-label="Logros y puntos">
+            <!-- Dynamically populated -->
+        </section>
         <div class="gym-grid" id="gym-grid">
             <!-- Dynamically populated -->
         </div>
@@ -70,6 +74,11 @@
                     <h4 id="hud-partner-name">Charmander</h4>
                     <p id="hud-partner-stage">Etapa 1</p>
                 </div>
+            </div>
+            <!-- Batch H: points + streak readout for the current run -->
+            <div class="hud-stats" id="hud-stats">
+                <span class="hud-points" id="hud-points" title="Puntos">⭐ 0</span>
+                <span class="hud-streak" id="hud-streak" title="Racha">🔥 x0</span>
             </div>
             <div class="evolution-bar-wrap">
                 <div class="evolution-bar-label">
@@ -135,6 +144,10 @@
                 <div class="victory-progress-track"><div class="victory-progress-fill" id="victory-progress-fill"></div></div>
                 <span class="victory-progress-label" id="victory-progress-label">0%</span>
             </div>
+
+            <!-- Batch H: run points, total points, best streak + achievements unlocked this run -->
+            <div class="victory-stats" id="victory-stats"></div>
+            <div class="victory-achievements" id="victory-achievements"></div>
 
             <div class="caught-team-tray" id="victory-team-tray">
                 <!-- Summary of caught / escaped -->
